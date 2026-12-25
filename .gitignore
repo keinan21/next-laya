@@ -1,0 +1,8 @@
+# artefak run besar: bobot/zip lokal, bukan di git
+results/
+*.zip
+*.safetensors
+*.pt
+raw/
+__pycache__/
+.env
