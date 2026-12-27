@@ -93,11 +93,22 @@ memburuk (0,0397 → 0,0399) dan per family/qtype tidak konsisten (`score` 0,052
 | `results-summary/v2-decisionbank-nextera-full/` | Ringkasan hasil arm 2 + `perbandingan-arm1-arm2.csv`, bukti rank 2 GPU (committed) |
 | `docs/01-arm-decisionbank-nextera.md` | Laporan arm 1 lengkap + batasan |
 | `docs/02-arm-decisionbank-nextera-full.md` | Laporan arm 2 lengkap, perbandingan arm 1→2, regresi |
+| `docs/03-fresh-comparison-protocol.md` | Protokol terkunci perbandingan fresh: arm 2 vs Laya vs Julia-1 vs Bekko-68M |
+| `scripts/build_manifests.py` | Builder manifest kanonik fresh (66 file, 29.284 baris) dari dataset HF terpin |
+| `scripts/fresh_compare.py` | Harness eval/FT 2×T4 (arm2/laya/julia/bekko), metrik raw per sel |
+| `notebooks/03-fresh-compare.ipynb` | Kernel sweep fresh (dataset privat `next-laya-fresh-compare`) |
 | `results/arm1-decisionbank-nextera-hasil.zip` | Zip lokal 255 MB termasuk bobot + prediksi per baris (tidak di-commit) |
 | `results/arm2-decisionbank-nextera-hasil.zip` | Zip lokal 255 MB termasuk bobot + prediksi per baris (tidak di-commit) |
 
 ## Langkah berikutnya
 
+0. **Arena fresh (docs/03):** sweep zero-shot/transfer arm 2 vs Laya/Julia-1/Bekko-68M
+   pada 6 dataset HF terpin (DecisionGator, Tamarillo routing+refusal, Chris0035,
+   Delvix, LiveQA) — kernel `muhammadyusufsintara/next-laya-fresh-compare-zs`
+   v1 ter-push (QUEUED 2026-12-27; dataset privat `next-laya-fresh-compare` v2
+   berisi manifests + harness + checkpoint arm 2). Hasil belum ada; tidak ada
+   klaim sebelum sweep selesai dan diperiksa. FT target per dataset menyusul
+   sebagai run terpisah (`RUN_FT`) sesuai kuota.
 1. **Baseline Laya donor** pada DecisionBank English split yang sama (dev/test sama,
    protokol before/after dan truncation sama) — syarat klaim "lebih ringan dan lebih
    akurat daripada Laya".
