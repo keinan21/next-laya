@@ -6,3 +6,9 @@ results/
 raw/
 __pycache__/
 .env
+
+task_plan.md
+findings.md
+progress.md
+# manifest fresh turunan: dibangun ulang oleh scripts/build_manifests.py
+data/manifests/*.jsonl

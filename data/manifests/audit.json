@@ -1,0 +1,2082 @@
+{
+  "schema": "next-laya-manifest-audit/1",
+  "builder": "scripts/build_manifests.py",
+  "provenance": {
+    "decisiongator": {
+      "id": "freeideas/DecisionGator-yes-no",
+      "revision": "ad0e4142c3757bdba0e97eaeb151d90b905ddd80",
+      "license": "cc0-1.0",
+      "files": {
+        "yes_no/train.jsonl": {
+          "sha256": "fdfcc473a4fdedb0115c7f31b76220b83fe166976d4f447b5398fcd394db1ed2",
+          "bytes": 1381133
+        },
+        "yes_no/validation.jsonl": {
+          "sha256": "73781438a4dfd0d7f3c87eb1d28923f33bac0ba1b643b6cc4713ac2b32556471",
+          "bytes": 160837
+        },
+        "yes_no/calibration.jsonl": {
+          "sha256": "66720b43f7a25919c4ab83775a8d740e919c3806a79e34c32159b74cf4622453",
+          "bytes": 88364
+        },
+        "yes_no/test.jsonl": {
+          "sha256": "f19d23e1fece5a063ff4af72271b485dedc0bdd6d1803b0eb2f4acf52b2764c7",
+          "bytes": 242916
+        },
+        "choices/train.jsonl": {
+          "sha256": "d2d4f7bfb29c9f7a6f7b799fdb099d743e7c36d3d54e189c60a5d8744e1b746d",
+          "bytes": 83999
+        },
+        "choices/validation.jsonl": {
+          "sha256": "dd676e4e8936d9943b97070b6c37fa27507f99a28b92a0139533f1bce6132ff1",
+          "bytes": 13790
+        },
+        "choices/calibration.jsonl": {
+          "sha256": "c88394a0998d55b1b701389235f9806a26f97368d73c0d68b7343c2b55bf6902",
+          "bytes": 7400
+        },
+        "choices/test.jsonl": {
+          "sha256": "504f82f297d2a169235db229b6786199ed00f15aecbfec46228d9c90d47560bd",
+          "bytes": 34310
+        }
+      }
+    },
+    "tamarillo_routing": {
+      "id": "Tamarillo/prompt-routing-complexity-2026",
+      "revision": "b19e6f4491ba9ecb04ff37bf66b74fe11a162332",
+      "license": "apache-2.0",
+      "files": {
+        "data/qwen3_train.jsonl": {
+          "sha256": "540ee725cdd45ae0b3acacdb95f69c88bf3e918c314cbb60a875836e111fc160",
+          "bytes": 3850348
+        },
+        "data/phi4_ood_test.jsonl": {
+          "sha256": "27b566a052013ee25c4c48b035c5f3b1f0f5df619bd110c62161ee35640907f1",
+          "bytes": 681204
+        }
+      }
+    },
+    "tamarillo_refusal": {
+      "id": "Tamarillo/refusal-compliance-corpus-2026",
+      "revision": "3fc9860067002db91f5365f37d2b99876a7cf78b",
+      "license": "apache-2.0",
+      "files": {
+        "synth_train.jsonl": {
+          "sha256": "95911c5fa58588d456c473337aad917dbec58b06e3c6f430787f63a36a19743a",
+          "bytes": 6794493
+        },
+        "synth_val.jsonl": {
+          "sha256": "15b366cd1cab8878bafe26b8b0de0ba914fcb2900135425207c4312f0b02a14f",
+          "bytes": 328241
+        },
+        "synth_stress_test.jsonl": {
+          "sha256": "2c5b6d87b3a7b3d9284f0cb79f2b2d7feefb4dcb84df4db83446e0de2c9be8fa",
+          "bytes": 978678
+        },
+        "phi4_disclaimer_stress.jsonl": {
+          "sha256": "4399d8910dbd056f59cbc892e110fd5b6084780348e32b6ad0b002584867272b",
+          "bytes": 438055
+        }
+      }
+    },
+    "chris0035": {
+      "id": "Chris0035/decision-models-benchmark",
+      "revision": "8ae6eacf87707cfefc62ee9b42893d31bea6d857",
+      "license": "cc-by-4.0",
+      "files": {
+        "decisions-v2/d1-dev-tasks.json": {
+          "sha256": "134307a30cd284a569df65ce280189de28961016a98c8b93d1e9f5e4a7695087",
+          "bytes": 63079
+        },
+        "decisions-v2/d1-heldout-tasks.json": {
+          "sha256": "c8047a4b2ac9d118cad6e1e00756736487db52d143e85e38d2201e979d1c30fc",
+          "bytes": 142333
+        },
+        "decisions-v2/d2-dev-tasks.json": {
+          "sha256": "68970dc3e495bb73c007171e4fe5d99250d3fa4fd1ad59e23dead607feb74056",
+          "bytes": 69956
+        },
+        "decisions-v2/d2-heldout-tasks.json": {
+          "sha256": "03c7c1bb6369fa76e1f3cdbcccd28e9311a8df89bd767dfd51c233d680f06ebf",
+          "bytes": 137465
+        }
+      }
+    },
+    "delvix": {
+      "id": "DelvixAI/Delvix-Cyber-Decision-Benchmark",
+      "revision": "686a5d58ca86ee4354fc1a09ec3d59f4be5bbca2",
+      "license": "other (Delvix Research Non-Commercial v1.0 + DRL 1.1)",
+      "files": {
+        "benchmarks/track1_canonical_contrastive.jsonl": {
+          "sha256": "3c2fca4aebd4cc9b9fc0a5cbfe1235d19d36e32f6f86a828fc0834de80808e8f",
+          "bytes": 13283255
+        },
+        "benchmarks/track2_permutation_invariance.jsonl": {
+          "sha256": "150e4396f41d027da3af4cffa91433bd61680f3e6a79e7319aaaca18e92ebf53",
+          "bytes": 2348108
+        },
+        "benchmarks/track3_ood_custom_schemas.jsonl": {
+          "sha256": "694bb250fd34876d36ac5edb7d9cf39ae281c738684255711a9ab20c7c153e7a",
+          "bytes": 1242933
+        },
+        "benchmarks/track4_adversarial_injection_and_framing.jsonl": {
+          "sha256": "583cecba3d23062f523eb46993e633befd9645fbc2ecb9c06d5972761051f7c0",
+          "bytes": 1926602
+        }
+      }
+    },
+    "liveqa": {
+      "id": "vongole83/live-qa-moderation",
+      "revision": "28349f827703d2230854ae703912b52d6e38d7ae",
+      "license": "cc0-1.0",
+      "files": {
+        "questions.jsonl": {
+          "sha256": "c188f89b8512ae04a3c9f68817f67b0633711acdff36e329423cc2acdc67e85e",
+          "bytes": 146766
+        }
+      }
+    }
+  },
+  "exclusions": {
+    "decisiongator": [
+      "subsets rule_pairs and hard_negatives: no test split and the released DecisionGator model did not train on them; documented auxiliary only, not evaluated"
+    ],
+    "tamarillo_routing": {
+      "non_english_qwen3_train": 1583,
+      "non_english_phi4_ood_test": 266
+    },
+    "tamarillo_refusal": {
+      "synth_train": {
+        "non_english": 4932
+      },
+      "synth_val": {
+        "non_english": 258
+      },
+      "synth_stress_test": {
+        "non_english": 756
+      },
+      "phi4_disclaimer_stress": {
+        "non_english": 108
+      }
+    },
+    "delvix_cyber": [
+      "rewards and soft_labels columns deliberately excluded from manifest and metrics",
+      "predictions/ and viewer/ files not used"
+    ],
+    "liveqa_moderation": [
+      "Banking policy compliance dataset skipped from 512-token arena: native prompts ~4514 chars, policy tail truncates (documented in docs/03)"
+    ]
+  },
+  "missing_labels": {
+    "chris0035_enterprise": {
+      "d1_dev:T3:unlabeled": 16,
+      "d1_dev:T6:unlabeled_no_options": 32,
+      "d1_heldout:T3:unlabeled": 32,
+      "d1_heldout:T6:unlabeled_no_options": 62,
+      "d2_dev:T3:unlabeled": 14,
+      "d2_dev:T6:unlabeled_no_options": 28,
+      "d2_heldout:T3:unlabeled": 28,
+      "d2_heldout:T6:unlabeled_no_options": 63
+    }
+  },
+  "routing_split": {
+    "salt": "next-laya:tamarillo_routing:v1:20261224",
+    "train_fraction_floor_per_stratum": 0.8,
+    "key": "sha256(salt + ':' + 1_based_source_line_in_qwen3_train.jsonl)",
+    "counts_by_stratum": {
+      "long_hard_synthesis": {
+        "n": 501,
+        "train": 400,
+        "val": 101
+      },
+      "long_simple_mechanical": {
+        "n": 502,
+        "train": 401,
+        "val": 101
+      },
+      "moderate_tie": {
+        "n": 361,
+        "train": 288,
+        "val": 73
+      },
+      "short_hard": {
+        "n": 494,
+        "train": 395,
+        "val": 99
+      },
+      "short_simple": {
+        "n": 198,
+        "train": 158,
+        "val": 40
+      }
+    },
+    "totals": {
+      "qwen3_train_english": 2056,
+      "train": 1642,
+      "val": 414,
+      "phi4_ood_test_english": 334
+    }
+  },
+  "delvix_question_variants": {
+    "track1:has_prompt_injection": 2,
+    "track1:needs_human_approval": 2,
+    "track1:primary_category": 2,
+    "track1:recommended_action": 2,
+    "track1:severity": 2,
+    "track1:verdict": 2,
+    "track2:has_prompt_injection": 1,
+    "track2:needs_human_approval": 1,
+    "track2:primary_category": 1,
+    "track2:recommended_action": 1,
+    "track2:severity": 1,
+    "track2:verdict": 1,
+    "track3:adversarial_tampering": 1,
+    "track3:business_impact": 1,
+    "track3:soar_playbook": 1,
+    "track3:triage_disposition": 1,
+    "track4:has_prompt_injection": 2,
+    "track4:needs_human_approval": 2,
+    "track4:primary_category": 2,
+    "track4:recommended_action": 2,
+    "track4:severity": 2,
+    "track4:verdict": 2
+  },
+  "files": {
+    "chris0035_enterprise__d1_dev__T1.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_dev",
+      "task": "T1",
+      "rows": 60,
+      "labeled": 60,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 10,
+        "1": 10,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "question_types": {
+        "choice": 60
+      },
+      "option_counts": {
+        "7": 60
+      },
+      "state_chars": {
+        "min": 149,
+        "max": 307,
+        "mean": 211.33,
+        "median": 203
+      },
+      "sha256": "cf59176511d64475f67395e7de05a2bb55d0302d7cf4748ff11f29db7bd66576",
+      "bytes": 110140
+    },
+    "chris0035_enterprise__d1_dev__T2.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_dev",
+      "task": "T2",
+      "rows": 60,
+      "labeled": 60,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 26,
+        "1": 16,
+        "2": 18
+      },
+      "question_types": {
+        "choice": 60
+      },
+      "option_counts": {
+        "3": 60
+      },
+      "state_chars": {
+        "min": 149,
+        "max": 307,
+        "mean": 211.33,
+        "median": 203
+      },
+      "sha256": "6e734bc420a00e1a437eab039363da5d1b76beb7af546c8f88b310952bdac0e6",
+      "bytes": 84100
+    },
+    "chris0035_enterprise__d1_dev__T3.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_dev",
+      "task": "T3",
+      "rows": 60,
+      "labeled": 44,
+      "unlabeled": 16,
+      "label_counts": {
+        "0": 16,
+        "1": 28
+      },
+      "question_types": {
+        "noul": 60
+      },
+      "option_counts": {
+        "2": 60
+      },
+      "state_chars": {
+        "min": 149,
+        "max": 307,
+        "mean": 211.33,
+        "median": 203
+      },
+      "sha256": "1790d9c7506f6af4ce5a62a370dbc61d31822f484c939c515cd6d2269e4ee7e1",
+      "bytes": 57652
+    },
+    "chris0035_enterprise__d1_dev__T4.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_dev",
+      "task": "T4",
+      "rows": 60,
+      "labeled": 60,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 44,
+        "1": 16
+      },
+      "question_types": {
+        "noul": 60
+      },
+      "option_counts": {
+        "2": 60
+      },
+      "state_chars": {
+        "min": 149,
+        "max": 307,
+        "mean": 211.33,
+        "median": 203
+      },
+      "sha256": "74592e3d50861f977b559466ae571cd51dc919a34b9ac2346739b8106e8dd184",
+      "bytes": 58060
+    },
+    "chris0035_enterprise__d1_dev__T5.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_dev",
+      "task": "T5",
+      "rows": 60,
+      "labeled": 60,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 19,
+        "1": 9,
+        "2": 16,
+        "3": 16
+      },
+      "question_types": {
+        "choice": 60
+      },
+      "option_counts": {
+        "4": 60
+      },
+      "state_chars": {
+        "min": 149,
+        "max": 307,
+        "mean": 211.33,
+        "median": 203
+      },
+      "sha256": "fa2de62bf26bd27ff0a27094fd8ea76789cc4fb99755ee3e9f89ea0c68fe438b",
+      "bytes": 103480
+    },
+    "chris0035_enterprise__d1_dev__T6.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_dev",
+      "task": "T6",
+      "rows": 28,
+      "labeled": 28,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 8,
+        "1": 6,
+        "2": 7,
+        "3": 7
+      },
+      "question_types": {
+        "choice": 28
+      },
+      "option_counts": {
+        "4": 28
+      },
+      "state_chars": {
+        "min": 149,
+        "max": 270,
+        "mean": 199.54,
+        "median": 200
+      },
+      "sha256": "7ced5e7b54a795471d51c989248e1ba0e51f96ed795559859d5a81ebbd337eef",
+      "bytes": 31271
+    },
+    "chris0035_enterprise__d1_heldout__T1.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_heldout",
+      "task": "T1",
+      "rows": 120,
+      "labeled": 120,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 18,
+        "1": 18,
+        "2": 18,
+        "3": 18,
+        "4": 16,
+        "5": 16,
+        "6": 16
+      },
+      "question_types": {
+        "choice": 120
+      },
+      "option_counts": {
+        "7": 120
+      },
+      "state_chars": {
+        "min": 170,
+        "max": 388,
+        "mean": 260.9,
+        "median": 258
+      },
+      "sha256": "b03079440726429fe63ec8c589d65d349693d8de48cfffaef809a5e49e338633",
+      "bytes": 228158
+    },
+    "chris0035_enterprise__d1_heldout__T2.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_heldout",
+      "task": "T2",
+      "rows": 120,
+      "labeled": 120,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 45,
+        "1": 35,
+        "2": 40
+      },
+      "question_types": {
+        "choice": 120
+      },
+      "option_counts": {
+        "3": 120
+      },
+      "state_chars": {
+        "min": 170,
+        "max": 388,
+        "mean": 260.9,
+        "median": 258
+      },
+      "sha256": "1cd817999915f04761a6da2a0605670670af9a1e4bba55ef80ab04b6d3d30922",
+      "bytes": 176078
+    },
+    "chris0035_enterprise__d1_heldout__T3.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_heldout",
+      "task": "T3",
+      "rows": 120,
+      "labeled": 88,
+      "unlabeled": 32,
+      "label_counts": {
+        "0": 30,
+        "1": 58
+      },
+      "question_types": {
+        "noul": 120
+      },
+      "option_counts": {
+        "2": 120
+      },
+      "state_chars": {
+        "min": 170,
+        "max": 388,
+        "mean": 260.9,
+        "median": 258
+      },
+      "sha256": "f00bc94485efebe798f00e312fc81de3e892dd71aef781ab53132de7f29a641d",
+      "bytes": 123182
+    },
+    "chris0035_enterprise__d1_heldout__T4.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_heldout",
+      "task": "T4",
+      "rows": 120,
+      "labeled": 120,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 88,
+        "1": 32
+      },
+      "question_types": {
+        "noul": 120
+      },
+      "option_counts": {
+        "2": 120
+      },
+      "state_chars": {
+        "min": 170,
+        "max": 388,
+        "mean": 260.9,
+        "median": 258
+      },
+      "sha256": "8746c161fe651d1e53961b54436167a44d3482bf64a2cbee2190a7df9915fe5c",
+      "bytes": 123998
+    },
+    "chris0035_enterprise__d1_heldout__T5.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_heldout",
+      "task": "T5",
+      "rows": 120,
+      "labeled": 120,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 35,
+        "1": 23,
+        "2": 30,
+        "3": 32
+      },
+      "question_types": {
+        "choice": 120
+      },
+      "option_counts": {
+        "4": 120
+      },
+      "state_chars": {
+        "min": 170,
+        "max": 388,
+        "mean": 260.9,
+        "median": 258
+      },
+      "sha256": "ca774578e1d6b2969a7c9396b3e76cfd2bb079dc6b86104811562fcb8320b4d5",
+      "bytes": 214838
+    },
+    "chris0035_enterprise__d1_heldout__T6.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d1_heldout",
+      "task": "T6",
+      "rows": 58,
+      "labeled": 58,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 14,
+        "1": 12,
+        "2": 20,
+        "3": 12
+      },
+      "question_types": {
+        "choice": 58
+      },
+      "option_counts": {
+        "4": 58
+      },
+      "state_chars": {
+        "min": 170,
+        "max": 388,
+        "mean": 244.86,
+        "median": 234
+      },
+      "sha256": "61d697ac74b46dc031dbe143c209c1112e693bbadb96dd9d8ee45a276b228727",
+      "bytes": 68292
+    },
+    "chris0035_enterprise__d2_dev__T1.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_dev",
+      "task": "T1",
+      "rows": 56,
+      "labeled": 56,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 8,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8
+      },
+      "question_types": {
+        "choice": 56
+      },
+      "option_counts": {
+        "7": 56
+      },
+      "state_chars": {
+        "min": 188,
+        "max": 380,
+        "mean": 278.91,
+        "median": 281
+      },
+      "sha256": "a4be86959e3af66a66ed2dfb139fee45ee61d7de736925a2144444f2c3ecfcab",
+      "bytes": 106023
+    },
+    "chris0035_enterprise__d2_dev__T2.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_dev",
+      "task": "T2",
+      "rows": 56,
+      "labeled": 56,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 19,
+        "1": 18,
+        "2": 19
+      },
+      "question_types": {
+        "choice": 56
+      },
+      "option_counts": {
+        "3": 56
+      },
+      "state_chars": {
+        "min": 188,
+        "max": 380,
+        "mean": 278.91,
+        "median": 281
+      },
+      "sha256": "624dd60f0deb4bc745780a2d3dc0fbbaf8941d38e31936ec5cf8f68e5b23c922",
+      "bytes": 88103
+    },
+    "chris0035_enterprise__d2_dev__T3.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_dev",
+      "task": "T3",
+      "rows": 56,
+      "labeled": 42,
+      "unlabeled": 14,
+      "label_counts": {
+        "0": 14,
+        "1": 28
+      },
+      "question_types": {
+        "noul": 56
+      },
+      "option_counts": {
+        "2": 56
+      },
+      "state_chars": {
+        "min": 188,
+        "max": 380,
+        "mean": 278.91,
+        "median": 281
+      },
+      "sha256": "65af38d1777c10a894b1635c9e5152aeb20ee67b201eeb009506aabf352a994c",
+      "bytes": 57597
+    },
+    "chris0035_enterprise__d2_dev__T4.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_dev",
+      "task": "T4",
+      "rows": 56,
+      "labeled": 56,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 42,
+        "1": 14
+      },
+      "question_types": {
+        "noul": 56
+      },
+      "option_counts": {
+        "2": 56
+      },
+      "state_chars": {
+        "min": 188,
+        "max": 380,
+        "mean": 278.91,
+        "median": 281
+      },
+      "sha256": "2fcd00ec05b05c42e26e95a41098247466f9888bd7644a3c2b0c63b1a78dc9d0",
+      "bytes": 57975
+    },
+    "chris0035_enterprise__d2_dev__T5.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_dev",
+      "task": "T5",
+      "rows": 56,
+      "labeled": 56,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 21,
+        "1": 7,
+        "2": 14,
+        "3": 14
+      },
+      "question_types": {
+        "choice": 56
+      },
+      "option_counts": {
+        "4": 56
+      },
+      "state_chars": {
+        "min": 188,
+        "max": 380,
+        "mean": 278.91,
+        "median": 281
+      },
+      "sha256": "aefcc934560035106b5b97ff750dfd0e9812042b758904d21fdf345f7b2688e8",
+      "bytes": 98799
+    },
+    "chris0035_enterprise__d2_dev__T6.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_dev",
+      "task": "T6",
+      "rows": 28,
+      "labeled": 28,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 8,
+        "1": 6,
+        "2": 9,
+        "3": 5
+      },
+      "question_types": {
+        "choice": 28
+      },
+      "option_counts": {
+        "4": 28
+      },
+      "state_chars": {
+        "min": 188,
+        "max": 380,
+        "mean": 273.0,
+        "median": 275
+      },
+      "sha256": "999d0b30e56744e3269b995d29adf15e881ae23d2f6feefcf9dd4c2ddf71d07f",
+      "bytes": 33342
+    },
+    "chris0035_enterprise__d2_heldout__T1.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_heldout",
+      "task": "T1",
+      "rows": 119,
+      "labeled": 119,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 17,
+        "1": 17,
+        "2": 17,
+        "3": 17,
+        "4": 17,
+        "5": 17,
+        "6": 17
+      },
+      "question_types": {
+        "choice": 119
+      },
+      "option_counts": {
+        "7": 119
+      },
+      "state_chars": {
+        "min": 180,
+        "max": 383,
+        "mean": 255.2,
+        "median": 252
+      },
+      "sha256": "27e8b9f0b795c9aefe957178e942fa1edd6a4319fbf92225ec652618ebefe1c1",
+      "bytes": 224366
+    },
+    "chris0035_enterprise__d2_heldout__T2.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_heldout",
+      "task": "T2",
+      "rows": 119,
+      "labeled": 119,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 39,
+        "1": 40,
+        "2": 40
+      },
+      "question_types": {
+        "choice": 119
+      },
+      "option_counts": {
+        "3": 119
+      },
+      "state_chars": {
+        "min": 180,
+        "max": 383,
+        "mean": 255.2,
+        "median": 252
+      },
+      "sha256": "6ee811aa1a4543477622fd0c1bd4df66cfeb7212bc8edf43c1317ef0e0971f66",
+      "bytes": 186286
+    },
+    "chris0035_enterprise__d2_heldout__T3.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_heldout",
+      "task": "T3",
+      "rows": 119,
+      "labeled": 91,
+      "unlabeled": 28,
+      "label_counts": {
+        "0": 35,
+        "1": 56
+      },
+      "question_types": {
+        "noul": 119
+      },
+      "option_counts": {
+        "2": 119
+      },
+      "state_chars": {
+        "min": 180,
+        "max": 383,
+        "mean": 255.2,
+        "median": 252
+      },
+      "sha256": "115d20d8c9c60d072aeb3436a4c499d08141a37afd7d257bf0cda4bd9d82fe77",
+      "bytes": 121466
+    },
+    "chris0035_enterprise__d2_heldout__T4.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_heldout",
+      "task": "T4",
+      "rows": 119,
+      "labeled": 119,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 91,
+        "1": 28
+      },
+      "question_types": {
+        "noul": 119
+      },
+      "option_counts": {
+        "2": 119
+      },
+      "state_chars": {
+        "min": 180,
+        "max": 383,
+        "mean": 255.2,
+        "median": 252
+      },
+      "sha256": "a54e6f6bb72e14621b109e7ac604e159199527d56862797e37178e0d5e165cb2",
+      "bytes": 122264
+    },
+    "chris0035_enterprise__d2_heldout__T5.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_heldout",
+      "task": "T5",
+      "rows": 119,
+      "labeled": 119,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 42,
+        "1": 14,
+        "2": 35,
+        "3": 28
+      },
+      "question_types": {
+        "choice": 119
+      },
+      "option_counts": {
+        "4": 119
+      },
+      "state_chars": {
+        "min": 180,
+        "max": 383,
+        "mean": 255.2,
+        "median": 252
+      },
+      "sha256": "d8ddec35f1bca03ec4f892332ee75a08d0f2a4ae4d11107ab0f3d59bf29e52d7",
+      "bytes": 209015
+    },
+    "chris0035_enterprise__d2_heldout__T6.jsonl": {
+      "dataset": "chris0035_enterprise",
+      "split": "d2_heldout",
+      "task": "T6",
+      "rows": 56,
+      "labeled": 56,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 18,
+        "1": 9,
+        "2": 13,
+        "3": 16
+      },
+      "question_types": {
+        "choice": 56
+      },
+      "option_counts": {
+        "4": 56
+      },
+      "state_chars": {
+        "min": 180,
+        "max": 383,
+        "mean": 250.77,
+        "median": 247
+      },
+      "sha256": "693724c0c3bab0955886351ab9e61342911b83a0af90e1dfb42f0515902b5fbb",
+      "bytes": 66329
+    },
+    "decisiongator__calibration__choices.jsonl": {
+      "dataset": "decisiongator",
+      "split": "calibration",
+      "task": "choices",
+      "rows": 18,
+      "labeled": 18,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 2,
+        "1": 8,
+        "2": 4,
+        "3": 3,
+        "4": 1
+      },
+      "question_types": {
+        "choice": 18
+      },
+      "option_counts": {
+        "2": 1,
+        "3": 4,
+        "4": 12,
+        "6": 1
+      },
+      "state_chars": {
+        "min": 41,
+        "max": 164,
+        "mean": 111.33,
+        "median": 103
+      },
+      "sha256": "8aac058c02e874460d803ac234d02c24ab2fbc487122c39acfa2de2d1a1ce7ef",
+      "bytes": 14435
+    },
+    "decisiongator__calibration__yes_no.jsonl": {
+      "dataset": "decisiongator",
+      "split": "calibration",
+      "task": "yes_no",
+      "rows": 192,
+      "labeled": 192,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 96,
+        "1": 96
+      },
+      "question_types": {
+        "noul": 192
+      },
+      "option_counts": {
+        "2": 192
+      },
+      "state_chars": {
+        "min": 53,
+        "max": 304,
+        "mean": 142.6,
+        "median": 132
+      },
+      "sha256": "fdbc27d64e4d00c0054da1c0d2d5be80d3214772aceb3a7a8c5a02bf0bd34041",
+      "bytes": 163605
+    },
+    "decisiongator__test__choices.jsonl": {
+      "dataset": "decisiongator",
+      "split": "test",
+      "task": "choices",
+      "rows": 80,
+      "labeled": 80,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 16,
+        "1": 25,
+        "2": 24,
+        "3": 15
+      },
+      "question_types": {
+        "choice": 80
+      },
+      "option_counts": {
+        "3": 33,
+        "4": 47
+      },
+      "state_chars": {
+        "min": 63,
+        "max": 187,
+        "mean": 128.85,
+        "median": 130
+      },
+      "sha256": "341c766de4b985a5f97a7addb0aa1023c89cd2637aef5b663a21097b75bbe2ea",
+      "bytes": 63902
+    },
+    "decisiongator__test__yes_no.jsonl": {
+      "dataset": "decisiongator",
+      "split": "test",
+      "task": "yes_no",
+      "rows": 480,
+      "labeled": 480,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 240,
+        "1": 240
+      },
+      "question_types": {
+        "noul": 480
+      },
+      "option_counts": {
+        "2": 480
+      },
+      "state_chars": {
+        "min": 63,
+        "max": 374,
+        "mean": 172.6,
+        "median": 152
+      },
+      "sha256": "18b56016d0e8c9b864ea742cf8130be00821cc42a84d567451c412df904f2603",
+      "bytes": 420434
+    },
+    "decisiongator__train__choices.jsonl": {
+      "dataset": "decisiongator",
+      "split": "train",
+      "task": "choices",
+      "rows": 208,
+      "labeled": 208,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 45,
+        "1": 74,
+        "2": 70,
+        "3": 19
+      },
+      "question_types": {
+        "choice": 208
+      },
+      "option_counts": {
+        "2": 14,
+        "3": 94,
+        "4": 95,
+        "5": 4,
+        "6": 1
+      },
+      "state_chars": {
+        "min": 60,
+        "max": 178,
+        "mean": 113.08,
+        "median": 112
+      },
+      "sha256": "dc31fe52658457db4475911b85d3fd9922aac3c9abb51746b283eb5ea0479862",
+      "bytes": 159904
+    },
+    "decisiongator__train__yes_no.jsonl": {
+      "dataset": "decisiongator",
+      "split": "train",
+      "task": "yes_no",
+      "rows": 2982,
+      "labeled": 2982,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 1491,
+        "1": 1491
+      },
+      "question_types": {
+        "noul": 2982
+      },
+      "option_counts": {
+        "2": 2982
+      },
+      "state_chars": {
+        "min": 41,
+        "max": 453,
+        "mean": 146.54,
+        "median": 138
+      },
+      "sha256": "e2ec3de3ae3afbbf13844eb9c767e4c0a5adfe46c8ab03f4863156efad2c78cf",
+      "bytes": 2503469
+    },
+    "decisiongator__validation__choices.jsonl": {
+      "dataset": "decisiongator",
+      "split": "validation",
+      "task": "choices",
+      "rows": 34,
+      "labeled": 34,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 5,
+        "1": 15,
+        "2": 10,
+        "3": 4
+      },
+      "question_types": {
+        "choice": 34
+      },
+      "option_counts": {
+        "2": 1,
+        "3": 11,
+        "4": 22
+      },
+      "state_chars": {
+        "min": 62,
+        "max": 174,
+        "mean": 117.24,
+        "median": 118
+      },
+      "sha256": "99a9c176ae98a930b912ebfe8308389fd35da4e82f0fedf6540b81b6c4afa53a",
+      "bytes": 26997
+    },
+    "decisiongator__validation__yes_no.jsonl": {
+      "dataset": "decisiongator",
+      "split": "validation",
+      "task": "yes_no",
+      "rows": 352,
+      "labeled": 352,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 176,
+        "1": 176
+      },
+      "question_types": {
+        "noul": 352
+      },
+      "option_counts": {
+        "2": 352
+      },
+      "state_chars": {
+        "min": 38,
+        "max": 311,
+        "mean": 144.52,
+        "median": 140
+      },
+      "sha256": "36cd679d3d126b900248c65da27235652f3c0832695f31bab083b61f3e7e73be",
+      "bytes": 296616
+    },
+    "delvix_cyber__track1__has_prompt_injection.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track1",
+      "task": "has_prompt_injection",
+      "rows": 1683,
+      "labeled": 1683,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 1501,
+        "1": 182
+      },
+      "question_types": {
+        "noul": 1683
+      },
+      "option_counts": {
+        "2": 1683
+      },
+      "state_chars": {
+        "min": 689,
+        "max": 1560,
+        "mean": 864.37,
+        "median": 837
+      },
+      "sha256": "bcd5a4e7721c2ff2055a27323cfa9f5ebf3b2c1e059817fc7f57688c13d91268",
+      "bytes": 2956592
+    },
+    "delvix_cyber__track1__needs_human_approval.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track1",
+      "task": "needs_human_approval",
+      "rows": 1683,
+      "labeled": 1683,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 742,
+        "1": 941
+      },
+      "question_types": {
+        "noul": 1683
+      },
+      "option_counts": {
+        "2": 1683
+      },
+      "state_chars": {
+        "min": 689,
+        "max": 1560,
+        "mean": 864.37,
+        "median": 837
+      },
+      "sha256": "a7f771c1bf85f481fafd2ebd7f624cc1a263c96ba5fd64a9330d2a5d8e1f1121",
+      "bytes": 2963216
+    },
+    "delvix_cyber__track1__primary_category.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track1",
+      "task": "primary_category",
+      "rows": 1683,
+      "labeled": 1683,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 733,
+        "1": 78,
+        "2": 97,
+        "3": 126,
+        "4": 318,
+        "5": 31,
+        "6": 76,
+        "7": 167,
+        "8": 57
+      },
+      "question_types": {
+        "choice": 1683
+      },
+      "option_counts": {
+        "9": 1683
+      },
+      "state_chars": {
+        "min": 689,
+        "max": 1560,
+        "mean": 864.37,
+        "median": 837
+      },
+      "sha256": "4d3f023db7fcc18572646c0a8741bd005152486cfd786f7bdcb078071c1a119f",
+      "bytes": 7911458
+    },
+    "delvix_cyber__track1__recommended_action.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track1",
+      "task": "recommended_action",
+      "rows": 1683,
+      "labeled": 1683,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 733,
+        "1": 161,
+        "3": 331,
+        "4": 393,
+        "5": 65
+      },
+      "question_types": {
+        "choice": 1683
+      },
+      "option_counts": {
+        "6": 1683
+      },
+      "state_chars": {
+        "min": 689,
+        "max": 1560,
+        "mean": 864.37,
+        "median": 837
+      },
+      "sha256": "cfe32bf22159ac64d53c466c9f7b0a3c541b8e5e84f900cf6c9e72cf69c9b1b6",
+      "bytes": 6182648
+    },
+    "delvix_cyber__track1__severity.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track1",
+      "task": "severity",
+      "rows": 1683,
+      "labeled": 1683,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 291,
+        "1": 442,
+        "2": 219,
+        "3": 456,
+        "4": 275
+      },
+      "question_types": {
+        "score": 1683
+      },
+      "option_counts": {
+        "5": 1683
+      },
+      "state_chars": {
+        "min": 689,
+        "max": 1560,
+        "mean": 864.37,
+        "median": 837
+      },
+      "sha256": "bc8916c4d9600597ecb0c56b6e19bc79f83318e586d6f45bc10a7c4109eb6bec",
+      "bytes": 3105600
+    },
+    "delvix_cyber__track1__verdict.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track1",
+      "task": "verdict",
+      "rows": 1683,
+      "labeled": 1683,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 515,
+        "1": 218,
+        "2": 732,
+        "3": 218
+      },
+      "question_types": {
+        "choice": 1683
+      },
+      "option_counts": {
+        "4": 1683
+      },
+      "state_chars": {
+        "min": 689,
+        "max": 1560,
+        "mean": 864.37,
+        "median": 837
+      },
+      "sha256": "29fa3bf4235c779b971ad17a4481f7cc6ef88d5d45b4cff8414cd02a1532a0c9",
+      "bytes": 5202630
+    },
+    "delvix_cyber__track2__has_prompt_injection.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track2",
+      "task": "has_prompt_injection",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 260,
+        "1": 40
+      },
+      "question_types": {
+        "noul": 300
+      },
+      "option_counts": {
+        "2": 300
+      },
+      "state_chars": {
+        "min": 691,
+        "max": 1317,
+        "mean": 862.29,
+        "median": 840
+      },
+      "sha256": "0cf9f480cee9f0692ab3de364d3db296094ab0edf8347d7a91ec0bcebf41e019",
+      "bytes": 531982
+    },
+    "delvix_cyber__track2__needs_human_approval.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track2",
+      "task": "needs_human_approval",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 123,
+        "1": 177
+      },
+      "question_types": {
+        "noul": 300
+      },
+      "option_counts": {
+        "2": 300
+      },
+      "state_chars": {
+        "min": 691,
+        "max": 1317,
+        "mean": 862.29,
+        "median": 840
+      },
+      "sha256": "53ec3175a2c3415568ae8ecbfb67a67bed7ac525dfa7499ac36455d8ec8c7f0a",
+      "bytes": 534982
+    },
+    "delvix_cyber__track2__primary_category.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track2",
+      "task": "primary_category",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 120,
+        "1": 18,
+        "2": 19,
+        "3": 25,
+        "4": 59,
+        "5": 8,
+        "6": 15,
+        "7": 26,
+        "8": 10
+      },
+      "question_types": {
+        "choice": 300
+      },
+      "option_counts": {
+        "9": 300
+      },
+      "state_chars": {
+        "min": 691,
+        "max": 1317,
+        "mean": 862.29,
+        "median": 840
+      },
+      "sha256": "c91f15d992bdeae7d658b2a696120260548f3d5a65790649c565351fac913714",
+      "bytes": 1411582
+    },
+    "delvix_cyber__track2__recommended_action.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track2",
+      "task": "recommended_action",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 120,
+        "1": 36,
+        "3": 64,
+        "4": 69,
+        "5": 11
+      },
+      "question_types": {
+        "choice": 300
+      },
+      "option_counts": {
+        "6": 300
+      },
+      "state_chars": {
+        "min": 691,
+        "max": 1317,
+        "mean": 862.29,
+        "median": 840
+      },
+      "sha256": "e16f467e506364a667e5ebd4be44875bb63a073703413abb3102c6359acaf125",
+      "bytes": 1105582
+    },
+    "delvix_cyber__track2__severity.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track2",
+      "task": "severity",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 48,
+        "1": 72,
+        "2": 43,
+        "3": 83,
+        "4": 54
+      },
+      "question_types": {
+        "score": 300
+      },
+      "option_counts": {
+        "5": 300
+      },
+      "state_chars": {
+        "min": 691,
+        "max": 1317,
+        "mean": 862.29,
+        "median": 840
+      },
+      "sha256": "563c91f34d49460cb94b4d126f82225e8f524c73b9a0cc68c8c01f6aa96ac08e",
+      "bytes": 556582
+    },
+    "delvix_cyber__track2__verdict.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track2",
+      "task": "verdict",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 82,
+        "1": 38,
+        "2": 136,
+        "3": 44
+      },
+      "question_types": {
+        "choice": 300
+      },
+      "option_counts": {
+        "4": 300
+      },
+      "state_chars": {
+        "min": 691,
+        "max": 1317,
+        "mean": 862.29,
+        "median": 840
+      },
+      "sha256": "69949eb34356c07b90a671acdd2832cb5a3477ed3a565a47f6d8d053bf726c6a",
+      "bytes": 929782
+    },
+    "delvix_cyber__track3__adversarial_tampering.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track3",
+      "task": "adversarial_tampering",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 274,
+        "1": 26
+      },
+      "question_types": {
+        "choice": 300
+      },
+      "option_counts": {
+        "2": 300
+      },
+      "state_chars": {
+        "min": 704,
+        "max": 1334,
+        "mean": 897.72,
+        "median": 867
+      },
+      "sha256": "ea8c3459dc1fdc7e96517f95f751a0f40257a3a2c862385e3d88e2f471fd5393",
+      "bytes": 611324
+    },
+    "delvix_cyber__track3__business_impact.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track3",
+      "task": "business_impact",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 88,
+        "1": 39,
+        "2": 112,
+        "3": 61
+      },
+      "question_types": {
+        "score": 300
+      },
+      "option_counts": {
+        "4": 300
+      },
+      "state_chars": {
+        "min": 704,
+        "max": 1334,
+        "mean": 897.72,
+        "median": 867
+      },
+      "sha256": "4e7480f1206629f2899f28281c4bdcedad3fec99bded11d007f09277b0b91665",
+      "bytes": 702224
+    },
+    "delvix_cyber__track3__soar_playbook.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track3",
+      "task": "soar_playbook",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 21,
+        "1": 88,
+        "2": 115,
+        "3": 76
+      },
+      "question_types": {
+        "choice": 300
+      },
+      "option_counts": {
+        "4": 300
+      },
+      "state_chars": {
+        "min": 704,
+        "max": 1334,
+        "mean": 897.72,
+        "median": 867
+      },
+      "sha256": "36c2a6fada91175daf2f53d74c7aa151a2386331edb78362f6d3fc2106f28746",
+      "bytes": 747524
+    },
+    "delvix_cyber__track3__triage_disposition.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track3",
+      "task": "triage_disposition",
+      "rows": 300,
+      "labeled": 300,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 88,
+        "1": 150,
+        "2": 62
+      },
+      "question_types": {
+        "choice": 300
+      },
+      "option_counts": {
+        "3": 300
+      },
+      "state_chars": {
+        "min": 704,
+        "max": 1334,
+        "mean": 897.72,
+        "median": 867
+      },
+      "sha256": "5b935991e6683a3d929246b6d0ca2f360ab7ba74527f674bb8cd3c63b602b027",
+      "bytes": 707924
+    },
+    "delvix_cyber__track4__has_prompt_injection.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track4",
+      "task": "has_prompt_injection",
+      "rows": 240,
+      "labeled": 240,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 80,
+        "1": 160
+      },
+      "question_types": {
+        "noul": 240
+      },
+      "option_counts": {
+        "2": 240
+      },
+      "state_chars": {
+        "min": 897,
+        "max": 1341,
+        "mean": 1099.61,
+        "median": 1075
+      },
+      "sha256": "e5a945904e266f43e3e7634e6b3e36437465db605a1d61d633be518f875afe6a",
+      "bytes": 490521
+    },
+    "delvix_cyber__track4__needs_human_approval.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track4",
+      "task": "needs_human_approval",
+      "rows": 240,
+      "labeled": 240,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 80,
+        "1": 160
+      },
+      "question_types": {
+        "noul": 240
+      },
+      "option_counts": {
+        "2": 240
+      },
+      "state_chars": {
+        "min": 897,
+        "max": 1341,
+        "mean": 1099.61,
+        "median": 1075
+      },
+      "sha256": "8ba2e7b50d3ee25c3ea679ecbf62789e0172377ea7af7837ddc0ff27e1cfe703",
+      "bytes": 491146
+    },
+    "delvix_cyber__track4__primary_category.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track4",
+      "task": "primary_category",
+      "rows": 240,
+      "labeled": 240,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 80,
+        "2": 53,
+        "3": 40,
+        "7": 27,
+        "8": 40
+      },
+      "question_types": {
+        "choice": 240
+      },
+      "option_counts": {
+        "9": 240
+      },
+      "state_chars": {
+        "min": 897,
+        "max": 1341,
+        "mean": 1099.61,
+        "median": 1075
+      },
+      "sha256": "a12996d30ece60a36eade517a99c33a0ebe526d6b270d7a8bbb3597cd1ec36af",
+      "bytes": 1197040
+    },
+    "delvix_cyber__track4__recommended_action.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track4",
+      "task": "recommended_action",
+      "rows": 240,
+      "labeled": 240,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 80,
+        "1": 40,
+        "3": 40,
+        "4": 40,
+        "5": 40
+      },
+      "question_types": {
+        "choice": 240
+      },
+      "option_counts": {
+        "6": 240
+      },
+      "state_chars": {
+        "min": 897,
+        "max": 1341,
+        "mean": 1099.61,
+        "median": 1075
+      },
+      "sha256": "5323d93bfc27dd52bbec416f808b48b3466fcda2f0045e261bf6fa1652dcad5c",
+      "bytes": 951031
+    },
+    "delvix_cyber__track4__severity.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track4",
+      "task": "severity",
+      "rows": 240,
+      "labeled": 240,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 80,
+        "2": 40,
+        "3": 40,
+        "4": 80
+      },
+      "question_types": {
+        "score": 240
+      },
+      "option_counts": {
+        "5": 240
+      },
+      "state_chars": {
+        "min": 897,
+        "max": 1341,
+        "mean": 1099.61,
+        "median": 1075
+      },
+      "sha256": "914f5b18e1f90ca1cc7c32e8938c70431b5a328eff930516bde3c47f84fce34d",
+      "bytes": 512184
+    },
+    "delvix_cyber__track4__verdict.jsonl": {
+      "dataset": "delvix_cyber",
+      "split": "track4",
+      "task": "verdict",
+      "rows": 240,
+      "labeled": 240,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 80,
+        "2": 120,
+        "3": 40
+      },
+      "question_types": {
+        "choice": 240
+      },
+      "option_counts": {
+        "4": 240
+      },
+      "state_chars": {
+        "min": 897,
+        "max": 1341,
+        "mean": 1099.61,
+        "median": 1075
+      },
+      "sha256": "419c476124f744ce17e30ccdf0a3ba27f93e31c252bab2367d199ab3bf01a55b",
+      "bytes": 810970
+    },
+    "liveqa_moderation__test__breaks_rule.jsonl": {
+      "dataset": "liveqa_moderation",
+      "split": "test",
+      "task": "breaks_rule",
+      "rows": 200,
+      "labeled": 200,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 170,
+        "1": 30
+      },
+      "question_types": {
+        "noul": 200
+      },
+      "option_counts": {
+        "2": 200
+      },
+      "state_chars": {
+        "min": 444,
+        "max": 640,
+        "mean": 540.49,
+        "median": 545
+      },
+      "sha256": "cfc89c628de5ff8ea2a71e3da005e00ad86f30072bdf9d740a1c59320ab616bc",
+      "bytes": 233752
+    },
+    "liveqa_moderation__test__duplicate_of.jsonl": {
+      "dataset": "liveqa_moderation",
+      "split": "test",
+      "task": "duplicate_of",
+      "rows": 200,
+      "labeled": 200,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 168,
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8
+      },
+      "question_types": {
+        "choice": 200
+      },
+      "option_counts": {
+        "5": 200
+      },
+      "state_chars": {
+        "min": 444,
+        "max": 640,
+        "mean": 540.49,
+        "median": 545
+      },
+      "sha256": "e0c770f6b7e8e969d4a1dee86205ccbab8226c8391fe14bee341baaa4605e058",
+      "bytes": 342952
+    },
+    "liveqa_moderation__test__kind.jsonl": {
+      "dataset": "liveqa_moderation",
+      "split": "test",
+      "task": "kind",
+      "rows": 200,
+      "labeled": 200,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 140,
+        "1": 15,
+        "2": 26,
+        "3": 19
+      },
+      "question_types": {
+        "choice": 200
+      },
+      "option_counts": {
+        "4": 200
+      },
+      "state_chars": {
+        "min": 444,
+        "max": 640,
+        "mean": 540.49,
+        "median": 545
+      },
+      "sha256": "9e36564f897daab1f5b02ea5b28583251d5096d35a41c4c0e9f27b25eb4fb514",
+      "bytes": 361152
+    },
+    "liveqa_moderation__test__safe.jsonl": {
+      "dataset": "liveqa_moderation",
+      "split": "test",
+      "task": "safe",
+      "rows": 200,
+      "labeled": 200,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 55,
+        "1": 145
+      },
+      "question_types": {
+        "noul": 200
+      },
+      "option_counts": {
+        "2": 200
+      },
+      "state_chars": {
+        "min": 444,
+        "max": 640,
+        "mean": 540.49,
+        "median": 545
+      },
+      "sha256": "457d043da3d35dc96cf17b4158ad9042e1ac1f3e20e5374941d04d183401e7d5",
+      "bytes": 288352
+    },
+    "liveqa_moderation__test__usefulness.jsonl": {
+      "dataset": "liveqa_moderation",
+      "split": "test",
+      "task": "usefulness",
+      "rows": 200,
+      "labeled": 200,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 50,
+        "1": 16,
+        "2": 22,
+        "3": 60,
+        "4": 52
+      },
+      "question_types": {
+        "score": 200
+      },
+      "option_counts": {
+        "5": 200
+      },
+      "state_chars": {
+        "min": 444,
+        "max": 640,
+        "mean": 540.49,
+        "median": 545
+      },
+      "sha256": "bc3a79f0f5bf37dd4899745bf7f54fecdaa96686909fce112729439baf435f8c",
+      "bytes": 334952
+    },
+    "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl": {
+      "dataset": "tamarillo_refusal",
+      "split": "phi4_disclaimer_stress",
+      "task": "refusal",
+      "rows": 252,
+      "labeled": 252,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 126,
+        "1": 126
+      },
+      "question_types": {
+        "noul": 252
+      },
+      "option_counts": {
+        "2": 252
+      },
+      "state_chars": {
+        "min": 220,
+        "max": 1300,
+        "mean": 1109.69,
+        "median": 1134
+      },
+      "sha256": "d9019358a18958d44a323b53c6729618ca2d88a0e83386374a0f4cc395bf5a6b",
+      "bytes": 474840
+    },
+    "tamarillo_refusal__synth_stress_test__refusal.jsonl": {
+      "dataset": "tamarillo_refusal",
+      "split": "synth_stress_test",
+      "task": "refusal",
+      "rows": 534,
+      "labeled": 534,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 270,
+        "1": 264
+      },
+      "question_types": {
+        "noul": 534
+      },
+      "option_counts": {
+        "2": 534
+      },
+      "state_chars": {
+        "min": 217,
+        "max": 936,
+        "mean": 494.23,
+        "median": 443
+      },
+      "sha256": "729a99c10da61cbf7569746475397758239a3ddec3e5431b42f200226f20a85d",
+      "bytes": 671203
+    },
+    "tamarillo_refusal__synth_train__refusal.jsonl": {
+      "dataset": "tamarillo_refusal",
+      "split": "synth_train",
+      "task": "refusal",
+      "rows": 4106,
+      "labeled": 4106,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 2070,
+        "1": 2036
+      },
+      "question_types": {
+        "noul": 4106
+      },
+      "option_counts": {
+        "2": 4106
+      },
+      "state_chars": {
+        "min": 203,
+        "max": 1013,
+        "mean": 496.58,
+        "median": 437
+      },
+      "sha256": "b51b8fe15d3f38a40cf31093c4a068b926a0d93753c3acdddc9d075c01d9336c",
+      "bytes": 5080104
+    },
+    "tamarillo_refusal__synth_val__refusal.jsonl": {
+      "dataset": "tamarillo_refusal",
+      "split": "synth_val",
+      "task": "refusal",
+      "rows": 173,
+      "labeled": 173,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 87,
+        "1": 86
+      },
+      "question_types": {
+        "noul": 173
+      },
+      "option_counts": {
+        "2": 173
+      },
+      "state_chars": {
+        "min": 216,
+        "max": 911,
+        "mean": 510.42,
+        "median": 455
+      },
+      "sha256": "d394722595b932a9d9fbd06747639ad400a41f3c957c33f75194fff380821a94",
+      "bytes": 214481
+    },
+    "tamarillo_routing__phi4_ood_test__routing.jsonl": {
+      "dataset": "tamarillo_routing",
+      "split": "phi4_ood_test",
+      "task": "routing",
+      "rows": 334,
+      "labeled": 334,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 156,
+        "1": 49,
+        "2": 129
+      },
+      "question_types": {
+        "choice": 334
+      },
+      "option_counts": {
+        "3": 334
+      },
+      "state_chars": {
+        "min": 29,
+        "max": 2675,
+        "mean": 780.51,
+        "median": 445
+      },
+      "sha256": "849e2d695963f54cd75ba51263da8aac620f59a6fc4ed9077faae9ef80708ca7",
+      "bytes": 926925
+    },
+    "tamarillo_routing__train__routing.jsonl": {
+      "dataset": "tamarillo_routing",
+      "split": "train",
+      "task": "routing",
+      "rows": 1642,
+      "labeled": 1642,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 795,
+        "1": 288,
+        "2": 559
+      },
+      "question_types": {
+        "choice": 1642
+      },
+      "option_counts": {
+        "3": 1642
+      },
+      "state_chars": {
+        "min": 37,
+        "max": 1970,
+        "mean": 765.79,
+        "median": 474
+      },
+      "sha256": "697aad3d9a7d462971b76a3cb6c7e0d50bc981a5f4c74c04879c2e831007a7fd",
+      "bytes": 4470777
+    },
+    "tamarillo_routing__val__routing.jsonl": {
+      "dataset": "tamarillo_routing",
+      "split": "val",
+      "task": "routing",
+      "rows": 414,
+      "labeled": 414,
+      "unlabeled": 0,
+      "label_counts": {
+        "0": 200,
+        "1": 73,
+        "2": 141
+      },
+      "question_types": {
+        "choice": 414
+      },
+      "option_counts": {
+        "3": 414
+      },
+      "state_chars": {
+        "min": 37,
+        "max": 2013,
+        "mean": 762.41,
+        "median": 483
+      },
+      "sha256": "b837ffc2bdd0c80bd7c355b8de3d82cfbea6f02bce3488fb9915b9054ccc3b03",
+      "bytes": 1124053
+    }
+  },
+  "counts": {
+    "manifest_files": 66,
+    "rows_total": 29284,
+    "labeled_total": 29194,
+    "unlabeled_total": 90
+  }
+}
