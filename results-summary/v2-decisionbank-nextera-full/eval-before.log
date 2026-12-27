@@ -1,0 +1,28 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+  [before] rank 0/2 memakai cuda:0 (Tesla T4) | device_count=2
+  [before] rank 1/2 memakai cuda:1 (Tesla T4) | device_count=2
+  [before] eval paralel 2 GPU | ckpt ckpt_init | amp True | batch/GPU 16
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1225 12:59:22.518551420 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+  [before/dev] rank0 inferensi 1600/7811 (10.0s)
+  [before/dev] rank0 inferensi 3200/7811 (16.6s)
+  [before/dev] rank0 inferensi 4800/7811 (25.6s)
+  [before/dev] rank0 inferensi 6400/7811 (44.7s)
+  [before/dev] rank0 inferensi 7811/7811 (66.9s)
+  [before/dev] record per rank: [7811, 7810] (total 15621)
+  [before/dev] merge 15621 record -> records_dev_before.pt (68.1s)
+  [before/test] rank0 inferensi 1600/10700 (6.9s)
+  [before/test] rank0 inferensi 3200/10700 (15.3s)
+  [before/test] rank0 inferensi 4800/10700 (27.7s)
+  [before/test] rank0 inferensi 6400/10700 (49.1s)
+  [before/test] rank0 inferensi 8000/10700 (77.1s)
+  [before/test] rank0 inferensi 9600/10700 (104.2s)
+  [before/test] rank0 inferensi 10700/10700 (123.3s)
+  [before/test] record per rank: [10700, 10699] (total 21399)
+  [before/test] merge 21399 record -> records_test_before.pt (126.2s)
+  [before] rank devices: [(0, 0, 'Tesla T4', {'dev': 7811, 'test': 10700}), (1, 1, 'Tesla T4', {'dev': 7810, 'test': 10699})]
+  [before] eval paralel 2 GPU selesai

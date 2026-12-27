@@ -8,16 +8,16 @@ sebagai klaim Next-Laya dan sebaliknya.
 
 ## Tujuan
 
-- **Lebih ringan:** kandidat encoder lebih kecil dari Laya 322M. Arm 1 memakai
+- **Lebih ringan:** kandidat encoder lebih kecil dari Laya 322M. Arm 1 & 2 memakai
   `RikkaBotan/NexteraBERTv2-base` 128,75M + kepala Laya 2 layer = **143,72M** total.
 - **Lebih akurat:** target akhir adalah akurasi lebih tinggi daripada baseline Laya
-  pada arena keputusan yang sama. Arm 1 baru mengukur before (kepala acak) vs after
-  pada family unseen; perbandingan langsung melawan Laya donor belum dijalankan dan
-  belum diklaim.
+  pada arena keputusan yang sama. Arm 1 adalah diagnostik before/after; arm 2
+  membandingkan **arm 1 → arm 2** (skala data). Baseline Laya donor pada split yang
+  sama **belum dijalankan**, jadi belum ada klaim "lebih akurat daripada Laya".
 
 ## Arena dan aturan
 
-- Arena arm 1: **DecisionBank English** (`jgeuter/DecisionBank`, subset
+- Arena: **DecisionBank English** (`jgeuter/DecisionBank`, subset
   `DecisionBank-260k`, filter bahasa Inggris), split level family unseen
   (train 83 family, dev 7 family, test 7 family).
 - Hanya dataset nyata; laporkan semua angka termasuk regresi, kegagalan, skip, dan
@@ -29,7 +29,9 @@ sebagai klaim Next-Laya dan sebaliknya.
   (gitignored). Bobot belum boleh dirilis ke HF sebelum audit lisensi DecisionBank
   (campuran lisensi termasuk unknown/non-komersial).
 
-## Status: arm 1 selesai (diagnostik awal)
+## Status: arm 1 & arm 2 selesai (2×T4); baseline Laya donor belum
+
+### Arm 1 — diagnostik awal, sampel 24.000 baris
 
 Kernel: `muhammadyusufsintara/saya-english-decisionbank-nextera` (nama kernel lama,
 T4×2, COMPLETE ±36 menit; artefak mentah/log masih memuat path lama
@@ -40,26 +42,67 @@ T4×2, COMPLETE ±36 menit; artefak mentah/log masih memuat path lama
 | dev (15.621) | before → after raw | 1,1040 → 0,9152 | 0,3625 → 0,5638 | 0,0261 → 0,0708 | 0,5145 → 0,3960 |
 | test (21.399) | before → after raw | 1,1589 → 0,7322 | 0,3399 → **0,6662** | 0,0254 → 0,0450 | 0,5585 → 0,3235 |
 
-Catatan penting: test kalibrasi suhu per qtype yang di-fit di dev justru memburuk
-(ECE 0,0450 → 0,0579; Brier 0,3235 → 0,3252), regresi `boolq` (0,6151 → 0,5086),
-dan 33,21% item test terpotong (`score` 51,96%). Rincian lengkap dan bacaan apa adanya:
+Catatan arm 1: regresi `boolq` (0,6151 → 0,5086), kalibrasi suhu fit dev memburuk
+di test (ECE 0,0450 → 0,0579), test 33,21% terpotong (`score` 51,96%). Rincian:
 [`docs/01-arm-decisionbank-nextera.md`](docs/01-arm-decisionbank-nextera.md).
+
+### Arm 2 — skala data penuh 213.777 baris, resep sama
+
+Kernel: `muhammadyusufsintara/next-laya-arm2-decisionbank-nextera-full` (versi 2,
+T4×2, COMPLETE ±4 jam 10 menit; percobaan 1 ERROR sebelum training karena bug alias
+`_sp` di eval, sudah diperbaiki commit `5909cda`).
+
+Satu variabel diubah dari arm 1: train 24.000 → **seluruh pool train 213.777**
+(choice 137.647 / score 24.295 / noul 51.835); 0 skip, 0 gagal. DDP memakai
+213.776 (1 ekor dibuang karena ganjil), 106.888/rank, 13.361 step/rank/epoch,
+3.341 update/epoch, 6.682 update total; 3.340 update penuh 64 sampel + 1 update
+parsial 16 sampel per epoch (ekor tidak habis dibagi 64). Training internal
+13.915,1 dtk (parent 13.942,1 dtk; ±3 jam 52 menit; throughput 30,6–30,8 sampel/s
+global vs arm 1 32,1–32,5). Dua T4 terbukti dipakai: rank 0 `cuda:0`, rank 1
+`cuda:1`; peak teralokasi 4.383,9 / 4.385,1 MB; eval before/after masing-masing
+rank memproses dev `[7811, 7810]`, test `[10700, 10699]`.
+
+| arena | tahap | loss | akurasi | ECE | Brier |
+|---|---|---:|---:|---:|---:|
+| dev (15.621) | before → after raw | 1,1040 → 0,8310 | 0,3625 → **0,6374** | 0,0261 → 0,0835 | 0,5145 → 0,3417 |
+| dev (15.621) | after calibrated | 0,7877 | 0,6374 | **0,0321** | **0,3247** |
+| test (21.399) | before → after raw | 1,1589 → 0,5659 | 0,3399 → **0,7646** | 0,0254 → 0,0397 | 0,5585 → 0,2217 |
+| test (21.399) | after calibrated | **0,5596** | **0,7646** | 0,0399 | **0,2152** |
+
+Arm 1 → arm 2 (after raw): dev akurasi +7,36 pp, loss −0,0842, Brier −0,0543 tetapi
+ECE +0,0127; test akurasi **+9,84 pp**, loss −0,1663, ECE −0,0053, Brier −0,1018.
+Per baris test: +3.409 salah→benar, −1.302 benar→salah, net +2.107.
+
+Regresi yang wajib dibaca: dev `commands` akurasi −5,16 pp (0,5091 → 0,4575; Brier
+0,4817 → 0,5931); test `helpsteer3_pref` −3,92 pp (0,4537 → 0,4145); test
+`prosocial_safety` −0,34 pp (0,4327 → 0,4293); `boolq` naik akurasi +8,12 pp tetapi
+raw loss/ECE/Brier memburuk (0,7027→0,7654 / 0,0259→0,1036 / 0,4627→0,4859). Truncation
+train naik 9,90% → 15,02%; test tetap 33,21% (`score` 51,96%). Kalibrasi dev
+memperbaiki ECE/Brier dev dan Brier test, tetapi ECE test raw → calibrated sedikit
+memburuk (0,0397 → 0,0399) dan per family/qtype tidak konsisten (`score` 0,0524 →
+0,0704; `j11_llm_router` 0,0104 → 0,0739). Rincian lengkap:
+[`docs/02-arm-decisionbank-nextera-full.md`](docs/02-arm-decisionbank-nextera-full.md).
 
 ## Isi folder
 
 | Path | Isi |
 |---|---|
 | `notebooks/01-decisionbank-nextera.ipynb` | Notebook arm 1 (DDP 2 GPU training + eval paralel 2 GPU) |
-| `results-summary/v1-decisionbank-nextera/` | Ringkasan hasil, manifest, log, status (committed) |
+| `notebooks/02-decisionbank-nextera-full.ipynb` | Notebook arm 2 (pool train penuh 213.777; guard bukti 2 GPU) |
+| `results-summary/v1-decisionbank-nextera/` | Ringkasan hasil arm 1, manifest, log, status (committed) |
+| `results-summary/v2-decisionbank-nextera-full/` | Ringkasan hasil arm 2 + `perbandingan-arm1-arm2.csv`, bukti rank 2 GPU (committed) |
 | `docs/01-arm-decisionbank-nextera.md` | Laporan arm 1 lengkap + batasan |
+| `docs/02-arm-decisionbank-nextera-full.md` | Laporan arm 2 lengkap, perbandingan arm 1→2, regresi |
 | `results/arm1-decisionbank-nextera-hasil.zip` | Zip lokal 255 MB termasuk bobot + prediksi per baris (tidak di-commit) |
+| `results/arm2-decisionbank-nextera-hasil.zip` | Zip lokal 255 MB termasuk bobot + prediksi per baris (tidak di-commit) |
 
-## Langkah berikutnya (satu variabel per run)
+## Langkah berikutnya
 
-1. **Skala data** — 24.000 → 96.000 baris dari pool 213.777, resep sama, 2 epoch.
-2. **Epoch** — 2 → 4 epoch di 24.000 bila ingin cek plateau lebih murah.
-3. **Truncation/panjang** — tangani test truncation 33,21% dan score 51,96% dalam
-   batas posisi encoder.
-4. **Baseline Laya** — ukur Laya donor pada DecisionBank English yang sama agar klaim
-   "lebih ringan dan lebih akurat" punya pembanding langsung.
-5. **Kalibrasi** — protokol terpisah; jangan pakai suhu fit dev untuk klaim test.
+1. **Baseline Laya donor** pada DecisionBank English split yang sama (dev/test sama,
+   protokol before/after dan truncation sama) — syarat klaim "lebih ringan dan lebih
+   akurat daripada Laya".
+2. **Kalibrasi** protokol terpisah / per family; suhu fit dev belum bersih transfer
+   ke test.
+3. **Truncation/panjang** — tangani test 33,21% dan `score` 51,96% dalam batas posisi
+   encoder; juga selidiki regresi `commands` dan `helpsteer3_pref`.
+4. **Eksperimen lanjutan** satu variabel per run; jangan pakai test untuk seleksi.

@@ -1,0 +1,15 @@
+arm,tahap,catatan
+next-laya-arm2-nextera,encoder dimuat,RikkaBotan/NexteraBERTv2-base @ 4c7e93df | 143.72M params
+next-laya-arm2-db,dataset terunduh + SHA256 ok,6 shard
+next-laya-arm2-db,split + sampling terkunci,train 213777 / dev 15621 / test 21399
+next-laya-arm2-db,konversi item selesai,train 213777 dev 15621 test 21399 | total skip 0
+next-laya-arm2-nextera,gate save/reload lolos,max_diff=9.49e-06; ckpt_init disimpan
+next-laya-arm2-nextera,evaluasi sebelum mulai,DDP 2 GPU (encoder pretrained + head acak) di dev/test
+next-laya-arm2-nextera,evaluasi sebelum selesai,dev + test | DDP 2 GPU
+next-laya-arm2-nextera,training DDP mulai,2 GPU; soft CE; effective batch 64 = micro 8/GPU x 2 GPU x accum 4; 2 epoch
+next-laya-arm2-nextera,smoke fwd+bwd lolos (DDP 2 GPU),loss=1.1276 gnorm=0.2349
+next-laya-arm2-nextera,epoch 1/2 selesai,mean_loss=0.7304 waktu=6946.1s ckpt=ckpt_epoch1
+next-laya-arm2-nextera,epoch 2/2 selesai,mean_loss=0.4417 waktu=6968.1s ckpt=ckpt_final
+next-laya-arm2-nextera,training selesai (DDP 2 GPU),total 13942.1s
+next-laya-arm2-nextera,evaluasi sesudah mulai,DDP 2 GPU; dev + test
+next-laya-arm2-nextera,evaluasi sesudah selesai,"dev + test | temp=[1.5478702783584595, 1.5905141830444336, 1.7149202823638916]"

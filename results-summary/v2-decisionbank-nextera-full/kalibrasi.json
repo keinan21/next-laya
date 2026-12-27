@@ -1,0 +1,49 @@
+{
+  "fit_split": "dev (family unseen dari train)",
+  "fit_n": 15621,
+  "qtype_order": [
+    "choice",
+    "score",
+    "noul"
+  ],
+  "before": {
+    "temperature": [
+      0.999994158744812,
+      1.0000057220458984,
+      0.9999926686286926
+    ],
+    "temperature_clamped": {},
+    "n_by_bucket": {
+      "noul:2": 5970,
+      "choice:3-5": 1927,
+      "choice:2": 2414,
+      "score:3-5": 2360,
+      "score:6-10": 2527,
+      "choice:6-10": 389,
+      "choice:11+": 34
+    }
+  },
+  "after": {
+    "temperature": [
+      1.5478702783584595,
+      1.5905141830444336,
+      1.7149202823638916
+    ],
+    "temperature_by_options": {
+      "noul:2": 1.7149202823638916,
+      "choice:2": 1.3934366703033447,
+      "score:3-5": 1.5925850868225098,
+      "score:6-10": 1.5870356559753418
+    },
+    "temperature_clamped": {},
+    "n_by_bucket": {
+      "noul:2": 5970,
+      "choice:3-5": 1927,
+      "choice:2": 2414,
+      "score:3-5": 2360,
+      "score:6-10": 2527,
+      "choice:6-10": 389,
+      "choice:11+": 34
+    }
+  }
+}
