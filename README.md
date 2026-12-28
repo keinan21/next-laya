@@ -102,7 +102,14 @@ memburuk (0,0397 → 0,0399) dan per family/qtype tidak konsisten (`score` 0,052
 
 ## Langkah berikutnya
 
-0. **Arena fresh (docs/03):** sweep zero-shot/transfer arm 2 vs Laya/Julia-1/Bekko-68M
+0. **Arena fresh (docs/03–04):** kernel v2 **COMPLETE** — sweep zero-shot/transfer
+   selesai, 0 skip/error, hasil terverifikasi merge-ulang. Akurasi per sel
+   (66 sel): arm2-transfer mengungguli laya-zs di 47 sel (kalah 16, seri 3),
+   julia-zs 47 sel, bekko-zs 37 sel; regresi terdalam di Delvix
+   `recommended_action` (−26 pp). FT target **belum** dijalankan. Rincian:
+   [`docs/04-fresh-comparison-results.md`](docs/04-fresh-comparison-results.md),
+   ringkasan di `results-summary/v3-fresh-compare/`.
+0b. **Arena fresh (docs/03):** sweep zero-shot/transfer arm 2 vs Laya/Julia-1/Bekko-68M
    pada 6 dataset HF terpin (DecisionGator, Tamarillo routing+refusal, Chris0035,
    Delvix, LiveQA) — kernel `muhammadyusufsintara/next-laya-fresh-compare-zs`
    v1 ter-push (QUEUED 2026-12-27; dataset privat `next-laya-fresh-compare` v2

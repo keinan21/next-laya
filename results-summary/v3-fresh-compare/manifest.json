@@ -1,0 +1,15 @@
+{
+  "kernel": "muhammadyusufsintara/next-laya-fresh-compare-zs",
+  "kernel_version": 2,
+  "dataset": "muhammadyusufsintara/next-laya-fresh-compare-v3",
+  "protocol": "docs/03-fresh-comparison-protocol.md",
+  "arms": {
+    "arm2-transfer": "local arm2 DecisionBank-FT (transfer)",
+    "laya-zs": "convaiinnovations/laya-multilingual@d271d5625fc09acfb6e28398584275fdbec9134f",
+    "julia-zs": "SupersonicLabs/Julia-1@9c4e0c5870f7841fb74a23033eab723b3fea7bd7",
+    "bekko-zs": "hotchpotch/bekko-system-one-v0-68m@ab7685f23e5edbc1acb12ced4f2c4e12591efa69"
+  },
+  "run_ft": false,
+  "note": "kernel v1 ERROR before any model load (input zip not extracted); v2 COMPLETE. See docs/04.",
+  "audit": "fresh_compare.py merge re-run locally from downloaded preds reproduces all metrics.csv exactly (0 diffs, 4 models)."
+}

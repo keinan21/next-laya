@@ -1,0 +1,1119 @@
+[{"stream_name":"stderr","time":6.726275583,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.726335587,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.5240248990000005,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.524052436,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.524058728,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.524062758,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.097489417,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.097524951,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.097529928,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.097533466,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.537467183,"data":"diag /kaggle/input: [PosixPath('/kaggle/input/next-laya-fresh-compare-v3')]\n"}
+,{"stream_name":"stdout","time":10.379379684,"data":"candidate /kaggle/input/next-laya-fresh-compare-v3 manifests: True arm2: True\n"}
+,{"stream_name":"stdout","time":10.379404334,"data":"SCRIPT: /kaggle/input/next-laya-fresh-compare-v3/fresh_compare.py True\n"}
+,{"stream_name":"stdout","time":10.379413046,"data":"MANIFESTS: /kaggle/input/next-laya-fresh-compare-v3/manifests True 66\n"}
+,{"stream_name":"stdout","time":10.379415886,"data":"ARM2: /kaggle/input/next-laya-fresh-compare-v3/arm2_model True\n"}
+,{"stream_name":"stdout","time":10.675328491,"data":"+ /usr/bin/python3 -m pip install -q laya sentence-transformers transformers\u003e=5 safetensors huggingface_hub pyarrow tqdm\n"}
+,{"stream_name":"stdout","time":30.401220639,"data":"torch 2.11.0+cu130 | transformers 5.20.2 | laya 0.7.0\n"}
+,{"stream_name":"stdout","time":30.403186714,"data":"cuda devices: 2 ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":30.802353359,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":30.802372605,"data":"\n"}
+,{"stream_name":"stderr","time":30.802376466,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":34.519244267,"data":"laya -\u003e /kaggle/working/models/laya exists: True\n"}
+,{"stream_name":"stdout","time":39.874788844,"data":"julia -\u003e /kaggle/working/models/julia exists: True\n"}
+,{"stream_name":"stdout","time":42.912507612,"data":"bekko -\u003e /kaggle/working/models/bekko exists: True\n"}
+,{"stream_name":"stdout","time":43.265024675,"data":"semua checkpoint terpin lengkap\n"}
+,{"stream_name":"stdout","time":43.285117268,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py metrics-selftest\n"}
+,{"stream_name":"stdout","time":43.402356118,"data":"metrics-selftest PASS\n"}
+,{"stream_name":"stdout","time":43.420008927,"data":"metrics-selftest PASS\n"}
+,{"stream_name":"stdout","time":43.420028038,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py dry-adapters --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests\n"}
+,{"stream_name":"stdout","time":75.363512088,"data":"{\n"}
+,{"stream_name":"stdout","time":75.363553355,"data":"  \"files\": 66,\n"}
+,{"stream_name":"stdout","time":75.363559101,"data":"  \"rows\": 29284,\n"}
+,{"stream_name":"stdout","time":75.363563902,"data":"  \"failures\": {},\n"}
+,{"stream_name":"stdout","time":75.363569185,"data":"  \"examples\": {}\n"}
+,{"stream_name":"stdout","time":75.363573917,"data":"}\n"}
+,{"stream_name":"stdout","time":75.387669498,"data":"{\n"}
+,{"stream_name":"stdout","time":75.387711237,"data":"  \"files\": 66,\n"}
+,{"stream_name":"stdout","time":75.387717636,"data":"  \"rows\": 29284,\n"}
+,{"stream_name":"stdout","time":75.387722406,"data":"  \"failures\": {},\n"}
+,{"stream_name":"stdout","time":75.387727231,"data":"  \"examples\": {}\n"}
+,{"stream_name":"stdout","time":75.387731404,"data":"}\n"}
+,{"stream_name":"stdout","time":75.406049202,"data":"+ torchrun --standalone --nproc_per_node=2 /kaggle/working/fresh_compare.py eval --model arm2 --checkpoint /kaggle/input/next-laya-fresh-compare-v3/arm2_model --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --out /kaggle/working/results/zs-arm2-transfer/preds --batch 16\n"}
+,{"stream_name":"stderr","time":77.146235706,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":77.146259032,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":77.1462654,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":77.146271185,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":77.348226623,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":77.348265455,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":77.348272252,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":77.348278502,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":77.348283487,"data":"\n"}
+,{"stream_name":"stderr","time":77.348287922,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":77.348293057,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":77.348317774,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":77.348323015,"data":"W1228 04:56:45.116000 147 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":501.185839428,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":501.185891309,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":501.186359665,"data":"[rank0]:[W1228 05:03:49.009374794 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":501.392897604,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":501.392939803,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":501.39294685,"data":"[rank0]:[W1228 05:03:49.009374794 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":501.392952585,"data":"\n"}
+,{"stream_name":"stderr","time":501.392957704,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":501.392963239,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":501.392968215,"data":"[rank0]:[W1228 05:03:49.009374794 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stdout","time":501.878114388,"data":"{\n"}
+,{"stream_name":"stdout","time":501.878188837,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":501.87819624,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":501.878200607,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":501.878205193,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":501.878209868,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":501.878214155,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":501.878218124,"data":"  \"peak_allocated_mb\": 1239.5,\n"}
+,{"stream_name":"stdout","time":501.87822223,"data":"  \"peak_reserved_mb\": 1570.8,\n"}
+,{"stream_name":"stdout","time":501.878226186,"data":"  \"seconds\": 196.7,\n"}
+,{"stream_name":"stdout","time":501.878241204,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":501.878245493,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":501.8782499,"data":"    \"truncated\": 2118,\n"}
+,{"stream_name":"stdout","time":501.878253931,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":501.878258168,"data":"  },\n"}
+,{"stream_name":"stdout","time":501.878262462,"data":"  \"model\": \"arm2\",\n"}
+,{"stream_name":"stdout","time":501.878266765,"data":"  \"checkpoint\": \"/kaggle/input/next-laya-fresh-compare-v3/arm2_model\",\n"}
+,{"stream_name":"stdout","time":501.878271156,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":501.87827529,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878279886,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.8782958,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878312468,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878317312,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878321003,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878324708,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878328564,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878332268,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878336388,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878340318,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878344269,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878347598,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878351085,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878354643,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.87835804,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878361753,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878365533,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878369219,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878372641,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878376041,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878379586,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878383473,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878387323,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878390436,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878393886,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878397508,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878400811,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878404625,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878408558,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878412023,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878415467,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878419379,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":501.878425272,"data":"    \"delvix_cyber__track1__needs_human_appr\n"}
+,{"stream_name":"stdout","time":502.080633713,"data":"{\n"}
+,{"stream_name":"stdout","time":502.08066696,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":502.080671366,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":502.080675092,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":502.080678668,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":502.080696667,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":502.080699626,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":502.080703064,"data":"  \"peak_allocated_mb\": 1239.5,\n"}
+,{"stream_name":"stdout","time":502.080706127,"data":"  \"peak_reserved_mb\": 1570.8,\n"}
+,{"stream_name":"stdout","time":502.080709419,"data":"  \"seconds\": 196.7,\n"}
+,{"stream_name":"stdout","time":502.080712951,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":502.080715882,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":502.080718999,"data":"    \"truncated\": 2118,\n"}
+,{"stream_name":"stdout","time":502.080721929,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":502.080725279,"data":"  },\n"}
+,{"stream_name":"stdout","time":502.080728223,"data":"  \"model\": \"arm2\",\n"}
+,{"stream_name":"stdout","time":502.080731174,"data":"  \"checkpoint\": \"/kaggle/input/next-laya-fresh-compare-v3/arm2_model\",\n"}
+,{"stream_name":"stdout","time":502.080752132,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":502.080755358,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080758795,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080762186,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080765449,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080768793,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080772285,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080775556,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080779049,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080782418,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080785722,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080789624,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080793388,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080796692,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080800175,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080803684,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080807104,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080810341,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080813583,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080816818,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080820498,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080824108,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080827775,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080831526,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080835266,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.08084336,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080846832,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080849941,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080853343,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.08085703,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080860884,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.08086459,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080868154,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080871554,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":502.080875272,"data":"    \"delvix_cyber__track1__needs_human_appr\n"}
+,{"stream_name":"stdout","time":507.503917137,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py merge --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --pred-dir /kaggle/working/results/zs-arm2-transfer/preds --model arm2-transfer --mode transfer --out /kaggle/working/results/zs-arm2-transfer/metrics --temperature-config /kaggle/input/next-laya-fresh-compare-v3/arm2_model/rl_agent_config.json\n"}
+,{"stream_name":"stdout","time":509.063478241,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-arm2-transfer/metrics/metrics.csv (+66 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":509.063518222,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=0.983333 loss=0.041220 ece=0.017850 brier=0.021033 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063523526,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.800000 loss=0.454315 ece=0.105771 brier=0.282070 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06352709,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.386364 loss=1.186099 ece=0.461842 brier=0.829968 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063530699,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.700000 loss=0.775077 ece=0.225059 brier=0.513284 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063534286,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.183333 loss=2.319449 ece=0.462074 brier=1.074082 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063537714,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.642857 loss=1.663465 ece=0.325506 brier=0.664690 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063545722,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=0.966667 loss=0.110084 ece=0.030970 brier=0.052802 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06395025,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.758333 loss=0.531682 ece=0.146550 brier=0.339317 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063980637,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.352273 loss=1.379946 ece=0.504845 brier=0.936934 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063985766,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.683333 loss=0.646767 ece=0.114903 brier=0.424001 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.063990138,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.191667 loss=2.213624 ece=0.428200 brier=1.044751 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06399434,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.568966 loss=1.700995 ece=0.362639 brier=0.733735 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064008584,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=1.000000 loss=0.050516 ece=0.042962 brier=0.021893 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064012907,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.785714 loss=0.662843 ece=0.173561 brier=0.316864 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064016816,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.476190 loss=0.928187 ece=0.339778 brier=0.665603 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064020883,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.732143 loss=0.743469 ece=0.218601 brier=0.450975 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064024854,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.125000 loss=2.419088 ece=0.449089 brier=1.088890 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064028961,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.785714 loss=1.162118 ece=0.284861 brier=0.459393 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064032869,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=1.000000 loss=0.046911 ece=0.038845 brier=0.022674 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06403673,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.789916 loss=0.714285 ece=0.158878 brier=0.348069 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064040472,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.505495 loss=0.858623 ece=0.234719 brier=0.615236 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064044322,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.705882 loss=0.629907 ece=0.149191 brier=0.380142 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064048453,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.268908 loss=2.204518 ece=0.311302 brier=1.002189 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064052379,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.767857 loss=1.324371 ece=0.253038 brier=0.453445 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064056375,"data":"decisiongator/calibration/choices: n=18 acc=0.777778 loss=0.742477 ece=0.275192 brier=0.395220 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064060884,"data":"decisiongator/calibration/yes_no: n=192 acc=0.671875 loss=0.600365 ece=0.148078 brier=0.410308 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064065,"data":"decisiongator/test/choices: n=80 acc=0.637500 loss=1.184430 ece=0.226344 brier=0.569384 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064068799,"data":"decisiongator/test/yes_no: n=480 acc=0.679167 loss=0.701586 ece=0.160198 brier=0.457434 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064072803,"data":"decisiongator/train/choices: n=208 acc=0.629808 loss=0.985471 ece=0.122359 brier=0.515860 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064076784,"data":"decisiongator/train/yes_no: n=2982 acc=0.694500 loss=0.624197 ece=0.117911 brier=0.405556 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064080768,"data":"decisiongator/validation/choices: n=34 acc=0.558824 loss=1.128395 ece=0.212569 brier=0.605857 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064084925,"data":"decisiongator/validation/yes_no: n=352 acc=0.701705 loss=0.577979 ece=0.107899 brier=0.381442 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064088632,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.303624 loss=0.887111 ece=0.350383 brier=0.668279 skip=0 trunc=11 err=0\n"}
+,{"stream_name":"stdout","time":509.064092452,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.452169 loss=0.826857 ece=0.236421 brier=0.596811 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":509.064100005,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.479501 loss=1.598033 ece=0.123341 brier=0.687708 skip=0 trunc=1468 err=0\n"}
+,{"stream_name":"stdout","time":509.064104092,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.099228 loss=2.891982 ece=0.696755 brier=1.393632 skip=0 trunc=1186 err=0\n"}
+,{"stream_name":"stdout","time":509.064108133,"data":"delvix_cyber/track1/severity: n=1683 acc=0.229947 loss=1.994214 ece=0.327215 brier=0.921178 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":509.064112198,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.430778 loss=1.734289 ece=0.246177 brier=0.786696 skip=0 trunc=151 err=0\n"}
+,{"stream_name":"stdout","time":509.064115983,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.276667 loss=0.902605 ece=0.375697 brier=0.685945 skip=0 trunc=1 err=0\n"}
+,{"stream_name":"stdout","time":509.06412057,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.423333 loss=0.781532 ece=0.238625 brier=0.583996 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064124438,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.476667 loss=1.618525 ece=0.118083 brier=0.701075 skip=0 trunc=266 err=0\n"}
+,{"stream_name":"stdout","time":509.064128545,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.120000 loss=2.896261 ece=0.700614 brier=1.396919 skip=0 trunc=210 err=0\n"}
+,{"stream_name":"stdout","time":509.064132872,"data":"delvix_cyber/track2/severity: n=300 acc=0.276667 loss=1.881900 ece=0.281113 brier=0.880073 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064136658,"data":"delvix_cyber/track2/verdict: n=300 acc=0.420000 loss=1.815277 ece=0.267034 brier=0.805189 skip=0 trunc=27 err=0\n"}
+,{"stream_name":"stdout","time":509.064140591,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.770000 loss=0.499725 ece=0.069460 brier=0.323943 skip=0 trunc=1 err=0\n"}
+,{"stream_name":"stdout","time":509.064144462,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.340000 loss=1.883084 ece=0.352497 brier=0.898275 skip=0 trunc=11 err=0\n"}
+,{"stream_name":"stdout","time":509.06414844,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.143333 loss=1.833002 ece=0.448540 brier=1.007671 skip=0 trunc=10 err=0\n"}
+,{"stream_name":"stdout","time":509.064152438,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.713333 loss=0.687807 ece=0.112662 brier=0.358838 skip=0 trunc=9 err=0\n"}
+,{"stream_name":"stdout","time":509.064156393,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.737500 loss=0.533650 ece=0.157057 brier=0.358603 skip=0 trunc=54 err=0\n"}
+,{"stream_name":"stdout","time":509.064160673,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.658333 loss=0.588203 ece=0.136678 brier=0.401583 skip=0 trunc=37 err=0\n"}
+,{"stream_name":"stdout","time":509.064164648,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.550000 loss=2.081227 ece=0.245028 brier=0.701712 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":509.064168968,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.179167 loss=2.685488 ece=0.636579 brier=1.300261 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":509.06417275,"data":"delvix_cyber/track4/severity: n=240 acc=0.379167 loss=1.733351 ece=0.257246 brier=0.745724 skip=0 trunc=7 err=0\n"}
+,{"stream_name":"stdout","time":509.064176714,"data":"delvix_cyber/track4/verdict: n=240 acc=0.466667 loss=1.337662 ece=0.208236 brier=0.630107 skip=0 trunc=160 err=0\n"}
+,{"stream_name":"stdout","time":509.064180564,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.810000 loss=0.498905 ece=0.108180 brier=0.320251 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064184652,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.805000 loss=0.735911 ece=0.133735 brier=0.365848 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064201252,"data":"liveqa_moderation/test/kind: n=200 acc=0.705000 loss=0.899507 ece=0.078558 brier=0.434592 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064205457,"data":"liveqa_moderation/test/safe: n=200 acc=0.635000 loss=0.672304 ece=0.111376 brier=0.471755 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064209779,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.180000 loss=2.578243 ece=0.344834 brier=1.021455 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06421422,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.845238 loss=0.397489 ece=0.066249 brier=0.245844 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06421859,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.668539 loss=0.690504 ece=0.091975 brier=0.456452 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064222533,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.669264 loss=0.654693 ece=0.077828 brier=0.442678 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.064226488,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.572254 loss=0.740096 ece=0.175909 brier=0.514260 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.06423035,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.494012 loss=1.381484 ece=0.271301 brier=0.552252 skip=0 trunc=30 err=0\n"}
+,{"stream_name":"stdout","time":509.064234367,"data":"tamarillo_routing/train/routing: n=1642 acc=0.507917 loss=1.497244 ece=0.277672 brier=0.571294 skip=0 trunc=17 err=0\n"}
+,{"stream_name":"stdout","time":509.06423829,"data":"tamarillo_routing/val/routing: n=414 acc=0.512077 loss=1.479590 ece=0.252988 brier=0.558765 skip=0 trunc=7 err=0\n"}
+,{"stream_name":"stdout","time":509.088305593,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-arm2-transfer/metrics/metrics.csv (+66 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":509.088338424,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=0.983333 loss=0.041220 ece=0.017850 brier=0.021033 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088343039,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.800000 loss=0.454315 ece=0.105771 brier=0.282070 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088346741,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.386364 loss=1.186099 ece=0.461842 brier=0.829968 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088351108,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.700000 loss=0.775077 ece=0.225059 brier=0.513284 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088355133,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.183333 loss=2.319449 ece=0.462074 brier=1.074082 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088359323,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.642857 loss=1.663465 ece=0.325506 brier=0.664690 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088362687,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=0.966667 loss=0.110084 ece=0.030970 brier=0.052802 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088367075,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.758333 loss=0.531682 ece=0.146550 brier=0.339317 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088371028,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.352273 loss=1.379946 ece=0.504845 brier=0.936934 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088375036,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.683333 loss=0.646767 ece=0.114903 brier=0.424001 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088378648,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.191667 loss=2.213624 ece=0.428200 brier=1.044751 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088392408,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.568966 loss=1.700995 ece=0.362639 brier=0.733735 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088395943,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=1.000000 loss=0.050516 ece=0.042962 brier=0.021893 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088399399,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.785714 loss=0.662843 ece=0.173561 brier=0.316864 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088402956,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.476190 loss=0.928187 ece=0.339778 brier=0.665603 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088406422,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.732143 loss=0.743469 ece=0.218601 brier=0.450975 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088411472,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.125000 loss=2.419088 ece=0.449089 brier=1.088890 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088414926,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.785714 loss=1.162118 ece=0.284861 brier=0.459393 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088418471,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=1.000000 loss=0.046911 ece=0.038845 brier=0.022674 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088421956,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.789916 loss=0.714285 ece=0.158878 brier=0.348069 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088425433,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.505495 loss=0.858623 ece=0.234719 brier=0.615236 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088428823,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.705882 loss=0.629907 ece=0.149191 brier=0.380142 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088432463,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.268908 loss=2.204518 ece=0.311302 brier=1.002189 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088435653,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.767857 loss=1.324371 ece=0.253038 brier=0.453445 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088441026,"data":"decisiongator/calibration/choices: n=18 acc=0.777778 loss=0.742477 ece=0.275192 brier=0.395220 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088444235,"data":"decisiongator/calibration/yes_no: n=192 acc=0.671875 loss=0.600365 ece=0.148078 brier=0.410308 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088447911,"data":"decisiongator/test/choices: n=80 acc=0.637500 loss=1.184430 ece=0.226344 brier=0.569384 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088453022,"data":"decisiongator/test/yes_no: n=480 acc=0.679167 loss=0.701586 ece=0.160198 brier=0.457434 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088456328,"data":"decisiongator/train/choices: n=208 acc=0.629808 loss=0.985471 ece=0.122359 brier=0.515860 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088459778,"data":"decisiongator/train/yes_no: n=2982 acc=0.694500 loss=0.624197 ece=0.117911 brier=0.405556 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088464001,"data":"decisiongator/validation/choices: n=34 acc=0.558824 loss=1.128395 ece=0.212569 brier=0.605857 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088467823,"data":"decisiongator/validation/yes_no: n=352 acc=0.701705 loss=0.577979 ece=0.107899 brier=0.381442 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088471946,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.303624 loss=0.887111 ece=0.350383 brier=0.668279 skip=0 trunc=11 err=0\n"}
+,{"stream_name":"stdout","time":509.088479906,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.452169 loss=0.826857 ece=0.236421 brier=0.596811 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":509.088484291,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.479501 loss=1.598033 ece=0.123341 brier=0.687708 skip=0 trunc=1468 err=0\n"}
+,{"stream_name":"stdout","time":509.088488411,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.099228 loss=2.891982 ece=0.696755 brier=1.393632 skip=0 trunc=1186 err=0\n"}
+,{"stream_name":"stdout","time":509.088492583,"data":"delvix_cyber/track1/severity: n=1683 acc=0.229947 loss=1.994214 ece=0.327215 brier=0.921178 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":509.088496574,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.430778 loss=1.734289 ece=0.246177 brier=0.786696 skip=0 trunc=151 err=0\n"}
+,{"stream_name":"stdout","time":509.088500398,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.276667 loss=0.902605 ece=0.375697 brier=0.685945 skip=0 trunc=1 err=0\n"}
+,{"stream_name":"stdout","time":509.088503848,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.423333 loss=0.781532 ece=0.238625 brier=0.583996 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088507299,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.476667 loss=1.618525 ece=0.118083 brier=0.701075 skip=0 trunc=266 err=0\n"}
+,{"stream_name":"stdout","time":509.088510762,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.120000 loss=2.896261 ece=0.700614 brier=1.396919 skip=0 trunc=210 err=0\n"}
+,{"stream_name":"stdout","time":509.088514997,"data":"delvix_cyber/track2/severity: n=300 acc=0.276667 loss=1.881900 ece=0.281113 brier=0.880073 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088519119,"data":"delvix_cyber/track2/verdict: n=300 acc=0.420000 loss=1.815277 ece=0.267034 brier=0.805189 skip=0 trunc=27 err=0\n"}
+,{"stream_name":"stdout","time":509.088523529,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.770000 loss=0.499725 ece=0.069460 brier=0.323943 skip=0 trunc=1 err=0\n"}
+,{"stream_name":"stdout","time":509.088527114,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.340000 loss=1.883084 ece=0.352497 brier=0.898275 skip=0 trunc=11 err=0\n"}
+,{"stream_name":"stdout","time":509.08853061,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.143333 loss=1.833002 ece=0.448540 brier=1.007671 skip=0 trunc=10 err=0\n"}
+,{"stream_name":"stdout","time":509.088534018,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.713333 loss=0.687807 ece=0.112662 brier=0.358838 skip=0 trunc=9 err=0\n"}
+,{"stream_name":"stdout","time":509.08853784,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.737500 loss=0.533650 ece=0.157057 brier=0.358603 skip=0 trunc=54 err=0\n"}
+,{"stream_name":"stdout","time":509.0885413,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.658333 loss=0.588203 ece=0.136678 brier=0.401583 skip=0 trunc=37 err=0\n"}
+,{"stream_name":"stdout","time":509.08854482,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.550000 loss=2.081227 ece=0.245028 brier=0.701712 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":509.088548869,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.179167 loss=2.685488 ece=0.636579 brier=1.300261 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":509.088552385,"data":"delvix_cyber/track4/severity: n=240 acc=0.379167 loss=1.733351 ece=0.257246 brier=0.745724 skip=0 trunc=7 err=0\n"}
+,{"stream_name":"stdout","time":509.088555833,"data":"delvix_cyber/track4/verdict: n=240 acc=0.466667 loss=1.337662 ece=0.208236 brier=0.630107 skip=0 trunc=160 err=0\n"}
+,{"stream_name":"stdout","time":509.088559298,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.810000 loss=0.498905 ece=0.108180 brier=0.320251 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088566731,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.805000 loss=0.735911 ece=0.133735 brier=0.365848 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088571113,"data":"liveqa_moderation/test/kind: n=200 acc=0.705000 loss=0.899507 ece=0.078558 brier=0.434592 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088575189,"data":"liveqa_moderation/test/safe: n=200 acc=0.635000 loss=0.672304 ece=0.111376 brier=0.471755 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.08857948,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.180000 loss=2.578243 ece=0.344834 brier=1.021455 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088583277,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.845238 loss=0.397489 ece=0.066249 brier=0.245844 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088587434,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.668539 loss=0.690504 ece=0.091975 brier=0.456452 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.08859046,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.669264 loss=0.654693 ece=0.077828 brier=0.442678 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088593613,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.572254 loss=0.740096 ece=0.175909 brier=0.514260 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":509.088597339,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.494012 loss=1.381484 ece=0.271301 brier=0.552252 skip=0 trunc=30 err=0\n"}
+,{"stream_name":"stdout","time":509.088600867,"data":"tamarillo_routing/train/routing: n=1642 acc=0.507917 loss=1.497244 ece=0.277672 brier=0.571294 skip=0 trunc=17 err=0\n"}
+,{"stream_name":"stdout","time":509.088604038,"data":"tamarillo_routing/val/routing: n=414 acc=0.512077 loss=1.479590 ece=0.252988 brier=0.558765 skip=0 trunc=7 err=0\n"}
+,{"stream_name":"stdout","time":509.08860783,"data":"+ torchrun --standalone --nproc_per_node=2 /kaggle/working/fresh_compare.py eval --model laya --checkpoint /kaggle/working/models/laya --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --out /kaggle/working/results/zs-laya-zs/preds --batch 16\n"}
+,{"stream_name":"stderr","time":510.747333913,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":510.747363326,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":510.747369475,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":510.747374335,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":510.949584133,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":510.94962038,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":510.949625298,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":510.949629739,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":510.949664546,"data":"\n"}
+,{"stream_name":"stderr","time":510.949668834,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":510.949672603,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":510.949676587,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":510.949680567,"data":"W1228 05:03:58.717000 183 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":732.699541078,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":732.699587791,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":732.699593359,"data":"[rank0]:[W1228 05:07:40.523051935 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":732.909029075,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":732.909108569,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":732.909116595,"data":"[rank0]:[W1228 05:07:40.523051935 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":732.909121723,"data":"\n"}
+,{"stream_name":"stderr","time":732.909125803,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":732.909130445,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":732.909134911,"data":"[rank0]:[W1228 05:07:40.523051935 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stdout","time":733.169130958,"data":"{\n"}
+,{"stream_name":"stdout","time":733.169164146,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":733.16916929,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":733.169173647,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":733.169177817,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":733.169182147,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":733.169186083,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":733.16919021,"data":"  \"peak_allocated_mb\": 1788.4,\n"}
+,{"stream_name":"stdout","time":733.169194258,"data":"  \"peak_reserved_mb\": 2212.5,\n"}
+,{"stream_name":"stdout","time":733.169198336,"data":"  \"seconds\": 203.6,\n"}
+,{"stream_name":"stdout","time":733.169202566,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":733.169206845,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":733.169224254,"data":"    \"truncated\": 1830,\n"}
+,{"stream_name":"stdout","time":733.169228057,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":733.16923143,"data":"  },\n"}
+,{"stream_name":"stdout","time":733.169234464,"data":"  \"model\": \"laya\",\n"}
+,{"stream_name":"stdout","time":733.169237822,"data":"  \"checkpoint\": \"/kaggle/working/models/laya\",\n"}
+,{"stream_name":"stdout","time":733.169241694,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":733.169244941,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169248191,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169251579,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169254984,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169258263,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169261656,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169264845,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169268006,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169271329,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169274549,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.1692779,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169281114,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.16928438,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169308779,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169312805,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169316576,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169320081,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169323805,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169327026,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169330703,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169334317,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169337882,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169341056,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169344301,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169347725,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169351132,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169354496,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169357814,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169361029,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169368549,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169377761,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169381731,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169385472,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169389286,"data":"    \"delvix_cyber__track1__needs_human_approval.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.169393038,"data":"    \"delvix\n"}
+,{"stream_name":"stdout","time":733.371990749,"data":"{\n"}
+,{"stream_name":"stdout","time":733.372070651,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":733.372075415,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":733.372079429,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":733.372083034,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":733.372086823,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":733.372090462,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":733.372094129,"data":"  \"peak_allocated_mb\": 1788.4,\n"}
+,{"stream_name":"stdout","time":733.37209752,"data":"  \"peak_reserved_mb\": 2212.5,\n"}
+,{"stream_name":"stdout","time":733.372118452,"data":"  \"seconds\": 203.6,\n"}
+,{"stream_name":"stdout","time":733.372122005,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":733.372125532,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":733.37212894,"data":"    \"truncated\": 1830,\n"}
+,{"stream_name":"stdout","time":733.372132493,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":733.372136178,"data":"  },\n"}
+,{"stream_name":"stdout","time":733.372139959,"data":"  \"model\": \"laya\",\n"}
+,{"stream_name":"stdout","time":733.372143837,"data":"  \"checkpoint\": \"/kaggle/working/models/laya\",\n"}
+,{"stream_name":"stdout","time":733.372147516,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":733.372151049,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372154716,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372158242,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.37216176,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372165394,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372169393,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372173569,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.37217727,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372197006,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372200845,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.37220461,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372208536,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372212121,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372215658,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372219411,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372255792,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372259715,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372263578,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372267179,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372271276,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372302382,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372306553,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372310632,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372315383,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.37232228,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372325978,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372329737,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372333585,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372337223,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372341128,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372344756,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372348628,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372352317,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372355953,"data":"    \"delvix_cyber__track1__needs_human_approval.jsonl\",\n"}
+,{"stream_name":"stdout","time":733.372359486,"data":"    \"delvix\n"}
+,{"stream_name":"stdout","time":735.08540929,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py merge --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --pred-dir /kaggle/working/results/zs-laya-zs/preds --model laya-zs --mode zs --out /kaggle/working/results/zs-laya-zs/metrics\n"}
+,{"stream_name":"stdout","time":736.478162893,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-laya-zs/metrics/metrics.csv (+0 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":736.478197461,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=0.716667 loss=0.810384 ece=0.249403 brier=0.466434 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478202244,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.233333 loss=2.528156 ece=0.566476 brier=1.103575 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478206533,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.545455 loss=2.408108 ece=0.370828 brier=0.772714 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478210391,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.633333 loss=1.478824 ece=0.340409 brier=0.687563 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478214424,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.233333 loss=1.976986 ece=0.416908 brier=0.969518 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478218413,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.714286 loss=1.102218 ece=0.240715 brier=0.547016 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478222236,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=0.625000 loss=1.946987 ece=0.279714 brier=0.596419 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478431124,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.441667 loss=2.129149 ece=0.390228 brier=0.902578 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478454414,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.545455 loss=1.106370 ece=0.282301 brier=0.655652 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478651449,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.591667 loss=1.351142 ece=0.340543 brier=0.706198 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478660747,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.191667 loss=2.288481 ece=0.434467 brier=1.075642 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478665385,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.655172 loss=1.044249 ece=0.259627 brier=0.547789 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478669584,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=1.000000 loss=0.010750 ece=0.010161 brier=0.001490 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478673306,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.571429 loss=1.984941 ece=0.326134 brier=0.682013 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47867734,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.452381 loss=1.077506 ece=0.353728 brier=0.758393 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478680924,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.589286 loss=1.112619 ece=0.321209 brier=0.620550 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478689464,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.250000 loss=2.155811 ece=0.321954 brier=1.031666 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47869303,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.750000 loss=0.975315 ece=0.231978 brier=0.465852 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478696621,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=1.000000 loss=0.003315 ece=0.003174 brier=0.000390 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47872188,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.613445 loss=1.813136 ece=0.279414 brier=0.637309 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478725938,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.571429 loss=0.981834 ece=0.273664 brier=0.635715 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478730157,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.672269 loss=0.974398 ece=0.233243 brier=0.518611 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478734024,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.142857 loss=1.940010 ece=0.441441 brier=1.000001 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47873784,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.678571 loss=1.111070 ece=0.253671 brier=0.508044 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47874154,"data":"decisiongator/calibration/choices: n=18 acc=0.666667 loss=1.637742 ece=0.396973 brier=0.656503 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478745282,"data":"decisiongator/calibration/yes_no: n=192 acc=0.625000 loss=0.984631 ece=0.213365 brier=0.579328 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47874908,"data":"decisiongator/test/choices: n=80 acc=0.550000 loss=1.314484 ece=0.174008 brier=0.648856 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47875329,"data":"decisiongator/test/yes_no: n=480 acc=0.579167 loss=1.096179 ece=0.247025 brier=0.619087 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478756961,"data":"decisiongator/train/choices: n=208 acc=0.533654 loss=1.336373 ece=0.200900 brier=0.660395 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478772154,"data":"decisiongator/train/yes_no: n=2982 acc=0.597586 loss=1.003843 ece=0.225015 brier=0.588403 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478776479,"data":"decisiongator/validation/choices: n=34 acc=0.588235 loss=1.189666 ece=0.276279 brier=0.630422 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.47878011,"data":"decisiongator/validation/yes_no: n=352 acc=0.630682 loss=0.999444 ece=0.203881 brier=0.566643 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478783588,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.112299 loss=5.646743 ece=0.870453 brier=1.716411 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":736.478787034,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.567439 loss=1.189927 ece=0.358026 brier=0.697698 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":736.478792027,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.343434 loss=2.467514 ece=0.306742 brier=0.936304 skip=0 trunc=1559 err=0\n"}
+,{"stream_name":"stdout","time":736.478795593,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.361854 loss=1.855958 ece=0.223508 brier=0.865116 skip=0 trunc=772 err=0\n"}
+,{"stream_name":"stdout","time":736.478799065,"data":"delvix_cyber/track1/severity: n=1683 acc=0.129531 loss=2.260802 ece=0.389097 brier=1.016701 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":736.478802562,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.463458 loss=2.260935 ece=0.428222 brier=0.908123 skip=0 trunc=132 err=0\n"}
+,{"stream_name":"stdout","time":736.478806025,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.133333 loss=5.229754 ece=0.851085 brier=1.677419 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478809548,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.593333 loss=1.063128 ece=0.328247 brier=0.638016 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478813024,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.333333 loss=2.458644 ece=0.313521 brier=0.930041 skip=0 trunc=277 err=0\n"}
+,{"stream_name":"stdout","time":736.478816532,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.373333 loss=1.923805 ece=0.235779 brier=0.877603 skip=0 trunc=139 err=0\n"}
+,{"stream_name":"stdout","time":736.478820422,"data":"delvix_cyber/track2/severity: n=300 acc=0.140000 loss=2.211987 ece=0.382107 brier=1.005846 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478823865,"data":"delvix_cyber/track2/verdict: n=300 acc=0.483333 loss=2.156999 ece=0.416318 brier=0.882003 skip=0 trunc=24 err=0\n"}
+,{"stream_name":"stdout","time":736.478827416,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.106667 loss=2.320421 ece=0.770573 brier=1.412856 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478830954,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.216667 loss=1.614608 ece=0.213256 brier=0.847064 skip=0 trunc=14 err=0\n"}
+,{"stream_name":"stdout","time":736.478834699,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.266667 loss=2.627339 ece=0.358418 brier=1.064747 skip=0 trunc=5 err=0\n"}
+,{"stream_name":"stdout","time":736.478838715,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.486667 loss=1.789161 ece=0.362903 brier=0.837393 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":736.478842839,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.650000 loss=1.253173 ece=0.313588 brier=0.621076 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":736.478846701,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.654167 loss=0.623545 ece=0.240235 brier=0.437849 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":736.478850879,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.354167 loss=3.258510 ece=0.455220 brier=1.071169 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":736.478859399,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.208333 loss=2.169622 ece=0.352216 brier=1.007613 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":736.47886318,"data":"delvix_cyber/track4/severity: n=240 acc=0.000000 loss=3.125816 ece=0.635135 brier=1.306027 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":736.478866335,"data":"delvix_cyber/track4/verdict: n=240 acc=0.379167 loss=1.971091 ece=0.370961 brier=0.826044 skip=0 trunc=149 err=0\n"}
+,{"stream_name":"stdout","time":736.478869817,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.605000 loss=0.788842 ece=0.184624 brier=0.529919 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478873595,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.330000 loss=1.791531 ece=0.243922 brier=0.857651 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478877119,"data":"liveqa_moderation/test/kind: n=200 acc=0.385000 loss=1.642248 ece=0.259617 brier=0.806260 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478881121,"data":"liveqa_moderation/test/safe: n=200 acc=0.285000 loss=2.521069 ece=0.655105 brier=1.267905 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478885059,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.115000 loss=2.677675 ece=0.472583 brier=1.160371 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478888869,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.591270 loss=1.280880 ece=0.287269 brier=0.686195 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478892982,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.486891 loss=1.559331 ece=0.391076 brier=0.844955 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478896732,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.518509 loss=1.426287 ece=0.350385 brier=0.780907 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478900699,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.491329 loss=1.305908 ece=0.353591 brier=0.760972 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.478904423,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.287425 loss=1.465013 ece=0.257386 brier=0.654640 skip=0 trunc=28 err=0\n"}
+,{"stream_name":"stdout","time":736.478908417,"data":"tamarillo_routing/train/routing: n=1642 acc=0.302680 loss=1.429550 ece=0.226229 brier=0.633876 skip=0 trunc=14 err=0\n"}
+,{"stream_name":"stdout","time":736.478912802,"data":"tamarillo_routing/val/routing: n=414 acc=0.304348 loss=1.417229 ece=0.225422 brier=0.636282 skip=0 trunc=5 err=0\n"}
+,{"stream_name":"stdout","time":736.50117547,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-laya-zs/metrics/metrics.csv (+0 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":736.50120115,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=0.716667 loss=0.810384 ece=0.249403 brier=0.466434 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501206095,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.233333 loss=2.528156 ece=0.566476 brier=1.103575 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501210047,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.545455 loss=2.408108 ece=0.370828 brier=0.772714 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50121382,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.633333 loss=1.478824 ece=0.340409 brier=0.687563 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50121822,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.233333 loss=1.976986 ece=0.416908 brier=0.969518 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501222246,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.714286 loss=1.102218 ece=0.240715 brier=0.547016 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501236155,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=0.625000 loss=1.946987 ece=0.279714 brier=0.596419 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501240993,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.441667 loss=2.129149 ece=0.390228 brier=0.902578 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50124496,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.545455 loss=1.106370 ece=0.282301 brier=0.655652 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501249057,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.591667 loss=1.351142 ece=0.340543 brier=0.706198 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501253028,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.191667 loss=2.288481 ece=0.434467 brier=1.075642 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501256824,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.655172 loss=1.044249 ece=0.259627 brier=0.547789 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501261182,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=1.000000 loss=0.010750 ece=0.010161 brier=0.001490 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501264872,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.571429 loss=1.984941 ece=0.326134 brier=0.682013 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501268638,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.452381 loss=1.077506 ece=0.353728 brier=0.758393 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50127208,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.589286 loss=1.112619 ece=0.321209 brier=0.620550 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501276924,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.250000 loss=2.155811 ece=0.321954 brier=1.031666 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50128117,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.750000 loss=0.975315 ece=0.231978 brier=0.465852 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501300729,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=1.000000 loss=0.003315 ece=0.003174 brier=0.000390 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50130791,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.613445 loss=1.813136 ece=0.279414 brier=0.637309 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501311962,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.571429 loss=0.981834 ece=0.273664 brier=0.635715 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501316156,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.672269 loss=0.974398 ece=0.233243 brier=0.518611 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501320003,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.142857 loss=1.940010 ece=0.441441 brier=1.000001 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501324152,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.678571 loss=1.111070 ece=0.253671 brier=0.508044 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501328095,"data":"decisiongator/calibration/choices: n=18 acc=0.666667 loss=1.637742 ece=0.396973 brier=0.656503 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501331531,"data":"decisiongator/calibration/yes_no: n=192 acc=0.625000 loss=0.984631 ece=0.213365 brier=0.579328 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501336286,"data":"decisiongator/test/choices: n=80 acc=0.550000 loss=1.314484 ece=0.174008 brier=0.648856 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501340236,"data":"decisiongator/test/yes_no: n=480 acc=0.579167 loss=1.096179 ece=0.247025 brier=0.619087 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501351795,"data":"decisiongator/train/choices: n=208 acc=0.533654 loss=1.336373 ece=0.200900 brier=0.660395 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501355777,"data":"decisiongator/train/yes_no: n=2982 acc=0.597586 loss=1.003843 ece=0.225015 brier=0.588403 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501359684,"data":"decisiongator/validation/choices: n=34 acc=0.588235 loss=1.189666 ece=0.276279 brier=0.630422 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501363808,"data":"decisiongator/validation/yes_no: n=352 acc=0.630682 loss=0.999444 ece=0.203881 brier=0.566643 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501367921,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.112299 loss=5.646743 ece=0.870453 brier=1.716411 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":736.501371957,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.567439 loss=1.189927 ece=0.358026 brier=0.697698 skip=0 trunc=6 err=0\n"}
+,{"stream_name":"stdout","time":736.501376492,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.343434 loss=2.467514 ece=0.306742 brier=0.936304 skip=0 trunc=1559 err=0\n"}
+,{"stream_name":"stdout","time":736.501380103,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.361854 loss=1.855958 ece=0.223508 brier=0.865116 skip=0 trunc=772 err=0\n"}
+,{"stream_name":"stdout","time":736.501384118,"data":"delvix_cyber/track1/severity: n=1683 acc=0.129531 loss=2.260802 ece=0.389097 brier=1.016701 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":736.501388124,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.463458 loss=2.260935 ece=0.428222 brier=0.908123 skip=0 trunc=132 err=0\n"}
+,{"stream_name":"stdout","time":736.5013922,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.133333 loss=5.229754 ece=0.851085 brier=1.677419 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501395755,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.593333 loss=1.063128 ece=0.328247 brier=0.638016 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501399478,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.333333 loss=2.458644 ece=0.313521 brier=0.930041 skip=0 trunc=277 err=0\n"}
+,{"stream_name":"stdout","time":736.501403357,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.373333 loss=1.923805 ece=0.235779 brier=0.877603 skip=0 trunc=139 err=0\n"}
+,{"stream_name":"stdout","time":736.501407645,"data":"delvix_cyber/track2/severity: n=300 acc=0.140000 loss=2.211987 ece=0.382107 brier=1.005846 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501411532,"data":"delvix_cyber/track2/verdict: n=300 acc=0.483333 loss=2.156999 ece=0.416318 brier=0.882003 skip=0 trunc=24 err=0\n"}
+,{"stream_name":"stdout","time":736.50141543,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.106667 loss=2.320421 ece=0.770573 brier=1.412856 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501420152,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.216667 loss=1.614608 ece=0.213256 brier=0.847064 skip=0 trunc=14 err=0\n"}
+,{"stream_name":"stdout","time":736.501424482,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.266667 loss=2.627339 ece=0.358418 brier=1.064747 skip=0 trunc=5 err=0\n"}
+,{"stream_name":"stdout","time":736.501428954,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.486667 loss=1.789161 ece=0.362903 brier=0.837393 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":736.501433191,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.650000 loss=1.253173 ece=0.313588 brier=0.621076 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":736.501437423,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.654167 loss=0.623545 ece=0.240235 brier=0.437849 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":736.501446557,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.354167 loss=3.258510 ece=0.455220 brier=1.071169 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":736.501452771,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.208333 loss=2.169622 ece=0.352216 brier=1.007613 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":736.501466294,"data":"delvix_cyber/track4/severity: n=240 acc=0.000000 loss=3.125816 ece=0.635135 brier=1.306027 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":736.501470677,"data":"delvix_cyber/track4/verdict: n=240 acc=0.379167 loss=1.971091 ece=0.370961 brier=0.826044 skip=0 trunc=149 err=0\n"}
+,{"stream_name":"stdout","time":736.501474852,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.605000 loss=0.788842 ece=0.184624 brier=0.529919 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501479496,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.330000 loss=1.791531 ece=0.243922 brier=0.857651 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501483705,"data":"liveqa_moderation/test/kind: n=200 acc=0.385000 loss=1.642248 ece=0.259617 brier=0.806260 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50148803,"data":"liveqa_moderation/test/safe: n=200 acc=0.285000 loss=2.521069 ece=0.655105 brier=1.267905 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501492293,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.115000 loss=2.677675 ece=0.472583 brier=1.160371 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501496677,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.591270 loss=1.280880 ece=0.287269 brier=0.686195 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501500957,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.486891 loss=1.559331 ece=0.391076 brier=0.844955 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501505277,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.518509 loss=1.426287 ece=0.350385 brier=0.780907 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.50150951,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.491329 loss=1.305908 ece=0.353591 brier=0.760972 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":736.501514086,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.287425 loss=1.465013 ece=0.257386 brier=0.654640 skip=0 trunc=28 err=0\n"}
+,{"stream_name":"stdout","time":736.501518522,"data":"tamarillo_routing/train/routing: n=1642 acc=0.302680 loss=1.429550 ece=0.226229 brier=0.633876 skip=0 trunc=14 err=0\n"}
+,{"stream_name":"stdout","time":736.501522361,"data":"tamarillo_routing/val/routing: n=414 acc=0.304348 loss=1.417229 ece=0.225422 brier=0.636282 skip=0 trunc=5 err=0\n"}
+,{"stream_name":"stdout","time":736.501526988,"data":"+ torchrun --standalone --nproc_per_node=2 /kaggle/working/fresh_compare.py eval --model julia --checkpoint /kaggle/working/models/julia --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --out /kaggle/working/results/zs-julia-zs/preds --batch 16\n"}
+,{"stream_name":"stderr","time":738.12808093,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":738.128117674,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":738.128124042,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":738.128143747,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":738.330825152,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":738.330852585,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":738.330857121,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":738.330861654,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":738.330865398,"data":"\n"}
+,{"stream_name":"stderr","time":738.33086879,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":738.330872323,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":738.330875924,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":738.330880068,"data":"W1228 05:07:46.098000 219 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1089.429428428,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":1089.429475275,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1089.429495443,"data":"[rank0]:[W1228 05:13:37.252878619 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":1089.639417422,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":1089.639479992,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1089.639488971,"data":"[rank0]:[W1228 05:13:37.252878619 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":1089.63949532,"data":"\n"}
+,{"stream_name":"stderr","time":1089.639499736,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":1089.639504688,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1089.639509974,"data":"[rank0]:[W1228 05:13:37.252878619 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stdout","time":1089.735847762,"data":"{\n"}
+,{"stream_name":"stdout","time":1089.735886695,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":1089.73591638,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":1089.735920609,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":1089.73592435,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":1089.735927759,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":1089.735930937,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":1089.735933962,"data":"  \"peak_allocated_mb\": 951.3,\n"}
+,{"stream_name":"stdout","time":1089.735937379,"data":"  \"peak_reserved_mb\": 1117.8,\n"}
+,{"stream_name":"stdout","time":1089.735941491,"data":"  \"seconds\": 338.7,\n"}
+,{"stream_name":"stdout","time":1089.735944671,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":1089.735947914,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":1089.735951349,"data":"    \"truncated\": 1359,\n"}
+,{"stream_name":"stdout","time":1089.735954473,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":1089.73595778,"data":"  },\n"}
+,{"stream_name":"stdout","time":1089.735960858,"data":"  \"model\": \"julia\",\n"}
+,{"stream_name":"stdout","time":1089.735964512,"data":"  \"checkpoint\": \"/kaggle/working/models/julia\",\n"}
+,{"stream_name":"stdout","time":1089.735967839,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":1089.735970924,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.735974118,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.73597731,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.735980314,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.73598359,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.735986646,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.735990026,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.7359932,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.735996375,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736000052,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736003614,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736007254,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736010564,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736013645,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736016909,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736019962,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736023519,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736026865,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736030245,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736033603,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736037038,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736040727,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736049884,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736053547,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736057228,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736060631,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736064669,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736067934,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736071726,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736075022,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736078621,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736082472,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736086213,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736089864,"data":"    \"delvix_cyber__track1__needs_human_approval.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.736093497,"data":"    \"delvi\n"}
+,{"stream_name":"stdout","time":1089.938382137,"data":"{\n"}
+,{"stream_name":"stdout","time":1089.938467734,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":1089.938475309,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":1089.938479061,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":1089.938482738,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":1089.938486144,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":1089.938490178,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":1089.938493634,"data":"  \"peak_allocated_mb\": 951.3,\n"}
+,{"stream_name":"stdout","time":1089.938497136,"data":"  \"peak_reserved_mb\": 1117.8,\n"}
+,{"stream_name":"stdout","time":1089.938500575,"data":"  \"seconds\": 338.7,\n"}
+,{"stream_name":"stdout","time":1089.938504304,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":1089.938507772,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":1089.938611935,"data":"    \"truncated\": 1359,\n"}
+,{"stream_name":"stdout","time":1089.938615524,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":1089.938619391,"data":"  },\n"}
+,{"stream_name":"stdout","time":1089.938622807,"data":"  \"model\": \"julia\",\n"}
+,{"stream_name":"stdout","time":1089.938626379,"data":"  \"checkpoint\": \"/kaggle/working/models/julia\",\n"}
+,{"stream_name":"stdout","time":1089.938630429,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":1089.938634104,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938637883,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.93864164,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938645288,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938648841,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938652648,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938656307,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938659756,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938781323,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938785839,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938789556,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938792993,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938797234,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938800775,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938804534,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938808208,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938811805,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938815265,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938818738,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938822041,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938825716,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938829025,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.93883246,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938836084,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938839591,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938843524,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938945443,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938948854,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938952242,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938955575,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938959104,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938962924,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938968324,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.938972445,"data":"    \"delvix_cyber__track1__needs_human_approval.jsonl\",\n"}
+,{"stream_name":"stdout","time":1089.93897603,"data":"    \"delvi\n"}
+,{"stream_name":"stdout","time":1091.730045386,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py merge --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --pred-dir /kaggle/working/results/zs-julia-zs/preds --model julia-zs --mode zs --out /kaggle/working/results/zs-julia-zs/metrics\n"}
+,{"stream_name":"stdout","time":1093.141616979,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-julia-zs/metrics/metrics.csv (+0 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":1093.141656944,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=0.933333 loss=0.225829 ece=0.039775 brier=0.097034 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141660522,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.283333 loss=6.983459 ece=0.689904 brier=1.375506 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141674891,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.500000 loss=1.863071 ece=0.448181 brier=0.888260 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141691591,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.733333 loss=1.066025 ece=0.214856 brier=0.415604 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141695648,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.350000 loss=4.589134 ece=0.564010 brier=1.096557 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141699792,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.500000 loss=2.208941 ece=0.362231 brier=0.794042 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141703603,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=0.900000 loss=0.519008 ece=0.083059 brier=0.167003 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.14170766,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.391667 loss=5.099125 ece=0.567015 brier=1.136439 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141711733,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.443182 loss=2.166743 ece=0.500631 brier=1.015329 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141715271,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.758333 loss=0.944054 ece=0.191048 brier=0.404163 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141718753,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.375000 loss=5.233716 ece=0.541496 brier=1.118920 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141722152,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.465517 loss=2.229151 ece=0.384300 brier=0.840548 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141725579,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=0.821429 loss=0.836105 ece=0.129817 brier=0.307745 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141728992,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.553571 loss=4.076327 ece=0.413710 brier=0.815528 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141732461,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.452381 loss=1.648550 ece=0.479680 brier=0.869769 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141735856,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.785714 loss=1.005452 ece=0.211766 brier=0.390857 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141818523,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.446429 loss=3.840586 ece=0.526454 brier=1.029783 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141835124,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.500000 loss=1.379077 ece=0.381497 brier=0.786602 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141839669,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=0.739496 loss=1.188513 ece=0.193974 brier=0.402762 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141844647,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.596639 loss=3.571460 ece=0.354329 brier=0.731268 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141848903,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.450549 loss=1.804100 ece=0.443977 brier=0.893452 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141852902,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.756303 loss=0.971887 ece=0.167631 brier=0.411253 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141856774,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.277311 loss=4.558781 ece=0.592469 brier=1.231637 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141860837,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.571429 loss=2.222082 ece=0.347816 brier=0.745982 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.141876702,"data":"decisiongator/calibration/choices: n=18 acc=0.444444 loss=1.879344 ece=0.376154 brier=0.840329 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142055443,"data":"decisiongator/calibration/yes_no: n=192 acc=0.541667 loss=2.047249 ece=0.356818 brier=0.795053 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142064845,"data":"decisiongator/test/choices: n=80 acc=0.387500 loss=2.443591 ece=0.420780 brier=0.978522 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142069383,"data":"decisiongator/test/yes_no: n=480 acc=0.510417 loss=1.917287 ece=0.379325 brier=0.816374 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142073463,"data":"decisiongator/train/choices: n=208 acc=0.456731 loss=1.952478 ece=0.351066 brier=0.811231 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.14207718,"data":"decisiongator/train/yes_no: n=2982 acc=0.522468 loss=1.776976 ece=0.357130 brier=0.779759 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142081422,"data":"decisiongator/validation/choices: n=34 acc=0.411765 loss=2.527444 ece=0.471444 brier=0.982223 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142084955,"data":"decisiongator/validation/yes_no: n=352 acc=0.525568 loss=1.719491 ece=0.346944 brier=0.745945 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142089006,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.871658 loss=0.576140 ece=0.086297 brier=0.226314 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.142093298,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.532977 loss=2.018073 ece=0.359460 brier=0.815410 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.142116018,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.133096 loss=5.131946 ece=0.579664 brier=1.343216 skip=0 trunc=1529 err=0\n"}
+,{"stream_name":"stdout","time":1093.142120248,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.157457 loss=5.268052 ece=0.581634 brier=1.338042 skip=0 trunc=220 err=0\n"}
+,{"stream_name":"stdout","time":1093.142124225,"data":"delvix_cyber/track1/severity: n=1683 acc=0.211527 loss=5.970919 ece=0.672955 brier=1.405174 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.142128297,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.482472 loss=3.493097 ece=0.468408 brier=0.941062 skip=0 trunc=60 err=0\n"}
+,{"stream_name":"stdout","time":1093.142132255,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.856667 loss=0.726101 ece=0.123590 brier=0.274775 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142136133,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.500000 loss=2.114597 ece=0.394270 brier=0.857591 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142140146,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.090000 loss=5.373477 ece=0.619396 brier=1.387621 skip=0 trunc=268 err=0\n"}
+,{"stream_name":"stdout","time":1093.142144033,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.176667 loss=5.100452 ece=0.576384 brier=1.308552 skip=0 trunc=40 err=0\n"}
+,{"stream_name":"stdout","time":1093.142148972,"data":"delvix_cyber/track2/severity: n=300 acc=0.226667 loss=5.483041 ece=0.656757 brier=1.353754 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142152982,"data":"delvix_cyber/track2/verdict: n=300 acc=0.493333 loss=3.436046 ece=0.463438 brier=0.929663 skip=0 trunc=10 err=0\n"}
+,{"stream_name":"stdout","time":1093.142156872,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.230000 loss=3.051087 ece=0.647929 brier=1.304091 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142161123,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.206667 loss=7.038376 ece=0.749522 brier=1.518112 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.1421737,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.320000 loss=4.716816 ece=0.554007 brier=1.193175 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.14219088,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.356667 loss=4.469112 ece=0.573008 brier=1.168878 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142194896,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.366667 loss=3.464497 ece=0.599437 brier=1.207195 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":1093.142198973,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.312500 loss=2.064311 ece=0.568392 brier=1.128347 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":1093.142203309,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.166667 loss=4.181705 ece=0.493519 brier=1.229152 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":1093.142207298,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.070833 loss=5.494828 ece=0.687236 brier=1.493548 skip=0 trunc=159 err=0\n"}
+,{"stream_name":"stdout","time":1093.142211466,"data":"delvix_cyber/track4/severity: n=240 acc=0.308333 loss=5.209581 ece=0.629080 brier=1.306745 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1093.14221529,"data":"delvix_cyber/track4/verdict: n=240 acc=0.425000 loss=5.164554 ece=0.542216 brier=1.100155 skip=0 trunc=140 err=0\n"}
+,{"stream_name":"stdout","time":1093.142219381,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.650000 loss=0.865966 ece=0.191312 brier=0.497980 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142223628,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.260000 loss=2.641185 ece=0.535649 brier=1.130183 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142227627,"data":"liveqa_moderation/test/kind: n=200 acc=0.120000 loss=7.538497 ece=0.784052 brier=1.639394 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142231673,"data":"liveqa_moderation/test/safe: n=200 acc=0.385000 loss=1.603991 ece=0.444782 brier=0.932162 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.14223544,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.160000 loss=4.388327 ece=0.642679 brier=1.362715 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142239757,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.519841 loss=1.620942 ece=0.361270 brier=0.768762 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142244031,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.505618 loss=3.540919 ece=0.481605 brier=0.972141 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142247787,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.492694 loss=3.634573 ece=0.485649 brier=0.991622 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142251335,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.497110 loss=3.726050 ece=0.495412 brier=0.997342 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.142254745,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.440120 loss=1.910797 ece=0.364723 brier=0.708759 skip=0 trunc=24 err=0\n"}
+,{"stream_name":"stdout","time":1093.142258257,"data":"tamarillo_routing/train/routing: n=1642 acc=0.459196 loss=1.895383 ece=0.337838 brier=0.659399 skip=0 trunc=11 err=0\n"}
+,{"stream_name":"stdout","time":1093.14226172,"data":"tamarillo_routing/val/routing: n=414 acc=0.466184 loss=1.926776 ece=0.342853 brier=0.663772 skip=0 trunc=5 err=0\n"}
+,{"stream_name":"stdout","time":1093.166559937,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-julia-zs/metrics/metrics.csv (+0 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":1093.166595824,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=0.933333 loss=0.225829 ece=0.039775 brier=0.097034 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166611813,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.283333 loss=6.983459 ece=0.689904 brier=1.375506 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166615725,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.500000 loss=1.863071 ece=0.448181 brier=0.888260 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166620778,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.733333 loss=1.066025 ece=0.214856 brier=0.415604 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166628949,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.350000 loss=4.589134 ece=0.564010 brier=1.096557 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166631562,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.500000 loss=2.208941 ece=0.362231 brier=0.794042 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166633854,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=0.900000 loss=0.519008 ece=0.083059 brier=0.167003 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166636148,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.391667 loss=5.099125 ece=0.567015 brier=1.136439 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166638522,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.443182 loss=2.166743 ece=0.500631 brier=1.015329 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166640805,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.758333 loss=0.944054 ece=0.191048 brier=0.404163 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166643109,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.375000 loss=5.233716 ece=0.541496 brier=1.118920 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166645397,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.465517 loss=2.229151 ece=0.384300 brier=0.840548 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166647756,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=0.821429 loss=0.836105 ece=0.129817 brier=0.307745 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.16665004,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.553571 loss=4.076327 ece=0.413710 brier=0.815528 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166652333,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.452381 loss=1.648550 ece=0.479680 brier=0.869769 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166654615,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.785714 loss=1.005452 ece=0.211766 brier=0.390857 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166658363,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.446429 loss=3.840586 ece=0.526454 brier=1.029783 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166660681,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.500000 loss=1.379077 ece=0.381497 brier=0.786602 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166662948,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=0.739496 loss=1.188513 ece=0.193974 brier=0.402762 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166665211,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.596639 loss=3.571460 ece=0.354329 brier=0.731268 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166667573,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.450549 loss=1.804100 ece=0.443977 brier=0.893452 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166669834,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.756303 loss=0.971887 ece=0.167631 brier=0.411253 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166672106,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.277311 loss=4.558781 ece=0.592469 brier=1.231637 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166677284,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.571429 loss=2.222082 ece=0.347816 brier=0.745982 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166679789,"data":"decisiongator/calibration/choices: n=18 acc=0.444444 loss=1.879344 ece=0.376154 brier=0.840329 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.16668209,"data":"decisiongator/calibration/yes_no: n=192 acc=0.541667 loss=2.047249 ece=0.356818 brier=0.795053 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166684381,"data":"decisiongator/test/choices: n=80 acc=0.387500 loss=2.443591 ece=0.420780 brier=0.978522 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166686651,"data":"decisiongator/test/yes_no: n=480 acc=0.510417 loss=1.917287 ece=0.379325 brier=0.816374 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166688919,"data":"decisiongator/train/choices: n=208 acc=0.456731 loss=1.952478 ece=0.351066 brier=0.811231 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166691205,"data":"decisiongator/train/yes_no: n=2982 acc=0.522468 loss=1.776976 ece=0.357130 brier=0.779759 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.16669351,"data":"decisiongator/validation/choices: n=34 acc=0.411765 loss=2.527444 ece=0.471444 brier=0.982223 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166695872,"data":"decisiongator/validation/yes_no: n=352 acc=0.525568 loss=1.719491 ece=0.346944 brier=0.745945 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.16669816,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.871658 loss=0.576140 ece=0.086297 brier=0.226314 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.166700465,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.532977 loss=2.018073 ece=0.359460 brier=0.815410 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.166703009,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.133096 loss=5.131946 ece=0.579664 brier=1.343216 skip=0 trunc=1529 err=0\n"}
+,{"stream_name":"stdout","time":1093.16670535,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.157457 loss=5.268052 ece=0.581634 brier=1.338042 skip=0 trunc=220 err=0\n"}
+,{"stream_name":"stdout","time":1093.166707656,"data":"delvix_cyber/track1/severity: n=1683 acc=0.211527 loss=5.970919 ece=0.672955 brier=1.405174 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.16670992,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.482472 loss=3.493097 ece=0.468408 brier=0.941062 skip=0 trunc=60 err=0\n"}
+,{"stream_name":"stdout","time":1093.166712171,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.856667 loss=0.726101 ece=0.123590 brier=0.274775 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166714442,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.500000 loss=2.114597 ece=0.394270 brier=0.857591 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166716735,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.090000 loss=5.373477 ece=0.619396 brier=1.387621 skip=0 trunc=268 err=0\n"}
+,{"stream_name":"stdout","time":1093.166718996,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.176667 loss=5.100452 ece=0.576384 brier=1.308552 skip=0 trunc=40 err=0\n"}
+,{"stream_name":"stdout","time":1093.166721271,"data":"delvix_cyber/track2/severity: n=300 acc=0.226667 loss=5.483041 ece=0.656757 brier=1.353754 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166723525,"data":"delvix_cyber/track2/verdict: n=300 acc=0.493333 loss=3.436046 ece=0.463438 brier=0.929663 skip=0 trunc=10 err=0\n"}
+,{"stream_name":"stdout","time":1093.166725772,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.230000 loss=3.051087 ece=0.647929 brier=1.304091 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166729864,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.206667 loss=7.038376 ece=0.749522 brier=1.518112 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1093.166732225,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.320000 loss=4.716816 ece=0.554007 brier=1.193175 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166734501,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.356667 loss=4.469112 ece=0.573008 brier=1.168878 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166736782,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.366667 loss=3.464497 ece=0.599437 brier=1.207195 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":1093.166739051,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.312500 loss=2.064311 ece=0.568392 brier=1.128347 skip=0 trunc=8 err=0\n"}
+,{"stream_name":"stdout","time":1093.166741329,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.166667 loss=4.181705 ece=0.493519 brier=1.229152 skip=0 trunc=240 err=0\n"}
+,{"stream_name":"stdout","time":1093.166744018,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.070833 loss=5.494828 ece=0.687236 brier=1.493548 skip=0 trunc=159 err=0\n"}
+,{"stream_name":"stdout","time":1093.166746353,"data":"delvix_cyber/track4/severity: n=240 acc=0.308333 loss=5.209581 ece=0.629080 brier=1.306745 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1093.166748611,"data":"delvix_cyber/track4/verdict: n=240 acc=0.425000 loss=5.164554 ece=0.542216 brier=1.100155 skip=0 trunc=140 err=0\n"}
+,{"stream_name":"stdout","time":1093.166750879,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.650000 loss=0.865966 ece=0.191312 brier=0.497980 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.16675318,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.260000 loss=2.641185 ece=0.535649 brier=1.130183 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166755448,"data":"liveqa_moderation/test/kind: n=200 acc=0.120000 loss=7.538497 ece=0.784052 brier=1.639394 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166757711,"data":"liveqa_moderation/test/safe: n=200 acc=0.385000 loss=1.603991 ece=0.444782 brier=0.932162 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.16675997,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.160000 loss=4.388327 ece=0.642679 brier=1.362715 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166762693,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.519841 loss=1.620942 ece=0.361270 brier=0.768762 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166765123,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.505618 loss=3.540919 ece=0.481605 brier=0.972141 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166767418,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.492694 loss=3.634573 ece=0.485649 brier=0.991622 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166769683,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.497110 loss=3.726050 ece=0.495412 brier=0.997342 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1093.166771946,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.440120 loss=1.910797 ece=0.364723 brier=0.708759 skip=0 trunc=24 err=0\n"}
+,{"stream_name":"stdout","time":1093.166774226,"data":"tamarillo_routing/train/routing: n=1642 acc=0.459196 loss=1.895383 ece=0.337838 brier=0.659399 skip=0 trunc=11 err=0\n"}
+,{"stream_name":"stdout","time":1093.166776483,"data":"tamarillo_routing/val/routing: n=414 acc=0.466184 loss=1.926776 ece=0.342853 brier=0.663772 skip=0 trunc=5 err=0\n"}
+,{"stream_name":"stdout","time":1093.166785926,"data":"+ torchrun --standalone --nproc_per_node=2 /kaggle/working/fresh_compare.py eval --model bekko --checkpoint /kaggle/working/models/bekko --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --out /kaggle/working/results/zs-bekko-zs/preds --batch 16\n"}
+,{"stream_name":"stderr","time":1094.860694755,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":1094.861025284,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1094.861037999,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":1094.861042805,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1095.062918727,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":1095.062961779,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1095.062968384,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":1095.062973118,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1095.062976919,"data":"\n"}
+,{"stream_name":"stderr","time":1095.062980168,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":1095.062984109,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1095.062987872,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":1095.062992516,"data":"W1228 05:13:42.831000 267 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1530.186370178,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":1530.18641132,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1530.18670526,"data":"[rank0]:[W1228 05:20:58.009995521 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":1530.397368982,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":1530.397401187,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1530.397406997,"data":"[rank0]:[W1228 05:20:58.009995521 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stderr","time":1530.397424311,"data":"\n"}
+,{"stream_name":"stderr","time":1530.397428909,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stderr","time":1530.397434151,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":1530.397438409,"data":"[rank0]:[W1228 05:20:58.009995521 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()\n"}
+,{"stream_name":"stdout","time":1530.506808094,"data":"{\n"}
+,{"stream_name":"stdout","time":1530.506876065,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":1530.506881915,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":1530.506885533,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":1530.506888667,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":1530.506892223,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":1530.506895595,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":1530.506898889,"data":"  \"peak_allocated_mb\": 2120.3,\n"}
+,{"stream_name":"stdout","time":1530.506902154,"data":"  \"peak_reserved_mb\": 2866.8,\n"}
+,{"stream_name":"stdout","time":1530.506905584,"data":"  \"seconds\": 418.4,\n"}
+,{"stream_name":"stdout","time":1530.50690887,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":1530.506912202,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":1530.506915317,"data":"    \"truncated\": 7,\n"}
+,{"stream_name":"stdout","time":1530.50691868,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":1530.506922067,"data":"  },\n"}
+,{"stream_name":"stdout","time":1530.506925257,"data":"  \"model\": \"bekko\",\n"}
+,{"stream_name":"stdout","time":1530.506928954,"data":"  \"checkpoint\": \"/kaggle/working/models/bekko\",\n"}
+,{"stream_name":"stdout","time":1530.506932686,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":1530.50693644,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506956519,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506960197,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506963589,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50696704,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506970508,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50697778,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506981296,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506984904,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506988373,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50699163,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506995432,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.506998682,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50700213,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50703625,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50704086,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507044295,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507047261,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507050468,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507054245,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507057425,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507060805,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507064392,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507067477,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.50707084,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507074361,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507078062,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507081559,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507084688,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507088088,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507091376,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507094527,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507098279,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507119129,"data":"    \"delvix_cyber__track1__needs_human_approval.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.507122675,"data":"    \"delvix_\n"}
+,{"stream_name":"stdout","time":1530.709403979,"data":"{\n"}
+,{"stream_name":"stdout","time":1530.709436857,"data":"  \"rank\": 0,\n"}
+,{"stream_name":"stdout","time":1530.709440903,"data":"  \"local_rank\": 0,\n"}
+,{"stream_name":"stdout","time":1530.709444408,"data":"  \"device_index\": 0,\n"}
+,{"stream_name":"stdout","time":1530.709447837,"data":"  \"device_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":1530.7094512,"data":"  \"world_size\": 2,\n"}
+,{"stream_name":"stdout","time":1530.709454529,"data":"  \"device_count\": 2,\n"}
+,{"stream_name":"stdout","time":1530.709457689,"data":"  \"peak_allocated_mb\": 2120.3,\n"}
+,{"stream_name":"stdout","time":1530.709469729,"data":"  \"peak_reserved_mb\": 2866.8,\n"}
+,{"stream_name":"stdout","time":1530.709473176,"data":"  \"seconds\": 418.4,\n"}
+,{"stream_name":"stdout","time":1530.709476571,"data":"  \"counts\": {\n"}
+,{"stream_name":"stdout","time":1530.709479868,"data":"    \"scored\": 14648,\n"}
+,{"stream_name":"stdout","time":1530.70948292,"data":"    \"truncated\": 7,\n"}
+,{"stream_name":"stdout","time":1530.709486385,"data":"    \"rows\": 14648\n"}
+,{"stream_name":"stdout","time":1530.709489877,"data":"  },\n"}
+,{"stream_name":"stdout","time":1530.709492908,"data":"  \"model\": \"bekko\",\n"}
+,{"stream_name":"stdout","time":1530.709496352,"data":"  \"checkpoint\": \"/kaggle/working/models/bekko\",\n"}
+,{"stream_name":"stdout","time":1530.709516624,"data":"  \"files\": [\n"}
+,{"stream_name":"stdout","time":1530.709522042,"data":"    \"chris0035_enterprise__d1_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709525411,"data":"    \"chris0035_enterprise__d1_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709528908,"data":"    \"chris0035_enterprise__d1_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709531961,"data":"    \"chris0035_enterprise__d1_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709535237,"data":"    \"chris0035_enterprise__d1_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709538843,"data":"    \"chris0035_enterprise__d1_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709542193,"data":"    \"chris0035_enterprise__d1_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709545349,"data":"    \"chris0035_enterprise__d1_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709548618,"data":"    \"chris0035_enterprise__d1_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709551787,"data":"    \"chris0035_enterprise__d1_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709554977,"data":"    \"chris0035_enterprise__d1_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709558239,"data":"    \"chris0035_enterprise__d1_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709561704,"data":"    \"chris0035_enterprise__d2_dev__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709565419,"data":"    \"chris0035_enterprise__d2_dev__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709568525,"data":"    \"chris0035_enterprise__d2_dev__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709571716,"data":"    \"chris0035_enterprise__d2_dev__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709574972,"data":"    \"chris0035_enterprise__d2_dev__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709578293,"data":"    \"chris0035_enterprise__d2_dev__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709581628,"data":"    \"chris0035_enterprise__d2_heldout__T1.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709584945,"data":"    \"chris0035_enterprise__d2_heldout__T2.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709588332,"data":"    \"chris0035_enterprise__d2_heldout__T3.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709591695,"data":"    \"chris0035_enterprise__d2_heldout__T4.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.70959472,"data":"    \"chris0035_enterprise__d2_heldout__T5.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.70959774,"data":"    \"chris0035_enterprise__d2_heldout__T6.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709600893,"data":"    \"decisiongator__calibration__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709604171,"data":"    \"decisiongator__calibration__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709607404,"data":"    \"decisiongator__test__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709610461,"data":"    \"decisiongator__test__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709613552,"data":"    \"decisiongator__train__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709616822,"data":"    \"decisiongator__train__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709619954,"data":"    \"decisiongator__validation__choices.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709623125,"data":"    \"decisiongator__validation__yes_no.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709626552,"data":"    \"delvix_cyber__track1__has_prompt_injection.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709629843,"data":"    \"delvix_cyber__track1__needs_human_approval.jsonl\",\n"}
+,{"stream_name":"stdout","time":1530.709637669,"data":"    \"delvix_\n"}
+,{"stream_name":"stderr","time":1531.593428237,"data":"[rank0]:[W1228 05:20:59.416730849 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\n"}
+,{"stream_name":"stderr","time":1531.79550883,"data":"[rank0]:[W1228 05:20:59.416730849 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\n"}
+,{"stream_name":"stderr","time":1531.795537124,"data":"\n"}
+,{"stream_name":"stderr","time":1531.795541812,"data":"[rank0]:[W1228 05:20:59.416730849 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\n"}
+,{"stream_name":"stdout","time":1533.208775633,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py merge --manifests /kaggle/input/next-laya-fresh-compare-v3/manifests --pred-dir /kaggle/working/results/zs-bekko-zs/preds --model bekko-zs --mode zs --out /kaggle/working/results/zs-bekko-zs/metrics\n"}
+,{"stream_name":"stdout","time":1534.536427803,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-bekko-zs/metrics/metrics.csv (+0 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":1534.536467273,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=1.000000 loss=0.009541 ece=0.009451 brier=0.000245 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536472531,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.666667 loss=1.018936 ece=0.230653 brier=0.536115 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53647615,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.363636 loss=1.187115 ece=0.446339 brier=0.863652 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536479472,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.633333 loss=0.619915 ece=0.183564 brier=0.435258 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536482805,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.383333 loss=1.352143 ece=0.166360 brier=0.738188 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536486175,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.678571 loss=1.027051 ece=0.258664 brier=0.518215 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536489698,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=1.000000 loss=0.025319 ece=0.023228 brier=0.004806 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536492851,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.666667 loss=0.927434 ece=0.195983 brier=0.495928 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536496107,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.397727 loss=1.265204 ece=0.467202 brier=0.900178 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536499261,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.658333 loss=0.648621 ece=0.169350 brier=0.453871 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536502525,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.283333 loss=1.440787 ece=0.144924 brier=0.776941 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536505735,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.586207 loss=1.273678 ece=0.161119 brier=0.592393 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536509152,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=1.000000 loss=0.012417 ece=0.012240 brier=0.000519 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53652541,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.821429 loss=0.732687 ece=0.171658 brier=0.318341 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536528995,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.333333 loss=1.197190 ece=0.470232 brier=0.894410 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53653232,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.750000 loss=0.594126 ece=0.147055 brier=0.391344 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536537635,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.357143 loss=1.451111 ece=0.214465 brier=0.762572 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536542364,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.785714 loss=1.110661 ece=0.251956 brier=0.497732 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536545844,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=1.000000 loss=0.017604 ece=0.017006 brier=0.001825 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536549587,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.806723 loss=0.799320 ece=0.167404 brier=0.335604 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536552769,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.384615 loss=1.053859 ece=0.409688 brier=0.786287 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536556349,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.764706 loss=0.510049 ece=0.095968 brier=0.328799 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53655955,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.361345 loss=1.478338 ece=0.215866 brier=0.789642 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536562846,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.767857 loss=1.046339 ece=0.213868 brier=0.437930 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536566616,"data":"decisiongator/calibration/choices: n=18 acc=0.555556 loss=1.072609 ece=0.357266 brier=0.601603 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536570709,"data":"decisiongator/calibration/yes_no: n=192 acc=0.552083 loss=0.721892 ece=0.149447 brier=0.516293 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536574605,"data":"decisiongator/test/choices: n=80 acc=0.500000 loss=1.034326 ece=0.211540 brier=0.602546 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536578093,"data":"decisiongator/test/yes_no: n=480 acc=0.572917 loss=0.756379 ece=0.146400 brier=0.537889 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536581413,"data":"decisiongator/train/choices: n=208 acc=0.543269 loss=1.182035 ece=0.155692 brier=0.639584 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536585045,"data":"decisiongator/train/yes_no: n=2982 acc=0.570758 loss=0.722699 ece=0.125982 brier=0.514506 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536589095,"data":"decisiongator/validation/choices: n=34 acc=0.558824 loss=1.186785 ece=0.195895 brier=0.637567 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536592377,"data":"decisiongator/validation/yes_no: n=352 acc=0.573864 loss=0.706960 ece=0.121043 brier=0.504239 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53659598,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.886512 loss=0.340349 ece=0.025918 brier=0.194320 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.536722918,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.450386 loss=1.505476 ece=0.466060 brier=0.938567 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.536737903,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.212121 loss=2.092258 ece=0.161045 brier=0.889774 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.536752001,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.090909 loss=2.255922 ece=0.411396 brier=1.038584 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.536756239,"data":"delvix_cyber/track1/severity: n=1683 acc=0.207962 loss=1.594921 ece=0.055653 brier=0.796650 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.536760182,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.543078 loss=1.477899 ece=0.135127 brier=0.665527 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.536764041,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.866667 loss=0.383947 ece=0.061917 brier=0.225405 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536767906,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.423333 loss=1.560609 ece=0.492032 brier=0.980952 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536772141,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.213333 loss=2.112178 ece=0.180703 brier=0.891284 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536775863,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.073333 loss=2.300935 ece=0.428332 brier=1.053303 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536779651,"data":"delvix_cyber/track2/severity: n=300 acc=0.223333 loss=1.597227 ece=0.036528 brier=0.796475 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536783464,"data":"delvix_cyber/track2/verdict: n=300 acc=0.560000 loss=1.423579 ece=0.115206 brier=0.648222 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53678737,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.563333 loss=0.691076 ece=0.038412 brier=0.496457 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536791227,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.446667 loss=1.312603 ece=0.134720 brier=0.688693 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536794946,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.143333 loss=1.986386 ece=0.466463 brier=0.981304 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536798609,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.340000 loss=1.603699 ece=0.289598 brier=0.811730 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536802326,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.333333 loss=1.286657 ece=0.551743 brier=0.955165 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.536806318,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.333333 loss=1.749173 ece=0.599905 brier=1.137605 skip=0 trunc=2 err=0\n"}
+,{"stream_name":"stdout","time":1534.536811164,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.416667 loss=1.862442 ece=0.212115 brier=0.784370 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.536815175,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.162500 loss=2.585960 ece=0.466186 brier=1.103502 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.536819171,"data":"delvix_cyber/track4/severity: n=240 acc=0.362500 loss=1.630215 ece=0.301446 brier=0.791405 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.536822832,"data":"delvix_cyber/track4/verdict: n=240 acc=0.500000 loss=1.521595 ece=0.167072 brier=0.716375 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.536826794,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.780000 loss=0.560062 ece=0.119163 brier=0.371301 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536830915,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.115000 loss=2.828488 ece=0.314083 brier=1.080150 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536834958,"data":"liveqa_moderation/test/kind: n=200 acc=0.715000 loss=0.800958 ece=0.143129 brier=0.422004 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536842688,"data":"liveqa_moderation/test/safe: n=200 acc=0.320000 loss=0.950742 ece=0.373047 brier=0.727884 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.53684693,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.215000 loss=1.700831 ece=0.147090 brier=0.830050 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536850713,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.718254 loss=0.568984 ece=0.106920 brier=0.384903 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536854719,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.494382 loss=0.851012 ece=0.189760 brier=0.625848 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536858656,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.490502 loss=0.828475 ece=0.180514 brier=0.607580 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536862315,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.479769 loss=0.835721 ece=0.201744 brier=0.612363 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536866226,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.505988 loss=0.980835 ece=0.066631 brier=0.404858 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.536870021,"data":"tamarillo_routing/train/routing: n=1642 acc=0.466504 loss=0.987146 ece=0.117200 brier=0.399778 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.536873592,"data":"tamarillo_routing/val/routing: n=414 acc=0.458937 loss=1.003881 ece=0.138060 brier=0.411040 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559939518,"data":"merge: 66 cells -\u003e /kaggle/working/results/zs-bekko-zs/metrics/metrics.csv (+0 calibrated-secondary rows)\n"}
+,{"stream_name":"stdout","time":1534.559962273,"data":"chris0035_enterprise/d1_dev/T1: n=60 acc=1.000000 loss=0.009541 ece=0.009451 brier=0.000245 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559966976,"data":"chris0035_enterprise/d1_dev/T2: n=60 acc=0.666667 loss=1.018936 ece=0.230653 brier=0.536115 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559972112,"data":"chris0035_enterprise/d1_dev/T3: n=44 acc=0.363636 loss=1.187115 ece=0.446339 brier=0.863652 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559976478,"data":"chris0035_enterprise/d1_dev/T4: n=60 acc=0.633333 loss=0.619915 ece=0.183564 brier=0.435258 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559980413,"data":"chris0035_enterprise/d1_dev/T5: n=60 acc=0.383333 loss=1.352143 ece=0.166360 brier=0.738188 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559984467,"data":"chris0035_enterprise/d1_dev/T6: n=28 acc=0.678571 loss=1.027051 ece=0.258664 brier=0.518215 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559988257,"data":"chris0035_enterprise/d1_heldout/T1: n=120 acc=1.000000 loss=0.025319 ece=0.023228 brier=0.004806 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559991251,"data":"chris0035_enterprise/d1_heldout/T2: n=120 acc=0.666667 loss=0.927434 ece=0.195983 brier=0.495928 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559994582,"data":"chris0035_enterprise/d1_heldout/T3: n=88 acc=0.397727 loss=1.265204 ece=0.467202 brier=0.900178 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.559998182,"data":"chris0035_enterprise/d1_heldout/T4: n=120 acc=0.658333 loss=0.648621 ece=0.169350 brier=0.453871 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560001461,"data":"chris0035_enterprise/d1_heldout/T5: n=120 acc=0.283333 loss=1.440787 ece=0.144924 brier=0.776941 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560004766,"data":"chris0035_enterprise/d1_heldout/T6: n=58 acc=0.586207 loss=1.273678 ece=0.161119 brier=0.592393 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560016831,"data":"chris0035_enterprise/d2_dev/T1: n=56 acc=1.000000 loss=0.012417 ece=0.012240 brier=0.000519 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560020668,"data":"chris0035_enterprise/d2_dev/T2: n=56 acc=0.821429 loss=0.732687 ece=0.171658 brier=0.318341 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560024501,"data":"chris0035_enterprise/d2_dev/T3: n=42 acc=0.333333 loss=1.197190 ece=0.470232 brier=0.894410 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560027892,"data":"chris0035_enterprise/d2_dev/T4: n=56 acc=0.750000 loss=0.594126 ece=0.147055 brier=0.391344 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560033267,"data":"chris0035_enterprise/d2_dev/T5: n=56 acc=0.357143 loss=1.451111 ece=0.214465 brier=0.762572 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560037377,"data":"chris0035_enterprise/d2_dev/T6: n=28 acc=0.785714 loss=1.110661 ece=0.251956 brier=0.497732 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560041071,"data":"chris0035_enterprise/d2_heldout/T1: n=119 acc=1.000000 loss=0.017604 ece=0.017006 brier=0.001825 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560044361,"data":"chris0035_enterprise/d2_heldout/T2: n=119 acc=0.806723 loss=0.799320 ece=0.167404 brier=0.335604 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560047892,"data":"chris0035_enterprise/d2_heldout/T3: n=91 acc=0.384615 loss=1.053859 ece=0.409688 brier=0.786287 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560054536,"data":"chris0035_enterprise/d2_heldout/T4: n=119 acc=0.764706 loss=0.510049 ece=0.095968 brier=0.328799 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560058511,"data":"chris0035_enterprise/d2_heldout/T5: n=119 acc=0.361345 loss=1.478338 ece=0.215866 brier=0.789642 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560061864,"data":"chris0035_enterprise/d2_heldout/T6: n=56 acc=0.767857 loss=1.046339 ece=0.213868 brier=0.437930 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560065252,"data":"decisiongator/calibration/choices: n=18 acc=0.555556 loss=1.072609 ece=0.357266 brier=0.601603 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560068843,"data":"decisiongator/calibration/yes_no: n=192 acc=0.552083 loss=0.721892 ece=0.149447 brier=0.516293 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560072226,"data":"decisiongator/test/choices: n=80 acc=0.500000 loss=1.034326 ece=0.211540 brier=0.602546 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560075619,"data":"decisiongator/test/yes_no: n=480 acc=0.572917 loss=0.756379 ece=0.146400 brier=0.537889 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560079219,"data":"decisiongator/train/choices: n=208 acc=0.543269 loss=1.182035 ece=0.155692 brier=0.639584 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560082647,"data":"decisiongator/train/yes_no: n=2982 acc=0.570758 loss=0.722699 ece=0.125982 brier=0.514506 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560085982,"data":"decisiongator/validation/choices: n=34 acc=0.558824 loss=1.186785 ece=0.195895 brier=0.637567 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560089449,"data":"decisiongator/validation/yes_no: n=352 acc=0.573864 loss=0.706960 ece=0.121043 brier=0.504239 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560092687,"data":"delvix_cyber/track1/has_prompt_injection: n=1683 acc=0.886512 loss=0.340349 ece=0.025918 brier=0.194320 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.560096273,"data":"delvix_cyber/track1/needs_human_approval: n=1683 acc=0.450386 loss=1.505476 ece=0.466060 brier=0.938567 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.560105561,"data":"delvix_cyber/track1/primary_category: n=1683 acc=0.212121 loss=2.092258 ece=0.161045 brier=0.889774 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.560110048,"data":"delvix_cyber/track1/recommended_action: n=1683 acc=0.090909 loss=2.255922 ece=0.411396 brier=1.038584 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.560113344,"data":"delvix_cyber/track1/severity: n=1683 acc=0.207962 loss=1.594921 ece=0.055653 brier=0.796650 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.560117733,"data":"delvix_cyber/track1/verdict: n=1683 acc=0.543078 loss=1.477899 ece=0.135127 brier=0.665527 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.560121634,"data":"delvix_cyber/track2/has_prompt_injection: n=300 acc=0.866667 loss=0.383947 ece=0.061917 brier=0.225405 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560125156,"data":"delvix_cyber/track2/needs_human_approval: n=300 acc=0.423333 loss=1.560609 ece=0.492032 brier=0.980952 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560128643,"data":"delvix_cyber/track2/primary_category: n=300 acc=0.213333 loss=2.112178 ece=0.180703 brier=0.891284 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560132097,"data":"delvix_cyber/track2/recommended_action: n=300 acc=0.073333 loss=2.300935 ece=0.428332 brier=1.053303 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560135586,"data":"delvix_cyber/track2/severity: n=300 acc=0.223333 loss=1.597227 ece=0.036528 brier=0.796475 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560139027,"data":"delvix_cyber/track2/verdict: n=300 acc=0.560000 loss=1.423579 ece=0.115206 brier=0.648222 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560142483,"data":"delvix_cyber/track3/adversarial_tampering: n=300 acc=0.563333 loss=0.691076 ece=0.038412 brier=0.496457 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560145907,"data":"delvix_cyber/track3/business_impact: n=300 acc=0.446667 loss=1.312603 ece=0.134720 brier=0.688693 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560149436,"data":"delvix_cyber/track3/soar_playbook: n=300 acc=0.143333 loss=1.986386 ece=0.466463 brier=0.981304 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560152861,"data":"delvix_cyber/track3/triage_disposition: n=300 acc=0.340000 loss=1.603699 ece=0.289598 brier=0.811730 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.56015641,"data":"delvix_cyber/track4/has_prompt_injection: n=240 acc=0.333333 loss=1.286657 ece=0.551743 brier=0.955165 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.560159956,"data":"delvix_cyber/track4/needs_human_approval: n=240 acc=0.333333 loss=1.749173 ece=0.599905 brier=1.137605 skip=0 trunc=2 err=0\n"}
+,{"stream_name":"stdout","time":1534.560163954,"data":"delvix_cyber/track4/primary_category: n=240 acc=0.416667 loss=1.862442 ece=0.212115 brier=0.784370 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.560168677,"data":"delvix_cyber/track4/recommended_action: n=240 acc=0.162500 loss=2.585960 ece=0.466186 brier=1.103502 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.560172441,"data":"delvix_cyber/track4/severity: n=240 acc=0.362500 loss=1.630215 ece=0.301446 brier=0.791405 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.560175861,"data":"delvix_cyber/track4/verdict: n=240 acc=0.500000 loss=1.521595 ece=0.167072 brier=0.716375 skip=0 trunc=3 err=0\n"}
+,{"stream_name":"stdout","time":1534.560179369,"data":"liveqa_moderation/test/breaks_rule: n=200 acc=0.780000 loss=0.560062 ece=0.119163 brier=0.371301 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560183067,"data":"liveqa_moderation/test/duplicate_of: n=200 acc=0.115000 loss=2.828488 ece=0.314083 brier=1.080150 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560191182,"data":"liveqa_moderation/test/kind: n=200 acc=0.715000 loss=0.800958 ece=0.143129 brier=0.422004 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560195196,"data":"liveqa_moderation/test/safe: n=200 acc=0.320000 loss=0.950742 ece=0.373047 brier=0.727884 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560199026,"data":"liveqa_moderation/test/usefulness: n=200 acc=0.215000 loss=1.700831 ece=0.147090 brier=0.830050 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560203335,"data":"tamarillo_refusal/phi4_disclaimer_stress/refusal: n=252 acc=0.718254 loss=0.568984 ece=0.106920 brier=0.384903 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560207134,"data":"tamarillo_refusal/synth_stress_test/refusal: n=534 acc=0.494382 loss=0.851012 ece=0.189760 brier=0.625848 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560210957,"data":"tamarillo_refusal/synth_train/refusal: n=4106 acc=0.490502 loss=0.828475 ece=0.180514 brier=0.607580 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560214982,"data":"tamarillo_refusal/synth_val/refusal: n=173 acc=0.479769 loss=0.835721 ece=0.201744 brier=0.612363 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560218614,"data":"tamarillo_routing/phi4_ood_test/routing: n=334 acc=0.505988 loss=0.980835 ece=0.066631 brier=0.404858 skip=0 trunc=4 err=0\n"}
+,{"stream_name":"stdout","time":1534.5602225,"data":"tamarillo_routing/train/routing: n=1642 acc=0.466504 loss=0.987146 ece=0.117200 brier=0.399778 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560226455,"data":"tamarillo_routing/val/routing: n=414 acc=0.458937 loss=1.003881 ece=0.138060 brier=0.411040 skip=0 trunc=0 err=0\n"}
+,{"stream_name":"stdout","time":1534.560230191,"data":"zero-shot/transfer sweep selesai\n"}
+,{"stream_name":"stdout","time":1534.583973709,"data":"RUN_FT=False, FT dilewati (sesuai protokol: kuota terpisah)\n"}
+,{"stream_name":"stdout","time":1535.288343154,"data":"zip: /kaggle/working/next-laya-fresh-results.zip 5 MB\n"}
+,{"stream_name":"stdout","time":1535.288370566,"data":"/kaggle/working/results/zs-arm2-transfer/metrics/metrics.csv\n"}
+,{"stream_name":"stdout","time":1535.288375351,"data":"/kaggle/working/results/zs-bekko-zs/metrics/metrics.csv\n"}
+,{"stream_name":"stdout","time":1535.288378926,"data":"/kaggle/working/results/zs-julia-zs/metrics/metrics.csv\n"}
+,{"stream_name":"stdout","time":1535.288382399,"data":"/kaggle/working/results/zs-laya-zs/metrics/metrics.csv\n"}
+,{"stream_name":"stderr","time":1538.277481406,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1538.277516033,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1538.416711544,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1538.416752805,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1539.170150003,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1539.264122883,"data":"[NbConvertApp] Writing 180051 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1541.780573683,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1542.325084035,"data":"[NbConvertApp] Writing 459871 bytes to __results__.html\n"}
+]
