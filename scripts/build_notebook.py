@@ -45,12 +45,30 @@ RUN_FT = False   # set True hanya untuk run FT yang disengaja (kuota terpisah)
 SEED = 20261224
 
 WORK = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path.cwd()
-# Locate the private input dataset: <root>/fresh_compare.py + manifests/ + arm2_model/
+import zipfile
+# Locate the private input dataset: <base>/fresh_compare.py + manifests/ + arm2_model/
 SCRIPT = MANIFESTS = ARM2 = None
-hits = sorted(Path("/kaggle/input").glob("*/fresh_compare.py")) if Path("/kaggle/input").exists() else []
+INP = Path("/kaggle/input")
+hits = sorted(INP.glob("*/fresh_compare.py")) if INP.exists() else []
+print("diag /kaggle/input:", list(INP.iterdir()) if INP.exists() else "missing")
 for hit in hits:
-    if (hit.parent / "manifests").exists() and (hit.parent / "arm2_model").exists():
-        SCRIPT, MANIFESTS, ARM2 = hit, hit.parent / "manifests", hit.parent / "arm2_model"
+    base = hit.parent
+    if not (base / "manifests").exists() and (base / "manifests.zip").exists():
+        with zipfile.ZipFile(base / "manifests.zip") as z:
+            z.extractall(WORK / "unpacked")
+        (WORK / "unpacked" / "manifests").mkdir(parents=True, exist_ok=True)
+    if not (base / "arm2_model").exists() and (base / "arm2_model.zip").exists():
+        with zipfile.ZipFile(base / "arm2_model.zip") as z:
+            z.extractall(WORK / "unpacked")
+    mdir = base / "manifests"
+    if not mdir.exists() and (WORK / "unpacked" / "manifests").exists():
+        mdir = WORK / "unpacked" / "manifests"
+    adir = base / "arm2_model"
+    if not adir.exists() and (WORK / "unpacked" / "arm2_model").exists():
+        adir = WORK / "unpacked" / "arm2_model"
+    print("candidate", base, "manifests:", mdir.exists(), "arm2:", (adir / "model.safetensors").exists())
+    if mdir.exists() and (adir / "model.safetensors").exists():
+        SCRIPT, MANIFESTS, ARM2 = hit, mdir, adir
         break
 if SCRIPT is None:
     # local fallback for smoke tests outside Kaggle (repo layout)
@@ -61,8 +79,7 @@ if SCRIPT is None:
             ARM2 = repo / "results" / "arm2-decisionbank-nextera-full" / "model"
             break
 if SCRIPT is None:
-    raise RuntimeError("input dataset tidak ditemukan (fresh_compare.py + manifests/ + arm2_model/ di /kaggle/input)")
-print("INPUT:", INPUT)
+    raise RuntimeError("input dataset tidak ditemukan; diag /kaggle/input di atas")
 print("SCRIPT:", SCRIPT, SCRIPT.exists())
 print("MANIFESTS:", MANIFESTS, MANIFESTS.exists(), len(list(MANIFESTS.glob('*.jsonl'))) if MANIFESTS.exists() else 0)
 print("ARM2:", ARM2, (ARM2 / 'model.safetensors').exists())

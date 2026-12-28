@@ -109,6 +109,14 @@ memburuk (0,0397 → 0,0399) dan per family/qtype tidak konsisten (`score` 0,052
    berisi manifests + harness + checkpoint arm 2). Hasil belum ada; tidak ada
    klaim sebelum sweep selesai dan diperiksa. FT target per dataset menyusul
    sebagai run terpisah (`RUN_FT`) sesuai kuota.
+   - **v1 ERROR (2026-12-28), bukan hasil:** notebook mencari folder
+     `manifests/`+`arm2_model/`, padahal dataset v2 berisi `manifests.zip`+
+     `arm2_model.zip` di root (upload `--dir-mode zip` tidak otomatis diekstrak
+     Kaggle). Perbaikan: cell 1 kini mengekstrak zip bila folder absen +
+     diagnostik `/kaggle/input`; dataset baru
+     `muhammadyusufsintara/next-laya-fresh-compare-v3` (`--dir-mode tar`,
+     terverifikasi via download) dan kernel **v2 QUEUED**. v1 tidak menghasilkan
+     metrik apa pun.
 1. **Baseline Laya donor** pada DecisionBank English split yang sama (dev/test sama,
    protokol before/after dan truncation sama) — syarat klaim "lebih ringan dan lebih
    akurat daripada Laya".
