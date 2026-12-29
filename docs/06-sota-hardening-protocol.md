@@ -743,3 +743,33 @@ diverifikasi byte-wise).
   mencakup pola raw dan `.gitignore`. Ledger commit final (B2) masih menunggu
   commit atas persetujuan pengguna; catatan ini tidak mengubah §1–§16.
   Sha256 file `docs/06` pasca-§17 dan jumlah barisnya dilaporkan di ringkasan rilis.
+
+
+## 18. Update ringkasan temuan di README dan kartu HF (pasca-Gate 3)
+
+Tanggal: 2026-12-29. Status: **catatan rilis** (append-only); seluruh byte §1–§17
+utuh (prefix sha256 `42b1fa071e089baaa8590a1aeb35dfdaee2de93bd34426fd38ba5bcec3cd81b0`
+diverifikasi byte-wise).
+
+- **Permintaan pengguna:** tulis semua temuan + perbandingan akurasi antar model
+  ke kartu Hugging Face (`huggingface/README.md`) dan GitHub (`README.md`), plus
+  prompt banner Gemini (prompt disampaikan di chat; tidak ada file gambar
+  ditambahkan ke repo).
+- **Perubahan dokumen:** `README.md` dan `huggingface/README.md` mendapat bagian
+  konsolidasi baru (tabel DecisionBank test per slice A1/A2/arm2-FT; Fresh v3
+  arena per dataset; FT v3 sel test/OOD kunci + validation/synth; catatan JEV +
+  disclosure `SGD/SGD-X†`; temuan hardening + batasan). Tidak ada teks/klaim
+  lama yang diubah selain koreksi rentang amendemen README `§9–§16` → `§9–§18`;
+  angka hanya dari artefak committed (`results-summary/`), tanpa angka
+  baru/eksperimen baru; `docs/07-phase2-results.md` tidak diubah (sha
+  `23f13a25…` tetap).
+- **Klarifikasi B2:** commit ledger
+  `fb60413bbc27a9e4eb086bd1c43c471cfc1832f7` (`git_dirty=false`,
+  `git_head=2894649ba4a81068b6e598ae4f3558ed2c5bcffb`) menutup catatan "B2
+  masih menunggu" di §17; ledger 353 entri diregenerasi pada pohon commit baru
+  untuk update dokumen ini.
+- **Verifikasi:** test kontrak rilis + `check_release.sh` + `--check
+  --require-clean` dijalankan sebelum laporan akhir; hash final `README.md`,
+  `huggingface/README.md`, `docs/06`, ledger, dan commit dilaporkan di
+  ringkasan/commit log. Tidak ada perubahan pada angka Phase 2, klaim, lisensi,
+  atau kebijakan raw/weights.

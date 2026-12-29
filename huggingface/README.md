@@ -73,6 +73,93 @@ Notes:
 
 All numbers below are as reported in the project repo as of 2026-12-29. Metrics are computed from raw model probabilities unless marked calibrated. `before` = pretrained encoder with randomly initialized head (diagnostic only, not a trained baseline).
 
+### Summary of findings and cross-model accuracy comparison
+
+Consolidated summary of the findings detailed in the sections below; same
+numbers, regimes, and caveats. **Reading caveat:** all numbers are from
+corrected committed artifacts; regimes differ (zero-shot vs fine-tune;
+`arm2-transfer`/`arm2-ft` is DecisionBank fine-tuned, A2 is Laya donor
+fine-tuned); **no cross-dataset pooling**; **single seed**; A1/A2 metrics were
+label-order corrected (`docs/06` §14, erratum); arm2 per-row dev artifact is
+absent (`unavailable_no_arm2_dev_per_row`).
+
+**DecisionBank test (n=21,399), accuracy by slice:**
+
+| Slice | n | A1 zero-shot | A2 Laya-FT | arm2-FT | Winner |
+|---|---:|---:|---:|---:|---|
+| overall | 21,399 | 0.4906 | 0.8026 | 0.7646 | Laya-FT |
+| qtype choice | 9,198 | 0.5527 | 0.8890 | 0.8503 | Laya-FT |
+| qtype score | 5,860 | 0.2206 | 0.5899 | 0.6210 | arm2-FT |
+| qtype noul | 6,341 | 0.6501 | 0.8737 | 0.7731 | Laya-FT |
+| family boolq | 2,094 | 0.9513 | 0.8744 | 0.5898 | A1 zs |
+| family helpsteer3_pref | 2,094 | 0.1977 | 0.4589 | 0.4145 | Laya-FT |
+| family imdb | 2,094 | 0.8395 | 0.8988 | 0.9193 | arm2-FT |
+| family j11_llm_router | 8,835 | 0.3510 | 0.8910 | 0.9162 | arm2-FT |
+| family mnli | 2,094 | 0.7053 | 0.8214 | 0.6017 | Laya-FT |
+| family prosocial_safety | 2,094 | 0.3372 | 0.3926 | 0.4293 | arm2-FT |
+| family rules_boolean | 2,094 | 0.5019 | 0.9962 | 0.9933 | Laya-FT (ns) |
+
+Primary endpoint: arm2−Laya = **-3.79 pp**, 95% CI [-4.33, -3.27],
+b=1,260/c=2,072, p=2.85e-45. Dev descriptive (unpaired): A1 0.4987, A2 0.6723,
+arm2-FT scalar 0.6374. ECE: A2 0.0345, A1 0.1892. Test truncation: A1 33.83%,
+arm2 reference 33.21%; complete-case delta -5.92 pp (n=14,099, p=4.05e-65);
+cluster 19,176 clusters delta -3.79 pp CI [-4.35, -3.25], p_perm≈5e-5.
+
+**Fresh v3 arena (29,194 labeled rows, 66 cells), per-dataset micro accuracy:**
+
+| Dataset | n | arm2-transfer | laya-zs | julia-zs | bekko-zs | Best |
+|---|---:|---:|---:|---:|---:|---|
+| chris0035_enterprise | 1,855 | 0.6356 | 0.5472 | 0.5741 | 0.6496 | bekko |
+| decisiongator | 4,346 | 0.6875 | 0.5957 | 0.5154 | 0.5676 | arm2-transfer |
+| delvix_cyber | 14,538 | 0.3617 | 0.3307 | 0.3752 | 0.3911 | bekko |
+| liveqa_moderation | 1,000 | 0.6270 | 0.3440 | 0.3150 | 0.4290 | arm2-transfer |
+| tamarillo_refusal | 5,065 | 0.6746 | 0.5179 | 0.4956 | 0.5019 | arm2-transfer |
+| tamarillo_routing | 2,390 | 0.5067 | 0.3008 | 0.4577 | 0.4707 | arm2-transfer |
+
+Overall descriptive micro/macro: arm2-transfer 0.5029/0.5582, bekko
+0.4608/0.5150, julia 0.4343/0.4521, laya 0.4144/0.4583. Paired cells vs laya:
+47 W / 3 T / 16 L (BH significant 35: 30+/5-; Holm 32: 28+/4-); vs julia
+47/0/19 (BH 41: 31+/10-; Holm 30: 25+/5-); vs bekko 37/7/22 (BH 23: 17+/6-;
+Holm 18: 14+/4-). Regimes are mixed (arm2-transfer fine-tuned vs the others
+zero-shot); no pooled claim.
+
+**FT v3 key test/OOD cells (12 runs complete, 2×T4, 10,612 eval rows):**
+
+| Cell | n | arm2-ft | laya-ft | julia-ft | bekko-ft | Best |
+|---|---:|---:|---:|---:|---:|---|
+| decisiongator test/yes_no | 480 | 0.7438 | 0.6708 | 0.5646 | 0.7083 | arm2-ft |
+| decisiongator test/choices | 80 | 0.7250 | 0.6125 | 0.4750 | 0.6625 | arm2-ft |
+| routing phi4_ood_test | 334 | 0.9820 | 0.9491 | 0.9671 | 0.9581 | arm2-ft |
+| refusal phi4_disclaimer_stress | 252 | 0.7421 | 0.9881 | 0.6548 | 0.7857 | laya-ft |
+
+Validation/synthetic cells note: decisiongator val/yes_no 352 (arm2 0.7727 /
+laya 0.7045 / julia 0.5795 / bekko 0.7273), val/choices 34 (arm2 0.6176 /
+laya 0.6176 / julia 0.3824 / bekko 0.6471); routing val (414) and refusal
+synth_stress_test (534)/synth_val (173) are all 1.0000. Paired (BH per
+dataset): decisiongator vs laya 2/4, vs julia 4/4, vs bekko 0/4; routing vs
+laya phi4 +3.29 pp q=0.0148 (vs julia/bekko 0/2); refusal vs laya phi4 -24.60
+pp q=1.8e-16 (regression), vs julia phi4 +8.73 pp q=0.0078, vs bekko 0/3.
+Adaptation vs arm2-transfer (descriptive): routing +48.8 pp; refusal phi4
+-10.32 pp. Truncation routing: arm2 37/748, laya 33, julia 29, bekko 4.
+
+**JEV Decision Index (not accuracy):** public decision_index 1.61, coverage
+0.5078, 43 benchmarks, 0 errors; not a Full score/SOTA; mandatory frozen-suite
+SGD disclosure (`SGD/SGD-X†`) in the JEV section below.
+
+**Hardening findings:**
+
+- Label-order erratum for A1/A2 flips the direction of the primary endpoint;
+  pre-correction artifacts archived (`_archive_pre_label_fix/`) and raw logs
+  retained as an audit trail.
+- FT v2 failure (3 Laya `eval_failed` cells, `act_costs` bug) fixed; v3 12/12
+  complete is used.
+- JEV v1-v3 were infrastructure ERRORs, not results; v4 is the first valid run.
+- Release hygiene: 111 tests, MANIFEST 353 files, Gate 3 release commit
+  `fb60413`; license unresolved (NOTICE only, no LICENSE), HF upload public at
+  the user's direction override.
+- Limitations: single seed, ~33% truncation, dev replication unavailable,
+  37.48% of JEV scored requests `unsupported` (coverage 0.5078).
+
 ### DecisionBank English (family-unseen dev/test)
 
 From `docs/02-arm-decisionbank-nextera-full.md`:
