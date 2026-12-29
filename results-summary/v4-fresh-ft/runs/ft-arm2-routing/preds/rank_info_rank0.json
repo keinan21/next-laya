@@ -1,0 +1,23 @@
+{
+  "rank": 0,
+  "local_rank": 0,
+  "device_index": 0,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 1180.8,
+  "peak_reserved_mb": 1273.0,
+  "seconds": 7.5,
+  "counts": {
+    "scored": 374,
+    "truncated": 14,
+    "rows": 374
+  },
+  "model": "arm2",
+  "checkpoint": "/kaggle/working/ft/ft-arm2-routing",
+  "files": [
+    "tamarillo_routing__phi4_ood_test__routing.jsonl",
+    "tamarillo_routing__val__routing.jsonl"
+  ],
+  "wall_seconds": 17.8
+}

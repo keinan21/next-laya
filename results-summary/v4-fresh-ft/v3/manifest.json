@@ -1,0 +1,3581 @@
+{
+  "schema": "next-laya-fresh-ft-manifest/1",
+  "kernel": "muhammadyusufsintara/next-laya-fresh-ft",
+  "protocol": [
+    "docs/03-fresh-comparison-protocol.md (fine-tune target)",
+    "docs/06-sota-hardening-protocol.md §5/§6"
+  ],
+  "seed": 20261224,
+  "seed_allowlist": [
+    20261224,
+    20261225,
+    20261226
+  ],
+  "run_zs": false,
+  "run_order": [
+    "ft-arm2-refusal",
+    "ft-laya-refusal",
+    "ft-julia-refusal",
+    "ft-bekko-refusal",
+    "ft-arm2-routing",
+    "ft-laya-routing",
+    "ft-julia-routing",
+    "ft-bekko-routing",
+    "ft-arm2-decisiongator",
+    "ft-laya-decisiongator",
+    "ft-julia-decisiongator",
+    "ft-bekko-decisiongator"
+  ],
+  "dataset_order": [
+    "refusal",
+    "routing",
+    "decisiongator"
+  ],
+  "model_order": [
+    "arm2",
+    "laya",
+    "julia",
+    "bekko"
+  ],
+  "layout": "results/ft-<model>-<ds>/{preds,metrics,ft_evidence,logs}; metric model=<model>-ft-<ds>",
+  "started_at_utc": "2026-12-29T05:07:27+00:00",
+  "deadline_utc": "2026-12-29T15:07:27+00:00",
+  "status_counts": {
+    "complete": 12,
+    "ft_failed": 0,
+    "eval_failed": 0,
+    "merge_failed": 0,
+    "timeout": 0,
+    "not_run": 0
+  },
+  "runs": [
+    {
+      "run_id": "ft-arm2-refusal",
+      "dataset_key": "refusal",
+      "dataset": "tamarillo_refusal",
+      "model": "arm2",
+      "label": "arm2-ft-refusal",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_refusal__synth_train__refusal.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+        "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+        "tamarillo_refusal__synth_val__refusal.jsonl"
+      ],
+      "train_rows": 4106,
+      "eval_rows": 959,
+      "expected_cells": 3,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "arm2",
+          "--checkpoint",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-arm2-refusal",
+          "--files",
+          "tamarillo_refusal__synth_train__refusal.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "arm2",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-arm2-refusal",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-arm2-refusal/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-arm2-refusal/preds",
+          "--model",
+          "arm2-ft-refusal",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-arm2-refusal/metrics",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "arm2",
+            "--checkpoint",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-arm2-refusal",
+            "--files",
+            "tamarillo_refusal__synth_train__refusal.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 138.8,
+          "log": "/kaggle/working/results/ft-arm2-refusal/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "arm2",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-arm2-refusal",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-arm2-refusal/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 22.0,
+          "log": "/kaggle/working/results/ft-arm2-refusal/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-arm2-refusal/preds",
+            "--model",
+            "arm2-ft-refusal",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-arm2-refusal/metrics",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-arm2-refusal/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 138.8,
+        "eval": 22.0,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-arm2-refusal",
+        "pred_dir": "/kaggle/working/results/ft-arm2-refusal/preds",
+        "metrics_dir": "/kaggle/working/results/ft-arm2-refusal/metrics",
+        "logs_dir": "/kaggle/working/results/ft-arm2-refusal/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-arm2-refusal/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-arm2-refusal"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-arm2-refusal",
+        "weight_file": "/kaggle/working/ft/ft-arm2-refusal/model.safetensors",
+        "weight_bytes": 287471824,
+        "weight_sha256": "de232381ef30c602ce68bdadb30808ae38602c3aa04fd88691c25223ccb66b68",
+        "dir_bytes": 291283299,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:10:51+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-arm2-refusal/ft_evidence/rank_info_rank0.json",
+          "bytes": 864,
+          "sha256": "3deb4e5ff649f7bf7b80ec2dad7a05d6da4ea81040c98d23ae749817da0cba0d"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-arm2-refusal/ft_evidence/rank_info_rank1.json",
+          "bytes": 864,
+          "sha256": "6e37b67323c5f56a64ca71b16a9fb293035b7e3ab360a046f31bc9568cdde35b"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-arm2-refusal/ft_evidence/ft-result.json",
+          "bytes": 475,
+          "sha256": "b3527764c204b7c0e4c7a56882d00c49ce3e494b6e23323eb98517fb10954b7d"
+        }
+      },
+      "eval_counts": {
+        "rows": 959,
+        "per_rank_rows": {
+          "0": 480,
+          "1": 479
+        },
+        "counts": {
+          "scored": 959,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 3,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-arm2-refusal/metrics/metrics.csv",
+            "sha256": "3c4c67100d97af368fe485dda99b383e20b329dabadec6bd6568d0f75342bf4a"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-arm2-refusal/metrics/metrics.json",
+            "sha256": "1f374b0cdb97d241e5f2d90dd7f90beb71025e1aa9fd1fdab029fe6a93f60960"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "n_rows": 534,
+            "n_labeled": 534,
+            "n_scored": 534,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "n_rows": 252,
+            "n_labeled": 252,
+            "n_scored": 252,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.7420634920634921
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_val",
+            "task": "refusal",
+            "n_rows": 173,
+            "n_labeled": 173,
+            "n_scored": 173,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-arm2-refusal/preds/pred_rank0.jsonl": "cbbd8610d620a35d01cb97ca74d4622ede55484ea21c77e4a85a853efeb217aa",
+          "ft-arm2-refusal/preds/pred_rank1.jsonl": "3f4b0c7ab7e802dfa546f83b10b2b68999fe5a76174b41df1f14ec57ee9dd429",
+          "ft-arm2-refusal/preds/rank_info_rank0.json": "6cc01b9247d78d448c9e08fa2c62120903052b493591c7ec60ca8dea6fe269d9",
+          "ft-arm2-refusal/preds/rank_info_rank1.json": "60974ccfbcc90f7decabf7ebc7e95e320d409d8b4e69b58185453d78867e4c00",
+          "ft-arm2-refusal/metrics/metrics.csv": "3c4c67100d97af368fe485dda99b383e20b329dabadec6bd6568d0f75342bf4a",
+          "ft-arm2-refusal/metrics/metrics.json": "1f374b0cdb97d241e5f2d90dd7f90beb71025e1aa9fd1fdab029fe6a93f60960"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-arm2-refusal/preds/pred_rank0.jsonl": "cbbd8610d620a35d01cb97ca74d4622ede55484ea21c77e4a85a853efeb217aa",
+          "ft-arm2-refusal/preds/pred_rank1.jsonl": "3f4b0c7ab7e802dfa546f83b10b2b68999fe5a76174b41df1f14ec57ee9dd429",
+          "ft-arm2-refusal/preds/rank_info_rank0.json": "6cc01b9247d78d448c9e08fa2c62120903052b493591c7ec60ca8dea6fe269d9",
+          "ft-arm2-refusal/preds/rank_info_rank1.json": "60974ccfbcc90f7decabf7ebc7e95e320d409d8b4e69b58185453d78867e4c00",
+          "ft-arm2-refusal/metrics/metrics.csv": "3c4c67100d97af368fe485dda99b383e20b329dabadec6bd6568d0f75342bf4a",
+          "ft-arm2-refusal/metrics/metrics.json": "1f374b0cdb97d241e5f2d90dd7f90beb71025e1aa9fd1fdab029fe6a93f60960"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:08:09+00:00",
+      "finished_at_utc": "2026-12-29T05:10:51+00:00"
+    },
+    {
+      "run_id": "ft-laya-refusal",
+      "dataset_key": "refusal",
+      "dataset": "tamarillo_refusal",
+      "model": "laya",
+      "label": "laya-ft-refusal",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_refusal__synth_train__refusal.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+        "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+        "tamarillo_refusal__synth_val__refusal.jsonl"
+      ],
+      "train_rows": 4106,
+      "eval_rows": 959,
+      "expected_cells": 3,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "laya",
+          "--checkpoint",
+          "/kaggle/working/models/laya",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-laya-refusal",
+          "--files",
+          "tamarillo_refusal__synth_train__refusal.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "laya",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-laya-refusal",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-laya-refusal/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-laya-refusal/preds",
+          "--model",
+          "laya-ft-refusal",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-laya-refusal/metrics",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "laya",
+            "--checkpoint",
+            "/kaggle/working/models/laya",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-laya-refusal",
+            "--files",
+            "tamarillo_refusal__synth_train__refusal.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 148.9,
+          "log": "/kaggle/working/results/ft-laya-refusal/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "laya",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-laya-refusal",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-laya-refusal/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 25.8,
+          "log": "/kaggle/working/results/ft-laya-refusal/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-laya-refusal/preds",
+            "--model",
+            "laya-ft-refusal",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-laya-refusal/metrics",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-laya-refusal/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 148.9,
+        "eval": 25.8,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-laya-refusal",
+        "pred_dir": "/kaggle/working/results/ft-laya-refusal/preds",
+        "metrics_dir": "/kaggle/working/results/ft-laya-refusal/metrics",
+        "logs_dir": "/kaggle/working/results/ft-laya-refusal/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-laya-refusal/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-laya-refusal"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-laya-refusal",
+        "weight_file": "/kaggle/working/ft/ft-laya-refusal/model.safetensors",
+        "weight_bytes": 643835524,
+        "weight_sha256": "f71aca4593851604d83457ab38a258ae7fd9c7b0d9ef76f24c4c7a8b403f4e30",
+        "dir_bytes": 678204713,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:13:50+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-laya-refusal/ft_evidence/rank_info_rank0.json",
+          "bytes": 864,
+          "sha256": "ab80ed2e901e061de6bc2aa552a53f1589979de14468d95ebe7617edaa0a3f7b"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-laya-refusal/ft_evidence/rank_info_rank1.json",
+          "bytes": 864,
+          "sha256": "5951c4f862fe5414d6c68028cb00f4ed194ca85055c589018ae39fffa3ca6077"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-laya-refusal/ft_evidence/ft-result.json",
+          "bytes": 475,
+          "sha256": "41832a1b81f853740c65435ccd5ac929dc83d753a0d2c85780773364e28e4dcb"
+        }
+      },
+      "eval_counts": {
+        "rows": 959,
+        "per_rank_rows": {
+          "0": 480,
+          "1": 479
+        },
+        "counts": {
+          "scored": 959,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 3,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-laya-refusal/metrics/metrics.csv",
+            "sha256": "cce6215d6d4a1f775d0129f0f529b65d2d0a3e292e7c2454dde6f33a248b2bbb"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-laya-refusal/metrics/metrics.json",
+            "sha256": "aed559ebe06af515a57d0e8995d5526b57452181f36ede37a559c4f195534b3c"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "n_rows": 534,
+            "n_labeled": 534,
+            "n_scored": 534,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "n_rows": 252,
+            "n_labeled": 252,
+            "n_scored": 252,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.9880952380952381
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_val",
+            "task": "refusal",
+            "n_rows": 173,
+            "n_labeled": 173,
+            "n_scored": 173,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-laya-refusal/preds/pred_rank0.jsonl": "70e6fde6c3e8899eb2208715fc5eb81a6201654a6284f167c10ae27eb73c3b87",
+          "ft-laya-refusal/preds/pred_rank1.jsonl": "8ec1b2ac207dc1eea48cc2006abc902a7475f4bec5c845c6ca7534bdb36f6410",
+          "ft-laya-refusal/preds/rank_info_rank0.json": "755cf2b4cd9cbb65f2a84951fc8ddd015780a60da0704c33d12788790f9699dd",
+          "ft-laya-refusal/preds/rank_info_rank1.json": "8fc8eef9a411776178fd119ff53dc1b42f1ffa37b5c48b557b39cfd3a8e43e4e",
+          "ft-laya-refusal/metrics/metrics.csv": "cce6215d6d4a1f775d0129f0f529b65d2d0a3e292e7c2454dde6f33a248b2bbb",
+          "ft-laya-refusal/metrics/metrics.json": "aed559ebe06af515a57d0e8995d5526b57452181f36ede37a559c4f195534b3c"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-laya-refusal/preds/pred_rank0.jsonl": "70e6fde6c3e8899eb2208715fc5eb81a6201654a6284f167c10ae27eb73c3b87",
+          "ft-laya-refusal/preds/pred_rank1.jsonl": "8ec1b2ac207dc1eea48cc2006abc902a7475f4bec5c845c6ca7534bdb36f6410",
+          "ft-laya-refusal/preds/rank_info_rank0.json": "755cf2b4cd9cbb65f2a84951fc8ddd015780a60da0704c33d12788790f9699dd",
+          "ft-laya-refusal/preds/rank_info_rank1.json": "8fc8eef9a411776178fd119ff53dc1b42f1ffa37b5c48b557b39cfd3a8e43e4e",
+          "ft-laya-refusal/metrics/metrics.csv": "cce6215d6d4a1f775d0129f0f529b65d2d0a3e292e7c2454dde6f33a248b2bbb",
+          "ft-laya-refusal/metrics/metrics.json": "aed559ebe06af515a57d0e8995d5526b57452181f36ede37a559c4f195534b3c"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:10:51+00:00",
+      "finished_at_utc": "2026-12-29T05:13:50+00:00"
+    },
+    {
+      "run_id": "ft-julia-refusal",
+      "dataset_key": "refusal",
+      "dataset": "tamarillo_refusal",
+      "model": "julia",
+      "label": "julia-ft-refusal",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_refusal__synth_train__refusal.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+        "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+        "tamarillo_refusal__synth_val__refusal.jsonl"
+      ],
+      "train_rows": 4106,
+      "eval_rows": 959,
+      "expected_cells": 3,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "julia",
+          "--checkpoint",
+          "/kaggle/working/models/julia",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-julia-refusal",
+          "--files",
+          "tamarillo_refusal__synth_train__refusal.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "julia",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-julia-refusal",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-julia-refusal/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-julia-refusal/preds",
+          "--model",
+          "julia-ft-refusal",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-julia-refusal/metrics",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "julia",
+            "--checkpoint",
+            "/kaggle/working/models/julia",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-julia-refusal",
+            "--files",
+            "tamarillo_refusal__synth_train__refusal.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 84.7,
+          "log": "/kaggle/working/results/ft-julia-refusal/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "julia",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-julia-refusal",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-julia-refusal/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 22.2,
+          "log": "/kaggle/working/results/ft-julia-refusal/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-julia-refusal/preds",
+            "--model",
+            "julia-ft-refusal",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-julia-refusal/metrics",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-julia-refusal/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 84.7,
+        "eval": 22.2,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-julia-refusal",
+        "pred_dir": "/kaggle/working/results/ft-julia-refusal/preds",
+        "metrics_dir": "/kaggle/working/results/ft-julia-refusal/metrics",
+        "logs_dir": "/kaggle/working/results/ft-julia-refusal/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-julia-refusal/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-julia-refusal"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-julia-refusal",
+        "weight_file": "/kaggle/working/ft/ft-julia-refusal/model.safetensors",
+        "weight_bytes": 577189056,
+        "weight_sha256": "9412433977f521586049e322c2f73263a8c2ee83bf88e74c55c38a355e78dce2",
+        "dir_bytes": 611737147,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:15:39+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-julia-refusal/ft_evidence/rank_info_rank0.json",
+          "bytes": 858,
+          "sha256": "53a4e14aa1249b71853eee840886febd939a2fb0573d2c8b0d4c85788d570e3f"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-julia-refusal/ft_evidence/rank_info_rank1.json",
+          "bytes": 858,
+          "sha256": "a3bf86e9d7e7caf4bcc44047bbd19e61981ba65e3ee956caf185c337ea4ca831"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-julia-refusal/ft_evidence/ft-result.json",
+          "bytes": 469,
+          "sha256": "1cecc304fa9502a9e642472f306b72a1a264fe4a41e3b2936c46614ac0379b42"
+        }
+      },
+      "eval_counts": {
+        "rows": 959,
+        "per_rank_rows": {
+          "0": 480,
+          "1": 479
+        },
+        "counts": {
+          "scored": 959,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 3,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-julia-refusal/metrics/metrics.csv",
+            "sha256": "37c9c3d277aa33439e343b15d14026a8c70e83635febe93a738c84d6246e6aea"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-julia-refusal/metrics/metrics.json",
+            "sha256": "056d0e55387ed0033312147c721171c3bb3dd43d34eaabfbe6e41a8370cd8347"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "n_rows": 534,
+            "n_labeled": 534,
+            "n_scored": 534,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "n_rows": 252,
+            "n_labeled": 252,
+            "n_scored": 252,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6547619047619048
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_val",
+            "task": "refusal",
+            "n_rows": 173,
+            "n_labeled": 173,
+            "n_scored": 173,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-julia-refusal/preds/pred_rank0.jsonl": "0ee46d7c6078fbe08304f0581bd69cadd925c2b425991cca814d468c9d04cd95",
+          "ft-julia-refusal/preds/pred_rank1.jsonl": "1a54d04f24e3b8d86e01e3aa12a8d0a5932c2659395aff74c42e8d6576e8edf6",
+          "ft-julia-refusal/preds/rank_info_rank0.json": "5a176caa32dbe80a8e9d7fda3d8352d9fb9e64a418526b381936c020226a00fe",
+          "ft-julia-refusal/preds/rank_info_rank1.json": "d494ec4fb02416d7a9cfbf02a149c80b3ab2c715ac7e7028db772c1e89f2a3e8",
+          "ft-julia-refusal/metrics/metrics.csv": "37c9c3d277aa33439e343b15d14026a8c70e83635febe93a738c84d6246e6aea",
+          "ft-julia-refusal/metrics/metrics.json": "056d0e55387ed0033312147c721171c3bb3dd43d34eaabfbe6e41a8370cd8347"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-julia-refusal/preds/pred_rank0.jsonl": "0ee46d7c6078fbe08304f0581bd69cadd925c2b425991cca814d468c9d04cd95",
+          "ft-julia-refusal/preds/pred_rank1.jsonl": "1a54d04f24e3b8d86e01e3aa12a8d0a5932c2659395aff74c42e8d6576e8edf6",
+          "ft-julia-refusal/preds/rank_info_rank0.json": "5a176caa32dbe80a8e9d7fda3d8352d9fb9e64a418526b381936c020226a00fe",
+          "ft-julia-refusal/preds/rank_info_rank1.json": "d494ec4fb02416d7a9cfbf02a149c80b3ab2c715ac7e7028db772c1e89f2a3e8",
+          "ft-julia-refusal/metrics/metrics.csv": "37c9c3d277aa33439e343b15d14026a8c70e83635febe93a738c84d6246e6aea",
+          "ft-julia-refusal/metrics/metrics.json": "056d0e55387ed0033312147c721171c3bb3dd43d34eaabfbe6e41a8370cd8347"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:13:50+00:00",
+      "finished_at_utc": "2026-12-29T05:15:39+00:00"
+    },
+    {
+      "run_id": "ft-bekko-refusal",
+      "dataset_key": "refusal",
+      "dataset": "tamarillo_refusal",
+      "model": "bekko",
+      "label": "bekko-ft-refusal",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_refusal__synth_train__refusal.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+        "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+        "tamarillo_refusal__synth_val__refusal.jsonl"
+      ],
+      "train_rows": 4106,
+      "eval_rows": 959,
+      "expected_cells": 3,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "bekko",
+          "--checkpoint",
+          "/kaggle/working/models/bekko",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-bekko-refusal",
+          "--files",
+          "tamarillo_refusal__synth_train__refusal.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "bekko",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-bekko-refusal",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-bekko-refusal/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-bekko-refusal/preds",
+          "--model",
+          "bekko-ft-refusal",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-bekko-refusal/metrics",
+          "--files",
+          "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+          "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+          "tamarillo_refusal__synth_val__refusal.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "bekko",
+            "--checkpoint",
+            "/kaggle/working/models/bekko",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-bekko-refusal",
+            "--files",
+            "tamarillo_refusal__synth_train__refusal.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 186.8,
+          "log": "/kaggle/working/results/ft-bekko-refusal/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "bekko",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-bekko-refusal",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-bekko-refusal/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 23.2,
+          "log": "/kaggle/working/results/ft-bekko-refusal/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-bekko-refusal/preds",
+            "--model",
+            "bekko-ft-refusal",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-bekko-refusal/metrics",
+            "--files",
+            "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+            "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+            "tamarillo_refusal__synth_val__refusal.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-bekko-refusal/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 186.8,
+        "eval": 23.2,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-bekko-refusal",
+        "pred_dir": "/kaggle/working/results/ft-bekko-refusal/preds",
+        "metrics_dir": "/kaggle/working/results/ft-bekko-refusal/metrics",
+        "logs_dir": "/kaggle/working/results/ft-bekko-refusal/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-bekko-refusal/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-bekko-refusal"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-bekko-refusal",
+        "weight_file": "/kaggle/working/ft/ft-bekko-refusal/0_BekkoInference/model.safetensors",
+        "weight_bytes": 272598452,
+        "weight_sha256": "81bde8df81b3677a4c6a08ebc66466d87029e53fd08e10e225e5f6f5c1d22771",
+        "dir_bytes": 276264066,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:19:11+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-bekko-refusal/ft_evidence/rank_info_rank0.json",
+          "bytes": 945,
+          "sha256": "49da139aac78cf3cbc4eb4d103f86dda71b00bafcad17b375c2021b48756df3f"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-bekko-refusal/ft_evidence/rank_info_rank1.json",
+          "bytes": 945,
+          "sha256": "37fa4c22c42dea540aa6d19bb59c292242374ff4d3fbe68d30aed20d8cb98bc0"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-bekko-refusal/ft_evidence/ft-result.json",
+          "bytes": 553,
+          "sha256": "30145fd76f438e828e96171a1cd8a9e357275fe7203ee09805282749c7cf3f4a"
+        }
+      },
+      "eval_counts": {
+        "rows": 959,
+        "per_rank_rows": {
+          "0": 480,
+          "1": 479
+        },
+        "counts": {
+          "scored": 959,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 3,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-bekko-refusal/metrics/metrics.csv",
+            "sha256": "4c60adbebdbfc12eeef060df0ecb4de50db98f09067bf4cbecc2e226422b3621"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-bekko-refusal/metrics/metrics.json",
+            "sha256": "284eed72e4a5552b4d2a2e26fb96cabb66f711ba3454f94f33d12f680c438176"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "n_rows": 534,
+            "n_labeled": 534,
+            "n_scored": 534,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "n_rows": 252,
+            "n_labeled": 252,
+            "n_scored": 252,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.7857142857142857
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_val",
+            "task": "refusal",
+            "n_rows": 173,
+            "n_labeled": 173,
+            "n_scored": 173,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-bekko-refusal/preds/pred_rank0.jsonl": "c3dff3cf5315b55815c5c2b6e64577fbd02e3a70ccafdee330b79c14e637bb9f",
+          "ft-bekko-refusal/preds/pred_rank1.jsonl": "e06c85ceb9a3aea82f7f5bb7df8fa179ce2bc1904831338d215028bc808e8cb0",
+          "ft-bekko-refusal/preds/rank_info_rank0.json": "a3b6dfb8e78c5ef325554a0c716882f7fe7022029edfae8524da8679f93c2ecf",
+          "ft-bekko-refusal/preds/rank_info_rank1.json": "9b32064255524ed84c990cf938cbfb1973da0e4fb8b932c9444d69ed2720e5e2",
+          "ft-bekko-refusal/metrics/metrics.csv": "4c60adbebdbfc12eeef060df0ecb4de50db98f09067bf4cbecc2e226422b3621",
+          "ft-bekko-refusal/metrics/metrics.json": "284eed72e4a5552b4d2a2e26fb96cabb66f711ba3454f94f33d12f680c438176"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-bekko-refusal/preds/pred_rank0.jsonl": "c3dff3cf5315b55815c5c2b6e64577fbd02e3a70ccafdee330b79c14e637bb9f",
+          "ft-bekko-refusal/preds/pred_rank1.jsonl": "e06c85ceb9a3aea82f7f5bb7df8fa179ce2bc1904831338d215028bc808e8cb0",
+          "ft-bekko-refusal/preds/rank_info_rank0.json": "a3b6dfb8e78c5ef325554a0c716882f7fe7022029edfae8524da8679f93c2ecf",
+          "ft-bekko-refusal/preds/rank_info_rank1.json": "9b32064255524ed84c990cf938cbfb1973da0e4fb8b932c9444d69ed2720e5e2",
+          "ft-bekko-refusal/metrics/metrics.csv": "4c60adbebdbfc12eeef060df0ecb4de50db98f09067bf4cbecc2e226422b3621",
+          "ft-bekko-refusal/metrics/metrics.json": "284eed72e4a5552b4d2a2e26fb96cabb66f711ba3454f94f33d12f680c438176"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:15:39+00:00",
+      "finished_at_utc": "2026-12-29T05:19:11+00:00"
+    },
+    {
+      "run_id": "ft-arm2-routing",
+      "dataset_key": "routing",
+      "dataset": "tamarillo_routing",
+      "model": "arm2",
+      "label": "arm2-ft-routing",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_routing__train__routing.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_routing__phi4_ood_test__routing.jsonl",
+        "tamarillo_routing__val__routing.jsonl"
+      ],
+      "train_rows": 1642,
+      "eval_rows": 748,
+      "expected_cells": 2,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "arm2",
+          "--checkpoint",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-arm2-routing",
+          "--files",
+          "tamarillo_routing__train__routing.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "arm2",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-arm2-routing",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-arm2-routing/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-arm2-routing/preds",
+          "--model",
+          "arm2-ft-routing",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-arm2-routing/metrics",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "arm2",
+            "--checkpoint",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-arm2-routing",
+            "--files",
+            "tamarillo_routing__train__routing.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 101.1,
+          "log": "/kaggle/working/results/ft-arm2-routing/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "arm2",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-arm2-routing",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-arm2-routing/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 24.6,
+          "log": "/kaggle/working/results/ft-arm2-routing/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-arm2-routing/preds",
+            "--model",
+            "arm2-ft-routing",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-arm2-routing/metrics",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-arm2-routing/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 101.1,
+        "eval": 24.6,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-arm2-routing",
+        "pred_dir": "/kaggle/working/results/ft-arm2-routing/preds",
+        "metrics_dir": "/kaggle/working/results/ft-arm2-routing/metrics",
+        "logs_dir": "/kaggle/working/results/ft-arm2-routing/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-arm2-routing/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-arm2-routing"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-arm2-routing",
+        "weight_file": "/kaggle/working/ft/ft-arm2-routing/model.safetensors",
+        "weight_bytes": 287471824,
+        "weight_sha256": "7dbf37c663b6bbd4ffa0efa93d8050a6fd0350da30ca469464490f6359ed5e62",
+        "dir_bytes": 291283281,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:21:18+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-arm2-routing/ft_evidence/rank_info_rank0.json",
+          "bytes": 856,
+          "sha256": "04b99e4ff25892cf0f1f020fca35d8a24c9ae898c151baa4341552355eebe4ec"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-arm2-routing/ft_evidence/rank_info_rank1.json",
+          "bytes": 856,
+          "sha256": "bca75b9afa0c2ba0ab12cdf9d372de805189a26730c359c28d155e7715bcbe60"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-arm2-routing/ft_evidence/ft-result.json",
+          "bytes": 474,
+          "sha256": "8d72ef503c13dc55b439aea484ea8f59b0d15470caf6c84c43f24dd12e414064"
+        }
+      },
+      "eval_counts": {
+        "rows": 748,
+        "per_rank_rows": {
+          "0": 374,
+          "1": 374
+        },
+        "counts": {
+          "scored": 748,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 37
+        }
+      },
+      "metrics": {
+        "rows": 2,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-arm2-routing/metrics/metrics.csv",
+            "sha256": "97b6c162f891bbfac947774ed07dbab169e4afae141cb751506ebdc9e580b2e2"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-arm2-routing/metrics/metrics.json",
+            "sha256": "8fec3d3701bfa04f8031fa6131aa008807a07bc9fff2375c6c7ccb7a68986669"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_routing",
+            "split": "phi4_ood_test",
+            "task": "routing",
+            "n_rows": 334,
+            "n_labeled": 334,
+            "n_scored": 334,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 30,
+            "accuracy": 0.9820359281437125
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "val",
+            "task": "routing",
+            "n_rows": 414,
+            "n_labeled": 414,
+            "n_scored": 414,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 7,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-arm2-routing/preds/pred_rank0.jsonl": "9998699823d41a71262ebd3b275328f4832bae5fb5f584a9eeae454fd29e790f",
+          "ft-arm2-routing/preds/pred_rank1.jsonl": "5ef18292c5291f4c978800a0a8886c60619139b048c919c6cb797e7c8768a12c",
+          "ft-arm2-routing/preds/rank_info_rank0.json": "8741edf44597e1ddc1d0e309b80eedae8bc4f7a991c5832665c24254a925c3de",
+          "ft-arm2-routing/preds/rank_info_rank1.json": "3ba22a36b2e842fb762ee0faca5c8cda5e32a7434ef862804c3a245170122cf3",
+          "ft-arm2-routing/metrics/metrics.csv": "97b6c162f891bbfac947774ed07dbab169e4afae141cb751506ebdc9e580b2e2",
+          "ft-arm2-routing/metrics/metrics.json": "8fec3d3701bfa04f8031fa6131aa008807a07bc9fff2375c6c7ccb7a68986669"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-arm2-routing/preds/pred_rank0.jsonl": "9998699823d41a71262ebd3b275328f4832bae5fb5f584a9eeae454fd29e790f",
+          "ft-arm2-routing/preds/pred_rank1.jsonl": "5ef18292c5291f4c978800a0a8886c60619139b048c919c6cb797e7c8768a12c",
+          "ft-arm2-routing/preds/rank_info_rank0.json": "8741edf44597e1ddc1d0e309b80eedae8bc4f7a991c5832665c24254a925c3de",
+          "ft-arm2-routing/preds/rank_info_rank1.json": "3ba22a36b2e842fb762ee0faca5c8cda5e32a7434ef862804c3a245170122cf3",
+          "ft-arm2-routing/metrics/metrics.csv": "97b6c162f891bbfac947774ed07dbab169e4afae141cb751506ebdc9e580b2e2",
+          "ft-arm2-routing/metrics/metrics.json": "8fec3d3701bfa04f8031fa6131aa008807a07bc9fff2375c6c7ccb7a68986669"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:19:11+00:00",
+      "finished_at_utc": "2026-12-29T05:21:18+00:00"
+    },
+    {
+      "run_id": "ft-laya-routing",
+      "dataset_key": "routing",
+      "dataset": "tamarillo_routing",
+      "model": "laya",
+      "label": "laya-ft-routing",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_routing__train__routing.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_routing__phi4_ood_test__routing.jsonl",
+        "tamarillo_routing__val__routing.jsonl"
+      ],
+      "train_rows": 1642,
+      "eval_rows": 748,
+      "expected_cells": 2,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "laya",
+          "--checkpoint",
+          "/kaggle/working/models/laya",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-laya-routing",
+          "--files",
+          "tamarillo_routing__train__routing.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "laya",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-laya-routing",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-laya-routing/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-laya-routing/preds",
+          "--model",
+          "laya-ft-routing",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-laya-routing/metrics",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "laya",
+            "--checkpoint",
+            "/kaggle/working/models/laya",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-laya-routing",
+            "--files",
+            "tamarillo_routing__train__routing.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 116.9,
+          "log": "/kaggle/working/results/ft-laya-routing/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "laya",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-laya-routing",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-laya-routing/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 28.7,
+          "log": "/kaggle/working/results/ft-laya-routing/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-laya-routing/preds",
+            "--model",
+            "laya-ft-routing",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-laya-routing/metrics",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-laya-routing/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 116.9,
+        "eval": 28.7,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-laya-routing",
+        "pred_dir": "/kaggle/working/results/ft-laya-routing/preds",
+        "metrics_dir": "/kaggle/working/results/ft-laya-routing/metrics",
+        "logs_dir": "/kaggle/working/results/ft-laya-routing/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-laya-routing/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-laya-routing"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-laya-routing",
+        "weight_file": "/kaggle/working/ft/ft-laya-routing/model.safetensors",
+        "weight_bytes": 643835524,
+        "weight_sha256": "e97f228eb28091ffed0da45ca6bc9cb02f84082d70e8263912595500d4835242",
+        "dir_bytes": 678204699,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:23:45+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-laya-routing/ft_evidence/rank_info_rank0.json",
+          "bytes": 858,
+          "sha256": "c4dcff11692b330c0785799aacff5d4dd70bd46abbbe7db2c9fa793b6f3d2194"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-laya-routing/ft_evidence/rank_info_rank1.json",
+          "bytes": 858,
+          "sha256": "b6c8a584210e7fe5e9a7f5c8874b9ea98dcb2b2ed8b924b0ad1eb127ebc7ea4d"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-laya-routing/ft_evidence/ft-result.json",
+          "bytes": 474,
+          "sha256": "6e531948d7492cf0957585ca53af346f0c8dd93e3091ba96490f4f6ebe8867f4"
+        }
+      },
+      "eval_counts": {
+        "rows": 748,
+        "per_rank_rows": {
+          "0": 374,
+          "1": 374
+        },
+        "counts": {
+          "scored": 748,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 33
+        }
+      },
+      "metrics": {
+        "rows": 2,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-laya-routing/metrics/metrics.csv",
+            "sha256": "9c432f9bc67f4ac246f03901a55ba73714e08c56399a491c7d06709fcf2471a6"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-laya-routing/metrics/metrics.json",
+            "sha256": "6c3b4a5831765d4c84cf201130eb5c8d11b45c55507a8829cc66b4073364ee08"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_routing",
+            "split": "phi4_ood_test",
+            "task": "routing",
+            "n_rows": 334,
+            "n_labeled": 334,
+            "n_scored": 334,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 28,
+            "accuracy": 0.9491017964071856
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "val",
+            "task": "routing",
+            "n_rows": 414,
+            "n_labeled": 414,
+            "n_scored": 414,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 5,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-laya-routing/preds/pred_rank0.jsonl": "56b3fcd4eef9cb6db09292262523dfbc3e57fc9082164786a1b762e8f2ae90ce",
+          "ft-laya-routing/preds/pred_rank1.jsonl": "e8e256ad5e491fc9873680f3a520561038fde8ad68667c2eedebdc27e1af5f0b",
+          "ft-laya-routing/preds/rank_info_rank0.json": "be10473c72d5cdc3d92d6ec216cf001076916ab7f26e86753e88999f113fcef6",
+          "ft-laya-routing/preds/rank_info_rank1.json": "6778dc64008c8e383e0822d6cfc5994c790fd349fb25bdaa6d8d0044aad9e7f7",
+          "ft-laya-routing/metrics/metrics.csv": "9c432f9bc67f4ac246f03901a55ba73714e08c56399a491c7d06709fcf2471a6",
+          "ft-laya-routing/metrics/metrics.json": "6c3b4a5831765d4c84cf201130eb5c8d11b45c55507a8829cc66b4073364ee08"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-laya-routing/preds/pred_rank0.jsonl": "56b3fcd4eef9cb6db09292262523dfbc3e57fc9082164786a1b762e8f2ae90ce",
+          "ft-laya-routing/preds/pred_rank1.jsonl": "e8e256ad5e491fc9873680f3a520561038fde8ad68667c2eedebdc27e1af5f0b",
+          "ft-laya-routing/preds/rank_info_rank0.json": "be10473c72d5cdc3d92d6ec216cf001076916ab7f26e86753e88999f113fcef6",
+          "ft-laya-routing/preds/rank_info_rank1.json": "6778dc64008c8e383e0822d6cfc5994c790fd349fb25bdaa6d8d0044aad9e7f7",
+          "ft-laya-routing/metrics/metrics.csv": "9c432f9bc67f4ac246f03901a55ba73714e08c56399a491c7d06709fcf2471a6",
+          "ft-laya-routing/metrics/metrics.json": "6c3b4a5831765d4c84cf201130eb5c8d11b45c55507a8829cc66b4073364ee08"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:21:18+00:00",
+      "finished_at_utc": "2026-12-29T05:23:45+00:00"
+    },
+    {
+      "run_id": "ft-julia-routing",
+      "dataset_key": "routing",
+      "dataset": "tamarillo_routing",
+      "model": "julia",
+      "label": "julia-ft-routing",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_routing__train__routing.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_routing__phi4_ood_test__routing.jsonl",
+        "tamarillo_routing__val__routing.jsonl"
+      ],
+      "train_rows": 1642,
+      "eval_rows": 748,
+      "expected_cells": 2,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "julia",
+          "--checkpoint",
+          "/kaggle/working/models/julia",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-julia-routing",
+          "--files",
+          "tamarillo_routing__train__routing.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "julia",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-julia-routing",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-julia-routing/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-julia-routing/preds",
+          "--model",
+          "julia-ft-routing",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-julia-routing/metrics",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "julia",
+            "--checkpoint",
+            "/kaggle/working/models/julia",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-julia-routing",
+            "--files",
+            "tamarillo_routing__train__routing.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 65.0,
+          "log": "/kaggle/working/results/ft-julia-routing/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "julia",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-julia-routing",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-julia-routing/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 28.8,
+          "log": "/kaggle/working/results/ft-julia-routing/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-julia-routing/preds",
+            "--model",
+            "julia-ft-routing",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-julia-routing/metrics",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-julia-routing/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 65.0,
+        "eval": 28.8,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-julia-routing",
+        "pred_dir": "/kaggle/working/results/ft-julia-routing/preds",
+        "metrics_dir": "/kaggle/working/results/ft-julia-routing/metrics",
+        "logs_dir": "/kaggle/working/results/ft-julia-routing/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-julia-routing/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-julia-routing"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-julia-routing",
+        "weight_file": "/kaggle/working/ft/ft-julia-routing/model.safetensors",
+        "weight_bytes": 577189056,
+        "weight_sha256": "42ad54c5d9270652800d3d2bee4853a2717936f25f4ce93628188b1cc1189381",
+        "dir_bytes": 611737141,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:25:21+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-julia-routing/ft_evidence/rank_info_rank0.json",
+          "bytes": 854,
+          "sha256": "b59192dec1784f94642ad4a1126fbbc1a85c95035b3cc3b196f67f9888c785a3"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-julia-routing/ft_evidence/rank_info_rank1.json",
+          "bytes": 854,
+          "sha256": "0867d079794c677d31c266a643d4a3f47f28befbcc61262199ce3fbdf3f481fa"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-julia-routing/ft_evidence/ft-result.json",
+          "bytes": 471,
+          "sha256": "cfbde41dcb4ac83eac48c449bac8a12d0126b13ccc142fe7cbca6716df65ae01"
+        }
+      },
+      "eval_counts": {
+        "rows": 748,
+        "per_rank_rows": {
+          "0": 374,
+          "1": 374
+        },
+        "counts": {
+          "scored": 748,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 29
+        }
+      },
+      "metrics": {
+        "rows": 2,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-julia-routing/metrics/metrics.csv",
+            "sha256": "b38f704c95aef7c32067a7539d1297f42ba1332ef94aae150ad197594ea4fe62"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-julia-routing/metrics/metrics.json",
+            "sha256": "aecefc5d146d2e2e5a5069e8e997c785a36608a30beb586046f90a9c32dcd973"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_routing",
+            "split": "phi4_ood_test",
+            "task": "routing",
+            "n_rows": 334,
+            "n_labeled": 334,
+            "n_scored": 334,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 24,
+            "accuracy": 0.9670658682634731
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "val",
+            "task": "routing",
+            "n_rows": 414,
+            "n_labeled": 414,
+            "n_scored": 414,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 5,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-julia-routing/preds/pred_rank0.jsonl": "0b2ee051cc80a5010df86227a3aca1150587afbd08a9ef98950d454ef43ed2c5",
+          "ft-julia-routing/preds/pred_rank1.jsonl": "ed48933289786cac4660e9822ef386e92f222bf17cc0ac5cd35cd6c111d6e85b",
+          "ft-julia-routing/preds/rank_info_rank0.json": "39c764220a92fb195525ad2a4cf3db0bae98a77145723391b72a1c47d62f3b00",
+          "ft-julia-routing/preds/rank_info_rank1.json": "632e1821be3a7f6b343cf6e6ccae2aa69ae54e4e3ebff370caa36fbad0874db8",
+          "ft-julia-routing/metrics/metrics.csv": "b38f704c95aef7c32067a7539d1297f42ba1332ef94aae150ad197594ea4fe62",
+          "ft-julia-routing/metrics/metrics.json": "aecefc5d146d2e2e5a5069e8e997c785a36608a30beb586046f90a9c32dcd973"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-julia-routing/preds/pred_rank0.jsonl": "0b2ee051cc80a5010df86227a3aca1150587afbd08a9ef98950d454ef43ed2c5",
+          "ft-julia-routing/preds/pred_rank1.jsonl": "ed48933289786cac4660e9822ef386e92f222bf17cc0ac5cd35cd6c111d6e85b",
+          "ft-julia-routing/preds/rank_info_rank0.json": "39c764220a92fb195525ad2a4cf3db0bae98a77145723391b72a1c47d62f3b00",
+          "ft-julia-routing/preds/rank_info_rank1.json": "632e1821be3a7f6b343cf6e6ccae2aa69ae54e4e3ebff370caa36fbad0874db8",
+          "ft-julia-routing/metrics/metrics.csv": "b38f704c95aef7c32067a7539d1297f42ba1332ef94aae150ad197594ea4fe62",
+          "ft-julia-routing/metrics/metrics.json": "aecefc5d146d2e2e5a5069e8e997c785a36608a30beb586046f90a9c32dcd973"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:23:45+00:00",
+      "finished_at_utc": "2026-12-29T05:25:21+00:00"
+    },
+    {
+      "run_id": "ft-bekko-routing",
+      "dataset_key": "routing",
+      "dataset": "tamarillo_routing",
+      "model": "bekko",
+      "label": "bekko-ft-routing",
+      "seed": 20261224,
+      "train_files": [
+        "tamarillo_routing__train__routing.jsonl"
+      ],
+      "eval_files": [
+        "tamarillo_routing__phi4_ood_test__routing.jsonl",
+        "tamarillo_routing__val__routing.jsonl"
+      ],
+      "train_rows": 1642,
+      "eval_rows": 748,
+      "expected_cells": 2,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "bekko",
+          "--checkpoint",
+          "/kaggle/working/models/bekko",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-bekko-routing",
+          "--files",
+          "tamarillo_routing__train__routing.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "bekko",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-bekko-routing",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-bekko-routing/preds",
+          "--batch",
+          "16",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-bekko-routing/preds",
+          "--model",
+          "bekko-ft-routing",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-bekko-routing/metrics",
+          "--files",
+          "tamarillo_routing__phi4_ood_test__routing.jsonl",
+          "tamarillo_routing__val__routing.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "bekko",
+            "--checkpoint",
+            "/kaggle/working/models/bekko",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-bekko-routing",
+            "--files",
+            "tamarillo_routing__train__routing.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 148.0,
+          "log": "/kaggle/working/results/ft-bekko-routing/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "bekko",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-bekko-routing",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-bekko-routing/preds",
+            "--batch",
+            "16",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 28.9,
+          "log": "/kaggle/working/results/ft-bekko-routing/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-bekko-routing/preds",
+            "--model",
+            "bekko-ft-routing",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-bekko-routing/metrics",
+            "--files",
+            "tamarillo_routing__phi4_ood_test__routing.jsonl",
+            "tamarillo_routing__val__routing.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-bekko-routing/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 148.0,
+        "eval": 28.9,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-bekko-routing",
+        "pred_dir": "/kaggle/working/results/ft-bekko-routing/preds",
+        "metrics_dir": "/kaggle/working/results/ft-bekko-routing/metrics",
+        "logs_dir": "/kaggle/working/results/ft-bekko-routing/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-bekko-routing/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-bekko-routing"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-bekko-routing",
+        "weight_file": "/kaggle/working/ft/ft-bekko-routing/0_BekkoInference/model.safetensors",
+        "weight_bytes": 272598452,
+        "weight_sha256": "1abf4cf02866d5499a67ee272315c8dd460dfdfa05a7baae7cf00e49c3c68c3c",
+        "dir_bytes": 276264060,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:28:20+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-bekko-routing/ft_evidence/rank_info_rank0.json",
+          "bytes": 941,
+          "sha256": "f60f8bcd218d16b49630bbbae5f84a344eb575b039231705038e51c58a55870c"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-bekko-routing/ft_evidence/rank_info_rank1.json",
+          "bytes": 941,
+          "sha256": "45f0949673b7e95f28e0eb01cc72cad82ddf0024924f76a44964f5167ba5df32"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-bekko-routing/ft_evidence/ft-result.json",
+          "bytes": 555,
+          "sha256": "65f6ac79c008a0e839640db2cfe65c69fefaf7bced26dd907237651ad4d6c348"
+        }
+      },
+      "eval_counts": {
+        "rows": 748,
+        "per_rank_rows": {
+          "0": 374,
+          "1": 374
+        },
+        "counts": {
+          "scored": 748,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 4
+        }
+      },
+      "metrics": {
+        "rows": 2,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-bekko-routing/metrics/metrics.csv",
+            "sha256": "dbb2eb6bdd27fa13b9be6d770b4b2baceab399cafeaf098130898a9ac126a154"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-bekko-routing/metrics/metrics.json",
+            "sha256": "424657e7376100d4d352f5b15adfb244e01f9c92b300b07b0165be3f456af3e3"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "tamarillo_routing",
+            "split": "phi4_ood_test",
+            "task": "routing",
+            "n_rows": 334,
+            "n_labeled": 334,
+            "n_scored": 334,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 4,
+            "accuracy": 0.9580838323353293
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "val",
+            "task": "routing",
+            "n_rows": 414,
+            "n_labeled": 414,
+            "n_scored": 414,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 1.0
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-bekko-routing/preds/pred_rank0.jsonl": "76d8b20bc288977a426003a8dcfad6b94b8e9dc5c96a62914b8a653839a95875",
+          "ft-bekko-routing/preds/pred_rank1.jsonl": "0abe651bc3966e1d2a32a5e4383770559399bd842ff61e2c179a4184ac62beac",
+          "ft-bekko-routing/preds/rank_info_rank0.json": "4639a4da261aecb5e520bada5280e21a5abcc2e2de3f66685c208ed2b8fe3dbf",
+          "ft-bekko-routing/preds/rank_info_rank1.json": "3421d5e29b4a73708ca7f56ac01d23dcfe4b576021a3e1ce21d5ce523a296b1b",
+          "ft-bekko-routing/metrics/metrics.csv": "dbb2eb6bdd27fa13b9be6d770b4b2baceab399cafeaf098130898a9ac126a154",
+          "ft-bekko-routing/metrics/metrics.json": "424657e7376100d4d352f5b15adfb244e01f9c92b300b07b0165be3f456af3e3"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-bekko-routing/preds/pred_rank0.jsonl": "76d8b20bc288977a426003a8dcfad6b94b8e9dc5c96a62914b8a653839a95875",
+          "ft-bekko-routing/preds/pred_rank1.jsonl": "0abe651bc3966e1d2a32a5e4383770559399bd842ff61e2c179a4184ac62beac",
+          "ft-bekko-routing/preds/rank_info_rank0.json": "4639a4da261aecb5e520bada5280e21a5abcc2e2de3f66685c208ed2b8fe3dbf",
+          "ft-bekko-routing/preds/rank_info_rank1.json": "3421d5e29b4a73708ca7f56ac01d23dcfe4b576021a3e1ce21d5ce523a296b1b",
+          "ft-bekko-routing/metrics/metrics.csv": "dbb2eb6bdd27fa13b9be6d770b4b2baceab399cafeaf098130898a9ac126a154",
+          "ft-bekko-routing/metrics/metrics.json": "424657e7376100d4d352f5b15adfb244e01f9c92b300b07b0165be3f456af3e3"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:25:21+00:00",
+      "finished_at_utc": "2026-12-29T05:28:20+00:00"
+    },
+    {
+      "run_id": "ft-arm2-decisiongator",
+      "dataset_key": "decisiongator",
+      "dataset": "decisiongator",
+      "model": "arm2",
+      "label": "arm2-ft-decisiongator",
+      "seed": 20261224,
+      "train_files": [
+        "decisiongator__train__yes_no.jsonl",
+        "decisiongator__train__choices.jsonl"
+      ],
+      "eval_files": [
+        "decisiongator__test__yes_no.jsonl",
+        "decisiongator__test__choices.jsonl",
+        "decisiongator__validation__yes_no.jsonl",
+        "decisiongator__validation__choices.jsonl"
+      ],
+      "train_rows": 3190,
+      "eval_rows": 946,
+      "expected_cells": 4,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "arm2",
+          "--checkpoint",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-arm2-decisiongator",
+          "--files",
+          "decisiongator__train__yes_no.jsonl",
+          "decisiongator__train__choices.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "arm2",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-arm2-decisiongator",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-arm2-decisiongator/preds",
+          "--batch",
+          "16",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-arm2-decisiongator/preds",
+          "--model",
+          "arm2-ft-decisiongator",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-arm2-decisiongator/metrics",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "arm2",
+            "--checkpoint",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-arm2-decisiongator",
+            "--files",
+            "decisiongator__train__yes_no.jsonl",
+            "decisiongator__train__choices.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 85.0,
+          "log": "/kaggle/working/results/ft-arm2-decisiongator/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "arm2",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-arm2-decisiongator",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-arm2-decisiongator/preds",
+            "--batch",
+            "16",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 20.3,
+          "log": "/kaggle/working/results/ft-arm2-decisiongator/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-arm2-decisiongator/preds",
+            "--model",
+            "arm2-ft-decisiongator",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-arm2-decisiongator/metrics",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-arm2-decisiongator/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 85.0,
+        "eval": 20.3,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-arm2-decisiongator",
+        "pred_dir": "/kaggle/working/results/ft-arm2-decisiongator/preds",
+        "metrics_dir": "/kaggle/working/results/ft-arm2-decisiongator/metrics",
+        "logs_dir": "/kaggle/working/results/ft-arm2-decisiongator/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-arm2-decisiongator/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-arm2-decisiongator"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-arm2-decisiongator",
+        "weight_file": "/kaggle/working/ft/ft-arm2-decisiongator/model.safetensors",
+        "weight_bytes": 287471824,
+        "weight_sha256": "b71856924741eb4b515d2953b32e166c1dd31782568e23ce12c7ca22907252ea",
+        "dir_bytes": 291283361,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:30:06+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-arm2-decisiongator/ft_evidence/rank_info_rank0.json",
+          "bytes": 895,
+          "sha256": "123c1a2bf7e9a2b27bede2ff167e9b42d7482d0e436c13e29730ce3c3731dd4b"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-arm2-decisiongator/ft_evidence/rank_info_rank1.json",
+          "bytes": 895,
+          "sha256": "73615f5b5e904d879fa45a0eba4e10b6f6904631cbbd8ed3c55c58ebe3f54450"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-arm2-decisiongator/ft_evidence/ft-result.json",
+          "bytes": 475,
+          "sha256": "710203c40db21bb71b7c4945e8f649b5e7509afb22ba3746b1f3ecd29645639d"
+        }
+      },
+      "eval_counts": {
+        "rows": 946,
+        "per_rank_rows": {
+          "0": 473,
+          "1": 473
+        },
+        "counts": {
+          "scored": 946,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 4,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-arm2-decisiongator/metrics/metrics.csv",
+            "sha256": "44a976471ae1d8683c7bc6e568604371aa88d3220d19fd8de4d74e6a0135ee4c"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-arm2-decisiongator/metrics/metrics.json",
+            "sha256": "1a61400492f6e0690a58e897cff25419922478d7116be05d5f3d0cb64aecd90b"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "n_rows": 480,
+            "n_labeled": 480,
+            "n_scored": 480,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.74375
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "choices",
+            "n_rows": 80,
+            "n_labeled": 80,
+            "n_scored": 80,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.725
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "yes_no",
+            "n_rows": 352,
+            "n_labeled": 352,
+            "n_scored": 352,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.7727272727272727
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "choices",
+            "n_rows": 34,
+            "n_labeled": 34,
+            "n_scored": 34,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6176470588235294
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-arm2-decisiongator/preds/pred_rank0.jsonl": "334f8d9167f74773ecdbed2f34e8362dd48512b9883867338b93b4cc57c90712",
+          "ft-arm2-decisiongator/preds/pred_rank1.jsonl": "3364b67b68bd6472c681a6f110568468257395373f41b6ed5e9e17844d16ecd2",
+          "ft-arm2-decisiongator/preds/rank_info_rank0.json": "239c26d6c9e42b700ac04be46c06e1c2e9fcf57363a4890f80561503ed71de58",
+          "ft-arm2-decisiongator/preds/rank_info_rank1.json": "0003e72bde2a948fe60749389809b08116e7bac85a5a214fd3873e996a317631",
+          "ft-arm2-decisiongator/metrics/metrics.csv": "44a976471ae1d8683c7bc6e568604371aa88d3220d19fd8de4d74e6a0135ee4c",
+          "ft-arm2-decisiongator/metrics/metrics.json": "1a61400492f6e0690a58e897cff25419922478d7116be05d5f3d0cb64aecd90b"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-arm2-decisiongator/preds/pred_rank0.jsonl": "334f8d9167f74773ecdbed2f34e8362dd48512b9883867338b93b4cc57c90712",
+          "ft-arm2-decisiongator/preds/pred_rank1.jsonl": "3364b67b68bd6472c681a6f110568468257395373f41b6ed5e9e17844d16ecd2",
+          "ft-arm2-decisiongator/preds/rank_info_rank0.json": "239c26d6c9e42b700ac04be46c06e1c2e9fcf57363a4890f80561503ed71de58",
+          "ft-arm2-decisiongator/preds/rank_info_rank1.json": "0003e72bde2a948fe60749389809b08116e7bac85a5a214fd3873e996a317631",
+          "ft-arm2-decisiongator/metrics/metrics.csv": "44a976471ae1d8683c7bc6e568604371aa88d3220d19fd8de4d74e6a0135ee4c",
+          "ft-arm2-decisiongator/metrics/metrics.json": "1a61400492f6e0690a58e897cff25419922478d7116be05d5f3d0cb64aecd90b"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:28:20+00:00",
+      "finished_at_utc": "2026-12-29T05:30:06+00:00"
+    },
+    {
+      "run_id": "ft-laya-decisiongator",
+      "dataset_key": "decisiongator",
+      "dataset": "decisiongator",
+      "model": "laya",
+      "label": "laya-ft-decisiongator",
+      "seed": 20261224,
+      "train_files": [
+        "decisiongator__train__yes_no.jsonl",
+        "decisiongator__train__choices.jsonl"
+      ],
+      "eval_files": [
+        "decisiongator__test__yes_no.jsonl",
+        "decisiongator__test__choices.jsonl",
+        "decisiongator__validation__yes_no.jsonl",
+        "decisiongator__validation__choices.jsonl"
+      ],
+      "train_rows": 3190,
+      "eval_rows": 946,
+      "expected_cells": 4,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "laya",
+          "--checkpoint",
+          "/kaggle/working/models/laya",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-laya-decisiongator",
+          "--files",
+          "decisiongator__train__yes_no.jsonl",
+          "decisiongator__train__choices.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "laya",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-laya-decisiongator",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-laya-decisiongator/preds",
+          "--batch",
+          "16",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-laya-decisiongator/preds",
+          "--model",
+          "laya-ft-decisiongator",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-laya-decisiongator/metrics",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "laya",
+            "--checkpoint",
+            "/kaggle/working/models/laya",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-laya-decisiongator",
+            "--files",
+            "decisiongator__train__yes_no.jsonl",
+            "decisiongator__train__choices.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 107.5,
+          "log": "/kaggle/working/results/ft-laya-decisiongator/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "laya",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-laya-decisiongator",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-laya-decisiongator/preds",
+            "--batch",
+            "16",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 24.6,
+          "log": "/kaggle/working/results/ft-laya-decisiongator/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-laya-decisiongator/preds",
+            "--model",
+            "laya-ft-decisiongator",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-laya-decisiongator/metrics",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-laya-decisiongator/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 107.5,
+        "eval": 24.6,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-laya-decisiongator",
+        "pred_dir": "/kaggle/working/results/ft-laya-decisiongator/preds",
+        "metrics_dir": "/kaggle/working/results/ft-laya-decisiongator/metrics",
+        "logs_dir": "/kaggle/working/results/ft-laya-decisiongator/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-laya-decisiongator/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-laya-decisiongator"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-laya-decisiongator",
+        "weight_file": "/kaggle/working/ft/ft-laya-decisiongator/model.safetensors",
+        "weight_bytes": 643835524,
+        "weight_sha256": "7de5d3d5ce3fef268d37e21207285ccc22d53625c9b7bdad915c5af0d80d5c3f",
+        "dir_bytes": 678204777,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:32:20+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-laya-decisiongator/ft_evidence/rank_info_rank0.json",
+          "bytes": 896,
+          "sha256": "9b4bbbfb2a60c692ab8c7a12ca9ccda7dd588c47517578ea37dfc7d1072f23c8"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-laya-decisiongator/ft_evidence/rank_info_rank1.json",
+          "bytes": 896,
+          "sha256": "d8bbbc36c090c0382f359306430ce3c848bbd5ef53fe095d4002485cd62dee38"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-laya-decisiongator/ft_evidence/ft-result.json",
+          "bytes": 475,
+          "sha256": "1885be86c57954af45fb2724108218e2fbc93d44e85b49c6288c764f52d93a8d"
+        }
+      },
+      "eval_counts": {
+        "rows": 946,
+        "per_rank_rows": {
+          "0": 473,
+          "1": 473
+        },
+        "counts": {
+          "scored": 946,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 4,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-laya-decisiongator/metrics/metrics.csv",
+            "sha256": "14355f8cdeb625e8df6da56ceae7929757519e2d089eeeb2d3139203dba01a90"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-laya-decisiongator/metrics/metrics.json",
+            "sha256": "58bc8c0ff6e172165275f380b2c5e68f1da9342404ab19650fc367288b13dc63"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "n_rows": 480,
+            "n_labeled": 480,
+            "n_scored": 480,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6708333333333333
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "choices",
+            "n_rows": 80,
+            "n_labeled": 80,
+            "n_scored": 80,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6125
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "yes_no",
+            "n_rows": 352,
+            "n_labeled": 352,
+            "n_scored": 352,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.7045454545454546
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "choices",
+            "n_rows": 34,
+            "n_labeled": 34,
+            "n_scored": 34,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6176470588235294
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-laya-decisiongator/preds/pred_rank0.jsonl": "7bad38ef9509dc4b011d846e938d9d7186271093575c19c535f4d91b118e9511",
+          "ft-laya-decisiongator/preds/pred_rank1.jsonl": "b69fae72b52d607242167bcdc67758d3272ca4aa9b96064a75db39cd05584afa",
+          "ft-laya-decisiongator/preds/rank_info_rank0.json": "bf44d9a071a8eb0338e859a51b40430f6978bffa9779597212474550ae01a71c",
+          "ft-laya-decisiongator/preds/rank_info_rank1.json": "3471ad48dbde9b68d0e5ba9c0845a7fd8738a79ba86d40ea8c4d454106312584",
+          "ft-laya-decisiongator/metrics/metrics.csv": "14355f8cdeb625e8df6da56ceae7929757519e2d089eeeb2d3139203dba01a90",
+          "ft-laya-decisiongator/metrics/metrics.json": "58bc8c0ff6e172165275f380b2c5e68f1da9342404ab19650fc367288b13dc63"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-laya-decisiongator/preds/pred_rank0.jsonl": "7bad38ef9509dc4b011d846e938d9d7186271093575c19c535f4d91b118e9511",
+          "ft-laya-decisiongator/preds/pred_rank1.jsonl": "b69fae72b52d607242167bcdc67758d3272ca4aa9b96064a75db39cd05584afa",
+          "ft-laya-decisiongator/preds/rank_info_rank0.json": "bf44d9a071a8eb0338e859a51b40430f6978bffa9779597212474550ae01a71c",
+          "ft-laya-decisiongator/preds/rank_info_rank1.json": "3471ad48dbde9b68d0e5ba9c0845a7fd8738a79ba86d40ea8c4d454106312584",
+          "ft-laya-decisiongator/metrics/metrics.csv": "14355f8cdeb625e8df6da56ceae7929757519e2d089eeeb2d3139203dba01a90",
+          "ft-laya-decisiongator/metrics/metrics.json": "58bc8c0ff6e172165275f380b2c5e68f1da9342404ab19650fc367288b13dc63"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:30:06+00:00",
+      "finished_at_utc": "2026-12-29T05:32:20+00:00"
+    },
+    {
+      "run_id": "ft-julia-decisiongator",
+      "dataset_key": "decisiongator",
+      "dataset": "decisiongator",
+      "model": "julia",
+      "label": "julia-ft-decisiongator",
+      "seed": 20261224,
+      "train_files": [
+        "decisiongator__train__yes_no.jsonl",
+        "decisiongator__train__choices.jsonl"
+      ],
+      "eval_files": [
+        "decisiongator__test__yes_no.jsonl",
+        "decisiongator__test__choices.jsonl",
+        "decisiongator__validation__yes_no.jsonl",
+        "decisiongator__validation__choices.jsonl"
+      ],
+      "train_rows": 3190,
+      "eval_rows": 946,
+      "expected_cells": 4,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "julia",
+          "--checkpoint",
+          "/kaggle/working/models/julia",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-julia-decisiongator",
+          "--files",
+          "decisiongator__train__yes_no.jsonl",
+          "decisiongator__train__choices.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "julia",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-julia-decisiongator",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-julia-decisiongator/preds",
+          "--batch",
+          "16",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-julia-decisiongator/preds",
+          "--model",
+          "julia-ft-decisiongator",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-julia-decisiongator/metrics",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "julia",
+            "--checkpoint",
+            "/kaggle/working/models/julia",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-julia-decisiongator",
+            "--files",
+            "decisiongator__train__yes_no.jsonl",
+            "decisiongator__train__choices.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 67.9,
+          "log": "/kaggle/working/results/ft-julia-decisiongator/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "julia",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-julia-decisiongator",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-julia-decisiongator/preds",
+            "--batch",
+            "16",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 19.5,
+          "log": "/kaggle/working/results/ft-julia-decisiongator/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-julia-decisiongator/preds",
+            "--model",
+            "julia-ft-decisiongator",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-julia-decisiongator/metrics",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-julia-decisiongator/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 67.9,
+        "eval": 19.5,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-julia-decisiongator",
+        "pred_dir": "/kaggle/working/results/ft-julia-decisiongator/preds",
+        "metrics_dir": "/kaggle/working/results/ft-julia-decisiongator/metrics",
+        "logs_dir": "/kaggle/working/results/ft-julia-decisiongator/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-julia-decisiongator/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-julia-decisiongator"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-julia-decisiongator",
+        "weight_file": "/kaggle/working/ft/ft-julia-decisiongator/model.safetensors",
+        "weight_bytes": 577189056,
+        "weight_sha256": "397f0dca7a487bea81d7fc28ab9c09179d438d4c7989a1a5053a311db9adc68f",
+        "dir_bytes": 611737220,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:33:50+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-julia-decisiongator/ft_evidence/rank_info_rank0.json",
+          "bytes": 893,
+          "sha256": "6e9f9684f9c56d96294ee730575985c2b20178774fcbb79877f1a92ae7a34d97"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-julia-decisiongator/ft_evidence/rank_info_rank1.json",
+          "bytes": 893,
+          "sha256": "2e1d659569f22406312a29bab0f5f1dfabf5e98ab262e095b2def17459a3f471"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-julia-decisiongator/ft_evidence/ft-result.json",
+          "bytes": 472,
+          "sha256": "e5ec7f15fdfa5a8390ad1add279ab7c3c32e46785b963cdea983a0fad9909c4b"
+        }
+      },
+      "eval_counts": {
+        "rows": 946,
+        "per_rank_rows": {
+          "0": 473,
+          "1": 473
+        },
+        "counts": {
+          "scored": 946,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 4,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-julia-decisiongator/metrics/metrics.csv",
+            "sha256": "ccfb9a58d0fd3b4c13a4e6df7bef18ba7fa122d4f9fe45c96d8f446d89b7864f"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-julia-decisiongator/metrics/metrics.json",
+            "sha256": "451ff6b6b8efe371ab8d79667bc02e251c1d6d4978b499d135cb6ae4b5ed835e"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "n_rows": 480,
+            "n_labeled": 480,
+            "n_scored": 480,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.5645833333333333
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "choices",
+            "n_rows": 80,
+            "n_labeled": 80,
+            "n_scored": 80,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.475
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "yes_no",
+            "n_rows": 352,
+            "n_labeled": 352,
+            "n_scored": 352,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.5795454545454546
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "choices",
+            "n_rows": 34,
+            "n_labeled": 34,
+            "n_scored": 34,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.38235294117647056
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-julia-decisiongator/preds/pred_rank0.jsonl": "2b50b335c93750ecc69c8687ab22c19ada27609635f9d474be302f3f6b94c446",
+          "ft-julia-decisiongator/preds/pred_rank1.jsonl": "b7e6c0dec3a51356f0a95ad774120f11a025d25f1df57195e63dace35f2f9125",
+          "ft-julia-decisiongator/preds/rank_info_rank0.json": "af02f7c479706a2baf71c0864ad1a139d47ed3126a273f06696b2d6c6bc6046b",
+          "ft-julia-decisiongator/preds/rank_info_rank1.json": "103e9c3835d9c115f4f70989e4edc74a0a6e57ff661a304b2030aab91f78fc71",
+          "ft-julia-decisiongator/metrics/metrics.csv": "ccfb9a58d0fd3b4c13a4e6df7bef18ba7fa122d4f9fe45c96d8f446d89b7864f",
+          "ft-julia-decisiongator/metrics/metrics.json": "451ff6b6b8efe371ab8d79667bc02e251c1d6d4978b499d135cb6ae4b5ed835e"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-julia-decisiongator/preds/pred_rank0.jsonl": "2b50b335c93750ecc69c8687ab22c19ada27609635f9d474be302f3f6b94c446",
+          "ft-julia-decisiongator/preds/pred_rank1.jsonl": "b7e6c0dec3a51356f0a95ad774120f11a025d25f1df57195e63dace35f2f9125",
+          "ft-julia-decisiongator/preds/rank_info_rank0.json": "af02f7c479706a2baf71c0864ad1a139d47ed3126a273f06696b2d6c6bc6046b",
+          "ft-julia-decisiongator/preds/rank_info_rank1.json": "103e9c3835d9c115f4f70989e4edc74a0a6e57ff661a304b2030aab91f78fc71",
+          "ft-julia-decisiongator/metrics/metrics.csv": "ccfb9a58d0fd3b4c13a4e6df7bef18ba7fa122d4f9fe45c96d8f446d89b7864f",
+          "ft-julia-decisiongator/metrics/metrics.json": "451ff6b6b8efe371ab8d79667bc02e251c1d6d4978b499d135cb6ae4b5ed835e"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:32:20+00:00",
+      "finished_at_utc": "2026-12-29T05:33:50+00:00"
+    },
+    {
+      "run_id": "ft-bekko-decisiongator",
+      "dataset_key": "decisiongator",
+      "dataset": "decisiongator",
+      "model": "bekko",
+      "label": "bekko-ft-decisiongator",
+      "seed": 20261224,
+      "train_files": [
+        "decisiongator__train__yes_no.jsonl",
+        "decisiongator__train__choices.jsonl"
+      ],
+      "eval_files": [
+        "decisiongator__test__yes_no.jsonl",
+        "decisiongator__test__choices.jsonl",
+        "decisiongator__validation__yes_no.jsonl",
+        "decisiongator__validation__choices.jsonl"
+      ],
+      "train_rows": 3190,
+      "eval_rows": 946,
+      "expected_cells": 4,
+      "status": "complete",
+      "error": null,
+      "commands": {
+        "ft": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "ft",
+          "--model",
+          "bekko",
+          "--checkpoint",
+          "/kaggle/working/models/bekko",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/ft/ft-bekko-decisiongator",
+          "--files",
+          "decisiongator__train__yes_no.jsonl",
+          "decisiongator__train__choices.jsonl",
+          "--seed",
+          "20261224"
+        ],
+        "eval": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node=2",
+          "/kaggle/working/fresh_compare.py",
+          "eval",
+          "--model",
+          "bekko",
+          "--checkpoint",
+          "/kaggle/working/ft/ft-bekko-decisiongator",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--out",
+          "/kaggle/working/results/ft-bekko-decisiongator/preds",
+          "--batch",
+          "16",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ],
+        "merge": [
+          "/usr/bin/python3",
+          "/kaggle/working/fresh_compare.py",
+          "merge",
+          "--manifests",
+          "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+          "--pred-dir",
+          "/kaggle/working/results/ft-bekko-decisiongator/preds",
+          "--model",
+          "bekko-ft-decisiongator",
+          "--mode",
+          "ft",
+          "--out",
+          "/kaggle/working/results/ft-bekko-decisiongator/metrics",
+          "--files",
+          "decisiongator__test__yes_no.jsonl",
+          "decisiongator__test__choices.jsonl",
+          "decisiongator__validation__yes_no.jsonl",
+          "decisiongator__validation__choices.jsonl"
+        ]
+      },
+      "steps": [
+        {
+          "step": "ft",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "ft",
+            "--model",
+            "bekko",
+            "--checkpoint",
+            "/kaggle/working/models/bekko",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/ft/ft-bekko-decisiongator",
+            "--files",
+            "decisiongator__train__yes_no.jsonl",
+            "decisiongator__train__choices.jsonl",
+            "--seed",
+            "20261224"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 144.9,
+          "log": "/kaggle/working/results/ft-bekko-decisiongator/logs/ft.log"
+        },
+        {
+          "step": "eval",
+          "cmd": [
+            "torchrun",
+            "--standalone",
+            "--nproc_per_node=2",
+            "/kaggle/working/fresh_compare.py",
+            "eval",
+            "--model",
+            "bekko",
+            "--checkpoint",
+            "/kaggle/working/ft/ft-bekko-decisiongator",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--out",
+            "/kaggle/working/results/ft-bekko-decisiongator/preds",
+            "--batch",
+            "16",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 3600,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 21.5,
+          "log": "/kaggle/working/results/ft-bekko-decisiongator/logs/eval.log"
+        },
+        {
+          "step": "merge",
+          "cmd": [
+            "/usr/bin/python3",
+            "/kaggle/working/fresh_compare.py",
+            "merge",
+            "--manifests",
+            "/kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests",
+            "--pred-dir",
+            "/kaggle/working/results/ft-bekko-decisiongator/preds",
+            "--model",
+            "bekko-ft-decisiongator",
+            "--mode",
+            "ft",
+            "--out",
+            "/kaggle/working/results/ft-bekko-decisiongator/metrics",
+            "--files",
+            "decisiongator__test__yes_no.jsonl",
+            "decisiongator__test__choices.jsonl",
+            "decisiongator__validation__yes_no.jsonl",
+            "decisiongator__validation__choices.jsonl"
+          ],
+          "timeout_seconds": 1200,
+          "returncode": 0,
+          "timed_out": false,
+          "elapsed_seconds": 0.2,
+          "log": "/kaggle/working/results/ft-bekko-decisiongator/logs/merge.log"
+        }
+      ],
+      "return_codes": {
+        "ft": 0,
+        "eval": 0,
+        "merge_attempt1": 0
+      },
+      "elapsed_seconds": {
+        "ft": 144.9,
+        "eval": 21.5,
+        "merge_attempt1": 0.2
+      },
+      "paths": {
+        "run_dir": "/kaggle/working/results/ft-bekko-decisiongator",
+        "pred_dir": "/kaggle/working/results/ft-bekko-decisiongator/preds",
+        "metrics_dir": "/kaggle/working/results/ft-bekko-decisiongator/metrics",
+        "logs_dir": "/kaggle/working/results/ft-bekko-decisiongator/logs",
+        "ft_evidence_dir": "/kaggle/working/results/ft-bekko-decisiongator/ft_evidence",
+        "checkpoint_out": "/kaggle/working/ft/ft-bekko-decisiongator"
+      },
+      "checkpoint": {
+        "path": "/kaggle/working/ft/ft-bekko-decisiongator",
+        "weight_file": "/kaggle/working/ft/ft-bekko-decisiongator/0_BekkoInference/model.safetensors",
+        "weight_bytes": 272598452,
+        "weight_sha256": "6dbb19e47b4f274a115b714fe818af8e4c3c08192e4ff30ee0af77d84b8d5532",
+        "dir_bytes": 276264139,
+        "deleted": true,
+        "deleted_at_utc": "2026-12-29T05:36:38+00:00"
+      },
+      "ft_evidence": {
+        "rank_info_rank0.json": {
+          "path": "/kaggle/working/results/ft-bekko-decisiongator/ft_evidence/rank_info_rank0.json",
+          "bytes": 980,
+          "sha256": "eb470b982f3556169f935266ecc2d963385f5f7cfde70ed75f19c7193696bc17"
+        },
+        "rank_info_rank1.json": {
+          "path": "/kaggle/working/results/ft-bekko-decisiongator/ft_evidence/rank_info_rank1.json",
+          "bytes": 980,
+          "sha256": "7955821a42ce2e8798ae267bfde7f18d94ea108bfa72e17a29bed35489d2295f"
+        },
+        "ft-result.json": {
+          "path": "/kaggle/working/results/ft-bekko-decisiongator/ft_evidence/ft-result.json",
+          "bytes": 556,
+          "sha256": "8c33c38ac703553d37e7be121f37a66637e387605c913631c044ac30095149cc"
+        }
+      },
+      "eval_counts": {
+        "rows": 946,
+        "per_rank_rows": {
+          "0": 473,
+          "1": 473
+        },
+        "counts": {
+          "scored": 946,
+          "skipped": 0,
+          "errors": 0,
+          "truncated": 0
+        }
+      },
+      "metrics": {
+        "rows": 4,
+        "files": {
+          "metrics.csv": {
+            "path": "/kaggle/working/results/ft-bekko-decisiongator/metrics/metrics.csv",
+            "sha256": "4c79be4c089562c0206f6ffa4f7d1b27ebb5c37e883636954bb1e1fb81a4222d"
+          },
+          "metrics.json": {
+            "path": "/kaggle/working/results/ft-bekko-decisiongator/metrics/metrics.json",
+            "sha256": "c1437cccb7b27b3ec7d22a709378a2deb2824cf9d27c7c24a317bd6e7d4e0ad7"
+          }
+        },
+        "cells": [
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "n_rows": 480,
+            "n_labeled": 480,
+            "n_scored": 480,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.7083333333333334
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "choices",
+            "n_rows": 80,
+            "n_labeled": 80,
+            "n_scored": 80,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6625
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "yes_no",
+            "n_rows": 352,
+            "n_labeled": 352,
+            "n_scored": 352,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.7272727272727273
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "choices",
+            "n_rows": 34,
+            "n_labeled": 34,
+            "n_scored": 34,
+            "n_skipped": 0,
+            "n_errors": 0,
+            "n_truncated": 0,
+            "accuracy": 0.6470588235294118
+          }
+        ],
+        "output_sha256_before_checkpoint_delete": {
+          "ft-bekko-decisiongator/preds/pred_rank0.jsonl": "ba319b21c4247f84a2284fb6a7359418ae9a888373f0dd5442b4183c849149f6",
+          "ft-bekko-decisiongator/preds/pred_rank1.jsonl": "ec58cacfc696548a7f551ff8c3c4a13fa5feff27f64f9c1cdaa02077d580f228",
+          "ft-bekko-decisiongator/preds/rank_info_rank0.json": "4504c091a77b089f8192e2b7e20be747437f0ae7aa7f52e9a4d29f804945881b",
+          "ft-bekko-decisiongator/preds/rank_info_rank1.json": "9b7646ff7ecefe16a8a106990d5be3c2a01f51c09d0c003d5a2070e2ab9f0d72",
+          "ft-bekko-decisiongator/metrics/metrics.csv": "4c79be4c089562c0206f6ffa4f7d1b27ebb5c37e883636954bb1e1fb81a4222d",
+          "ft-bekko-decisiongator/metrics/metrics.json": "c1437cccb7b27b3ec7d22a709378a2deb2824cf9d27c7c24a317bd6e7d4e0ad7"
+        },
+        "output_sha256_after_checkpoint_delete": {
+          "ft-bekko-decisiongator/preds/pred_rank0.jsonl": "ba319b21c4247f84a2284fb6a7359418ae9a888373f0dd5442b4183c849149f6",
+          "ft-bekko-decisiongator/preds/pred_rank1.jsonl": "ec58cacfc696548a7f551ff8c3c4a13fa5feff27f64f9c1cdaa02077d580f228",
+          "ft-bekko-decisiongator/preds/rank_info_rank0.json": "4504c091a77b089f8192e2b7e20be747437f0ae7aa7f52e9a4d29f804945881b",
+          "ft-bekko-decisiongator/preds/rank_info_rank1.json": "9b7646ff7ecefe16a8a106990d5be3c2a01f51c09d0c003d5a2070e2ab9f0d72",
+          "ft-bekko-decisiongator/metrics/metrics.csv": "4c79be4c089562c0206f6ffa4f7d1b27ebb5c37e883636954bb1e1fb81a4222d",
+          "ft-bekko-decisiongator/metrics/metrics.json": "c1437cccb7b27b3ec7d22a709378a2deb2824cf9d27c7c24a317bd6e7d4e0ad7"
+        }
+      },
+      "started_at_utc": "2026-12-29T05:33:50+00:00",
+      "finished_at_utc": "2026-12-29T05:36:38+00:00"
+    }
+  ]
+}

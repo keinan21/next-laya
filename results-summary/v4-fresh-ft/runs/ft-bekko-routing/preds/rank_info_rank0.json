@@ -1,0 +1,23 @@
+{
+  "rank": 0,
+  "local_rank": 0,
+  "device_index": 0,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 1635.4,
+  "peak_reserved_mb": 2483.0,
+  "seconds": 11.6,
+  "counts": {
+    "scored": 374,
+    "truncated": 1,
+    "rows": 374
+  },
+  "model": "bekko",
+  "checkpoint": "/kaggle/working/ft/ft-bekko-routing",
+  "files": [
+    "tamarillo_routing__phi4_ood_test__routing.jsonl",
+    "tamarillo_routing__val__routing.jsonl"
+  ],
+  "wall_seconds": 21.4
+}

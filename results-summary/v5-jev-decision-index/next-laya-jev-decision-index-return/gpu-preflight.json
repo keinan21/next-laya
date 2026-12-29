@@ -1,0 +1,10 @@
+{
+  "device_count": 2,
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "torch": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "expected_torch": "2.11.0+cu130"
+}

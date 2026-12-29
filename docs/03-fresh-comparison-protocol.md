@@ -34,6 +34,17 @@ Bobot tidak masuk git dan tidak diunggah ke HF (audit lisensi DecisionBank
 untuk arm 2 tetap syarat rilis). Checkpoint upstream diunduh di Kaggle pada
 revisi terpin di atas; kegagalan unduh = run gagal, bukan diganti revisi lain.
 
+> **Catatan pasca-audit (2026-12-28; menambah, bukan mengubah teks protokol
+> beku):** kalimat "tidak diunggah ke HF" adalah status saat protokol dibekukan.
+> Pengguna kemudian mengarahkan upload publik bobot arm 2 ke
+> https://huggingface.co/keinan21/next-laya meskipun lisensi DecisionBank
+> campuran (`license: other (mixed)`) belum terselesaikan; tidak ada izin
+> komersial/redistribusi yang jelas, model card mencantumkan risiko, dan risiko
+> lisensi tetap belum terselesaikan. Salinan lokal `model.safetensors` telah
+> dihapus setelah verifikasi SHA-256
+> `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+> (287.471.824 byte). Lihat `docs/06` §7.
+
 ## Dataset terpin dan matriks split
 
 Sumber mentah terpin di `/tmp/opencode/new-eval/`; SHA-256 per file dan
@@ -184,7 +195,8 @@ Urutan eksekusi dan anggaran (kuota Kaggle 30 GPU-jam tersisa):
 Packaging Kaggle: dataset privat berisi `data/manifests/*.jsonl` +
 `audit.json` + `scripts/fresh_compare.py` + folder model arm 2 lokal;
 checkpoint upstream diunduh di notebook pada revisi terpin. Bobot hasil FT
-tetap lokal/gitignored seperti arm 2.
+(belum dijalankan) tetap lokal/gitignored dan tidak di-commit ke git; status
+rilis arm 2 lihat catatan pasca-audit di atas (`docs/06` §7).
 
 ## Pelaporan hasil
 
@@ -193,3 +205,27 @@ per sel, manifest run, rank_info, log ringkas) dan diringkas di
 `docs/04-fresh-comparison-results.md`. Setiap sel yang gagal/skip dilaporkan.
 Perbandingan arm 2 vs Laya hanya sah per sel yang sama-sama selesai; sel yang
 belum selesai ditulis "belum dijalankan", bukan diisi nol atau dilewati diam.
+
+## Addendum pasca-run (2026-12-29)
+
+Ditambahkan tanpa mengubah teks protokol beku di atas.
+
+- **RUN_FT target dieksekusi penuh (v3): 12/12 complete.** 12 run
+  `{decisiongator, routing, refusal} × {arm2, laya, julia, bekko}`, seed
+  `20261224`, 2×T4 terbukti tiap run, 0 skip / 0 error; v2 (arsip, 9/12
+  complete; 3 sel Laya `eval_failed` karena bug `act_costs`) tidak dipakai
+  untuk statistik resmi. Keluaran: `results-summary/v4-fresh-ft/` (`v3/`,
+  `runs/`, `stats/`, arsip `v2/`). Kalimat "(belum dijalankan)" di badan
+  protokol adalah status saat pembekuan.
+- **Keluaran Phase 2 lain:** `results-summary/v4-laya-donor-decisionbank/`
+  (A1/A2; metrik A1/A2 dikoreksi 2026-12-29, erratum `docs/06` §14) dan
+  `results-summary/v5-jev-decision-index/` (evaluasi Decision Index).
+  Ringkasan: `docs/07-phase2-results.md`.
+- **Kuota Kaggle aktual:** setelah JEV v4 complete (13:48 UTC) 8,23 jam
+  terpakai / 21,77 jam tersisa (reset 2027-01-02); riwayat kuota di
+  `docs/kaggle-links.md` dan `docs/07`. Angka "kuota 30 GPU-jam tersisa" di
+  badan protokol adalah status pra-run.
+- **Lisensi dataset fresh:** lisensi dataset v3 (Delvix non-komersial riset,
+  Chris0035 CC-BY-4.0, Tamarillo Apache-2.0, DecisionGator/LiveQA CC0; tabel
+  di atas) **tidak tercakup** lisensi bobot HF; lihat [`NOTICE.md`](../NOTICE.md)
+  dan `docs/06` §7. Bobot arm 2 publik atas arahan pengguna, bukan clearance.

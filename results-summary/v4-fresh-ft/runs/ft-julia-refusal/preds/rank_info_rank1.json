@@ -1,0 +1,24 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "device_index": 1,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 703.4,
+  "peak_reserved_mb": 752.9,
+  "seconds": 5.3,
+  "counts": {
+    "scored": 479,
+    "truncated": 0,
+    "rows": 479
+  },
+  "model": "julia",
+  "checkpoint": "/kaggle/working/ft/ft-julia-refusal",
+  "files": [
+    "tamarillo_refusal__synth_stress_test__refusal.jsonl",
+    "tamarillo_refusal__phi4_disclaimer_stress__refusal.jsonl",
+    "tamarillo_refusal__synth_val__refusal.jsonl"
+  ],
+  "wall_seconds": 15.8
+}

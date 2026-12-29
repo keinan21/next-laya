@@ -1,0 +1,23 @@
+split,slice_group,slice,n,acc_a1_zero_shot,acc_a2_laya_ft,acc_arm2_ft,delta_laya_ft_minus_a1_pp,delta_arm2_ft_minus_a1_pp,label
+test,overall,all,21399,0.49063040328987334,0.8025608673302491,0.7646151689331278,31.193046404037577,27.398476564325442,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,qtype,choice,9198,0.5527288540987171,0.8889976081756904,0.850293542074364,33.626875407697334,29.756468797564693,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,qtype,score,5860,0.22064846416382253,0.5899317406143345,0.6209897610921502,36.9283276450512,40.034129692832764,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,qtype,noul,6341,0.6500551963412711,0.8736792304052988,0.7730641854597067,22.362403406402777,12.30089891184356,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,boolq,2094,0.9512893982808023,0.8744030563514804,0.5897803247373448,-7.688634192932186,-36.150907354345755,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,helpsteer3_pref,2094,0.1977077363896848,0.4589302769818529,0.4145176695319962,26.12225405921681,21.680993314231138,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,imdb,2094,0.839541547277937,0.8987583572110793,0.9192932187201528,5.921680993314238,7.975167144221585,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,j11_llm_router,8835,0.3509903791737408,0.8910016977928693,0.9162422184493492,54.001131861912846,56.52518392756083,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,mnli,2094,0.7053486150907354,0.8213944603629417,0.6017191977077364,11.604584527220629,-10.362941738299902,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,prosocial_safety,2094,0.33715377268385865,0.39255014326647564,0.42932187201528177,5.5396370582616985,9.216809933142311,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+test,family,rules_boolean,2094,0.5019102196752626,0.9961795606494747,0.9933142311365807,49.4269340974212,49.14040114613181,descriptive only; A1 zero-shot vs fine-tuned regimes; no significance claim
+dev,overall,all,15621,0.49868766404199477,0.67230010882786,,17.361244478586517,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,qtype,choice,4764,0.5505877413937867,0.7705709487825357,,21.9983207388749,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,qtype,score,4887,0.30529977491303456,0.46593001841620624,,16.063024350317168,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,qtype,noul,5970,0.6155778894472361,0.7628140703517587,,14.723618090452263,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,commands,2094,0.5343839541547278,0.555396370582617,,2.1012416427889202,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,helpsteer2,2094,0.47373447946513847,0.5253104106972302,,5.157593123209169,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,j11_fairness,3474,0.32124352331606215,0.8307426597582038,,50.94991364421417,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,qnli,2094,0.7134670487106017,0.8094555873925502,,9.598853868194846,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,rte,1677,0.6493738819320215,0.7740011926058438,,12.462731067382226,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,sst2,2094,0.7645654250238777,0.893505253104107,,12.89398280802293,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned
+dev,family,stsb,2094,0.18099331423113657,0.2335243553008596,,5.2531041069723035,,descriptive only; A1 zero-shot dev; no significance test vs fine-tuned

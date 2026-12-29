@@ -1,0 +1,28 @@
+{
+  "model": "julia",
+  "seed": 20261224,
+  "train_rows": 3190,
+  "skipped_rows": 0,
+  "per_rank": 1595,
+  "dropped_tail": 0,
+  "epochs": 2,
+  "effective_batch": 64,
+  "micro": 8,
+  "accum": 4,
+  "enc_lr": 1e-05,
+  "head_lr": 0.0001,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_loss": 1.8149,
+      "seconds": 25.0,
+      "steps_per_rank": 200
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 1.1661,
+      "seconds": 25.0,
+      "steps_per_rank": 200
+    }
+  ]
+}

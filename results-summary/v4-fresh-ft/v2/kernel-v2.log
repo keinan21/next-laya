@@ -1,0 +1,124 @@
+[{"stream_name":"stderr","time":6.423001936,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.423041055,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.192808781,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.192845853,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.1928514,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.192855815,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.744730041,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.744758331,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.744763174,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.744767693,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.218941051,"data":"diag /kaggle/input: ['datasets/', 'datasets/muhammadyusufsintara/', 'datasets/muhammadyusufsintara/next-laya-fresh-ft-input/', 'datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model/', 'datasets/muhammadyusufsintara/next-laya-fresh-ft-input/fresh_compare.py', 'datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests/']\n"}
+,{"stream_name":"stdout","time":9.218972044,"data":"candidate /kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input manifests: True arm2: True\n"}
+,{"stream_name":"stdout","time":9.218977694,"data":"SCRIPT: /kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/fresh_compare.py sha256: 4521ea2915b207f4bc6b43a217bbf6e84e3449d95b8424fd78bd07146fce2a1c\n"}
+,{"stream_name":"stdout","time":9.218982384,"data":"MANIFESTS: /kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests\n"}
+,{"stream_name":"stdout","time":9.218986733,"data":"ARM2: /kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/arm2_model\n"}
+,{"stream_name":"stdout","time":9.218990828999999,"data":"copied script: /kaggle/working/fresh_compare.py sha256: 4521ea2915b207f4bc6b43a217bbf6e84e3449d95b8424fd78bd07146fce2a1c\n"}
+,{"stream_name":"stdout","time":9.234631264,"data":"+ /usr/bin/python3 -m pip install -q laya sentence-transformers transformers\u003e=5 safetensors huggingface_hub pyarrow tqdm\n"}
+,{"stream_name":"stdout","time":27.129916305,"data":"torch 2.11.0+cu130 | transformers 5.20.2 | laya 0.7.0\n"}
+,{"stream_name":"stdout","time":27.131881782,"data":"cuda devices: 2 ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":27.335231032,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":27.335278457,"data":"\n"}
+,{"stream_name":"stderr","time":27.335283917,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":29.784543795,"data":"laya -\u003e /kaggle/working/models/laya exists: True\n"}
+,{"stream_name":"stdout","time":34.669513352,"data":"julia -\u003e /kaggle/working/models/julia exists: True\n"}
+,{"stream_name":"stdout","time":37.828594133,"data":"bekko -\u003e /kaggle/working/models/bekko exists: True\n"}
+,{"stream_name":"stdout","time":39.548380085,"data":"arm2 model.safetensors: 287471824 bytes 85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f\n"}
+,{"stream_name":"stdout","time":39.548495642,"data":"semua checkpoint terpin lengkap; arm2 sha256/bytes terverifikasi\n"}
+,{"stream_name":"stdout","time":39.577044419,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py metrics-selftest\n"}
+,{"stream_name":"stdout","time":39.720488074,"data":"metrics-selftest PASS\n"}
+,{"stream_name":"stdout","time":39.743279754,"data":"metrics-selftest PASS\n"}
+,{"stream_name":"stdout","time":39.743309267,"data":"+ /usr/bin/python3 /kaggle/working/fresh_compare.py dry-adapters --manifests /kaggle/input/datasets/muhammadyusufsintara/next-laya-fresh-ft-input/manifests\n"}
+,{"stream_name":"stdout","time":48.117651096,"data":"{\n"}
+,{"stream_name":"stdout","time":48.117682232,"data":"  \"files\": 66,\n"}
+,{"stream_name":"stdout","time":48.117687775,"data":"  \"rows\": 29284,\n"}
+,{"stream_name":"stdout","time":48.117692258,"data":"  \"failures\": {},\n"}
+,{"stream_name":"stdout","time":48.117698331,"data":"  \"examples\": {}\n"}
+,{"stream_name":"stdout","time":48.117730073,"data":"}\n"}
+,{"stream_name":"stdout","time":48.140161268,"data":"{\n"}
+,{"stream_name":"stdout","time":48.140189964,"data":"  \"files\": 66,\n"}
+,{"stream_name":"stdout","time":48.140196055,"data":"  \"rows\": 29284,\n"}
+,{"stream_name":"stdout","time":48.140200642,"data":"  \"failures\": {},\n"}
+,{"stream_name":"stdout","time":48.140205405,"data":"  \"examples\": {}\n"}
+,{"stream_name":"stdout","time":48.140210265,"data":"}\n"}
+,{"stream_name":"stdout","time":48.452017899,"data":"{\n"}
+,{"stream_name":"stdout","time":48.452043433,"data":"  \"preflight\": \"PASS\",\n"}
+,{"stream_name":"stdout","time":48.45204881,"data":"  \"datasets\": {\n"}
+,{"stream_name":"stdout","time":48.452053324,"data":"    \"refusal\": {\n"}
+,{"stream_name":"stdout","time":48.452057675,"data":"      \"train\": 4106,\n"}
+,{"stream_name":"stdout","time":48.452062101,"data":"      \"eval\": 959,\n"}
+,{"stream_name":"stdout","time":48.452066366,"data":"      \"cells\": 3\n"}
+,{"stream_name":"stdout","time":48.452087061,"data":"    },\n"}
+,{"stream_name":"stdout","time":48.452092037,"data":"    \"routing\": {\n"}
+,{"stream_name":"stdout","time":48.452097089,"data":"      \"train\": 1642,\n"}
+,{"stream_name":"stdout","time":48.452101859,"data":"      \"eval\": 748,\n"}
+,{"stream_name":"stdout","time":48.452106999,"data":"      \"cells\": 2\n"}
+,{"stream_name":"stdout","time":48.452112084,"data":"    },\n"}
+,{"stream_name":"stdout","time":48.452116349,"data":"    \"decisiongator\": {\n"}
+,{"stream_name":"stdout","time":48.452120859,"data":"      \"train\": 3190,\n"}
+,{"stream_name":"stdout","time":48.452125131,"data":"      \"eval\": 946,\n"}
+,{"stream_name":"stdout","time":48.452129375,"data":"      \"cells\": 4\n"}
+,{"stream_name":"stdout","time":48.452133578,"data":"    }\n"}
+,{"stream_name":"stdout","time":48.452137806,"data":"  }\n"}
+,{"stream_name":"stdout","time":48.452141859,"data":"}\n"}
+,{"stream_name":"stdout","time":48.452146001,"data":"preflight written: /kaggle/working/results/preflight.json\n"}
+,{"stream_name":"stdout","time":186.185466879,"data":"[ft] rc=0 timed_out=False elapsed=137.7s timeout=3600s\n"}
+,{"stream_name":"stdout","time":208.849455469,"data":"[eval] rc=0 timed_out=False elapsed=21.9s timeout=3600s\n"}
+,{"stream_name":"stdout","time":209.075385027,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":360.729623621,"data":"[ft] rc=0 timed_out=False elapsed=151.6s timeout=3600s\n"}
+,{"stream_name":"stdout","time":384.157095607,"data":"[eval] rc=1 timed_out=False elapsed=21.7s timeout=3600s\n"}
+,{"stream_name":"stdout","time":384.158334986,"data":"[FAIL-LOUD] ft-laya-refusal: eval_failed: eval rc=1\n"}
+,{"stream_name":"stdout","time":468.415294828,"data":"[ft] rc=0 timed_out=False elapsed=84.3s timeout=3600s\n"}
+,{"stream_name":"stdout","time":492.499944726,"data":"[eval] rc=0 timed_out=False elapsed=22.5s timeout=3600s\n"}
+,{"stream_name":"stdout","time":492.725797798,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":685.899888696,"data":"[ft] rc=0 timed_out=False elapsed=193.1s timeout=3600s\n"}
+,{"stream_name":"stdout","time":711.611214701,"data":"[eval] rc=0 timed_out=False elapsed=24.0s timeout=3600s\n"}
+,{"stream_name":"stdout","time":711.836708073,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":815.285550587,"data":"[ft] rc=0 timed_out=False elapsed=103.4s timeout=3600s\n"}
+,{"stream_name":"stdout","time":840.531520819,"data":"[eval] rc=0 timed_out=False elapsed=24.5s timeout=3600s\n"}
+,{"stream_name":"stdout","time":840.756238831,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":962.530564772,"data":"[ft] rc=0 timed_out=False elapsed=121.7s timeout=3600s\n"}
+,{"stream_name":"stdout","time":985.916739854,"data":"[eval] rc=1 timed_out=False elapsed=21.7s timeout=3600s\n"}
+,{"stream_name":"stdout","time":985.91770459,"data":"[FAIL-LOUD] ft-laya-routing: eval_failed: eval rc=1\n"}
+,{"stream_name":"stdout","time":1053.170088377,"data":"[ft] rc=0 timed_out=False elapsed=67.2s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1084.075206086,"data":"[eval] rc=0 timed_out=False elapsed=29.2s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1084.295366079,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":1236.889128442,"data":"[ft] rc=0 timed_out=False elapsed=152.5s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1267.969136348,"data":"[eval] rc=0 timed_out=False elapsed=29.3s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1268.189439596,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":1353.042332586,"data":"[ft] rc=0 timed_out=False elapsed=84.8s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1374.328082279,"data":"[eval] rc=0 timed_out=False elapsed=20.5s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1374.555284243,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":1483.055692974,"data":"[ft] rc=0 timed_out=False elapsed=108.5s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1506.298606777,"data":"[eval] rc=1 timed_out=False elapsed=21.5s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1506.299644791,"data":"[FAIL-LOUD] ft-laya-decisiongator: eval_failed: eval rc=1\n"}
+,{"stream_name":"stdout","time":1575.413094355,"data":"[ft] rc=0 timed_out=False elapsed=69.1s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1596.925999587,"data":"[eval] rc=0 timed_out=False elapsed=20.0s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1597.101605869,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":1740.578172366,"data":"[ft] rc=0 timed_out=False elapsed=143.4s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1764.040366159,"data":"[eval] rc=0 timed_out=False elapsed=21.7s timeout=3600s\n"}
+,{"stream_name":"stdout","time":1764.265776851,"data":"[merge] rc=0 timed_out=False elapsed=0.2s timeout=1200s\n"}
+,{"stream_name":"stdout","time":1764.305867688,"data":"=== RUN_FT 12-run status ===\n"}
+,{"stream_name":"stdout","time":1764.307519091,"data":"ft-arm2-refusal: complete label=arm2-ft-refusal seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.30773831,"data":"ft-laya-refusal: eval_failed label=laya-ft-refusal seed=20261224 error=eval rc=1\n"}
+,{"stream_name":"stdout","time":1764.308736807,"data":"ft-julia-refusal: complete label=julia-ft-refusal seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.30965517,"data":"ft-bekko-refusal: complete label=bekko-ft-refusal seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.310622165,"data":"ft-arm2-routing: complete label=arm2-ft-routing seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.311513182,"data":"ft-laya-routing: eval_failed label=laya-ft-routing seed=20261224 error=eval rc=1\n"}
+,{"stream_name":"stdout","time":1764.3122231,"data":"ft-julia-routing: complete label=julia-ft-routing seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.312998556,"data":"ft-bekko-routing: complete label=bekko-ft-routing seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.31376476,"data":"ft-arm2-decisiongator: complete label=arm2-ft-decisiongator seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.314500605,"data":"ft-laya-decisiongator: eval_failed label=laya-ft-decisiongator seed=20261224 error=eval rc=1\n"}
+,{"stream_name":"stdout","time":1764.315178054,"data":"ft-julia-decisiongator: complete label=julia-ft-decisiongator seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.315927912,"data":"ft-bekko-decisiongator: complete label=bekko-ft-decisiongator seed=20261224 error=None\n"}
+,{"stream_name":"stdout","time":1764.316692878,"data":"{\"complete\": 9, \"ft_failed\": 0, \"eval_failed\": 3, \"merge_failed\": 0, \"timeout\": 0, \"not_run\": 0}\n"}
+,{"stream_name":"stdout","time":1764.369082337,"data":"zip: /kaggle/working/next-laya-fresh-ft-results.zip 323205 bytes; entries: 186 semua di bawah results/\n"}
+,{"stream_name":"stderr","time":1767.517224943,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1767.517262561,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1767.659923362,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1767.659947202,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1768.444433224,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1768.540193299,"data":"[NbConvertApp] Writing 169805 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1771.078001609,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1771.77183325,"data":"[NbConvertApp] Writing 566985 bytes to __results__.html\n"}
+]

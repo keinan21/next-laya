@@ -1,0 +1,118 @@
+{
+  "verified": true,
+  "verified_disjoint": true,
+  "verified_complete": true,
+  "world_size": 2,
+  "device_count": 2,
+  "ranks": [
+    0,
+    1
+  ],
+  "local_ranks": [
+    0,
+    1
+  ],
+  "device_indices": [
+    0,
+    1
+  ],
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "proofs": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "world_size": 2,
+      "device_count": 2,
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "counts": {
+        "ok": 6,
+        "unsupported": 4
+      },
+      "rows": 10,
+      "peak_allocated_mb": 626.049,
+      "peak_reserved_mb": 641.729,
+      "seconds": 14.299,
+      "results_file": "/tmp/jev-decision-index-work/runs/next-laya-sample20/rank0/results.jsonl",
+      "results_sha256": "c3bdff8a6a0422d79b02b96152c91a54b3586ed66b2ccd1bf257743f2f15c501",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "engine_options": {
+        "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+        "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+        "batch_size": 16,
+        "amp": true,
+        "device": "cuda:0"
+      },
+      "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "world_size": 2,
+      "device_count": 2,
+      "device_index": 1,
+      "device_name": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "counts": {
+        "unsupported": 6,
+        "ok": 4
+      },
+      "rows": 10,
+      "peak_allocated_mb": 607.422,
+      "peak_reserved_mb": 633.34,
+      "seconds": 14.246,
+      "results_file": "/tmp/jev-decision-index-work/runs/next-laya-sample20/rank1/results.jsonl",
+      "results_sha256": "b79e9ee9aadb0c63f5e15bb65da5fe5795974a101d9e17911d810275317c9367",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "engine_options": {
+        "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+        "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+        "batch_size": 16,
+        "amp": true,
+        "device": "cuda:1"
+      },
+      "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+    }
+  ],
+  "counts": {
+    "ok": 10,
+    "unsupported": 10
+  },
+  "per_rank_counts": {
+    "0": {
+      "ok": 6,
+      "unsupported": 4
+    },
+    "1": {
+      "unsupported": 6,
+      "ok": 4
+    }
+  },
+  "expected_counts": {
+    "total_rows": 20,
+    "rank0_rows": 10,
+    "rank1_rows": 10
+  },
+  "rows": {
+    "expected": 20,
+    "merged": 20,
+    "per_rank": {
+      "0": 10,
+      "1": 10
+    }
+  },
+  "expected_rows": 20,
+  "merged_rows": 20,
+  "expected_per_rank": {
+    "rank0": 10,
+    "rank1": 10
+  },
+  "merged_sha256": "b6f9b8140eb233408fa0b4575dcc5c8358d131232557b6b6f9e7ec3205783f03",
+  "results_sha256": "b6f9b8140eb233408fa0b4575dcc5c8358d131232557b6b6f9e7ec3205783f03"
+}

@@ -1,0 +1,745 @@
+# Next-Laya — Addendum protokol hardening klaim (SOTA-readiness)
+
+Tanggal: 2026-12-28. Status: **dikunci sebelum analisis/run baru** pada addendum ini.
+Dokumen ini melengkapi [`docs/03`](03-fresh-comparison-protocol.md); protokol
+fresh v3 tidak diubah. Semua hasil lama di [`docs/04`](04-fresh-comparison-results.md)
+dan [`docs/05`](05-statistical-analysis.md) sudah dilihat, sehingga analisis
+ulang data v3 di bawah bersifat **sensitivitas / eksploratif**, bukan
+konfirmatori baru. Run GPU baru di §4–§5 adalah konfirmatori untuk klaim baru.
+
+## 1. Batas klaim yang masih berlaku
+
+- Tidak ada klaim pooled lintas dataset. Unit utama tetap sel
+  `dataset × split × task`; ringkasan overall/mikro hanya deskriptif.
+- `arm2-transfer` adalah DecisionBank-FT (transfer); `laya-zs`, `julia-zs`,
+  `bekko-zs` adalah zero-shot. Kedua rezim harus dilabeli eksplisit.
+- Klaim "SOTA" tidak boleh dibuat dari perbandingan 4 model ini saja. Klaim
+  maksimal yang boleh disusun adalah klaim relatif terhadap baseline yang
+  benar-benar dijalankan, per sel/dataset, dengan ketidakpastian dan regresi
+  yang dilaporkan.
+- Semua sel yang gagal/skip/terpotong dilaporkan; tidak ada penggantian sel.
+- Tidak ada fitting suhu/kalibrasi pada split test fresh.
+
+## 2. Sensitivitas data fresh v3 (sudah ada; non-konfirmatori)
+
+Metrik utama tetap akurasi argmax dari probabilitas raw. Tiga analisis
+ditambahkan dan dilaporkan lengkap untuk 66 sel × 3 baseline:
+
+### 2.1 Inferensi cluster-robust per sel
+
+Kunci klaster per sel (satu baris = satu unit; kunci hanya pengelompokan bila
+ada skenario berulang):
+
+| dataset | kunci klaster dalam sel | catatan |
+|---|---|---|
+| decisiongator | `meta.group` | beberapa pertanyaan berbagi state/group |
+| liveqa_moderation | `meta.session_id` | antrean moderasi per sesi |
+| tamarillo_refusal | `meta.pair_id` | pasangan item refusal |
+| chris0035_enterprise | `meta.case_id` | unik dalam sel; kasus sama muncul lintas task |
+| delvix_cyber | `meta.case_id` | unik dalam sel; kasus sama muncul lintas task |
+| tamarillo_routing | `uid` | tidak ada pengulangan dalam sel |
+
+Asumsi baris independen pada McNemar bisa anti-konservatif untuk sel yang
+berklaster. Sensitivitas: untuk tiap sel dan baseline, mis. `d_i = b_i − c_i`
+adalah kontribusi klaster `i` terhadap jumlah benar arm2 − baseline; uji
+**cluster sign-flip permutation dua sisi** atas `Σ_i s_i d_i`, `s_i ∈ {−1,+1}`
+(semua `2^k` pola bila `k ≤ 16`; selain itu 20.000 resampel Monte Carlo seed
+`20261228`, dengan koreksi `(count+1)/(n_perm+1)`), p-value dilaporkan bersama
+BH dalam keluarga 66 sel per baseline. CI 95% delta memakai cluster bootstrap
+4.000 resampel (seed sama). Sel dengan `k = n` identik dengan uji baris; tetap
+dilaporkan. Uji ini **sensitivitas**, bukan pengganti uji utama yang sudah
+dilaporkan.
+
+**Amendemen pasca-data (2026-12-28).** Saat run sensitivitas §2.1, sel
+`tamarillo_refusal / phi4_disclaimer_stress / refusal` ditemukan memiliki
+`meta.pair_id` bernilai `null` pada `252/252` baris (`252` berlabel), sehingga
+kunci yang terdokumentasi di tabel di atas tidak dapat dipakai. Ditambahkan
+fallback terdokumentasi: gunakan `meta.topic` untuk sel tersebut → `30` klaster
+(ukuran `18×6` (18 klaster × 6 baris) dan `12×12` (12 klaster × 12 baris)).
+Hasil sel ini dilaporkan bersama caveat fallback ini. Amendemen ini dicatat
+eksplisit dan tidak mengubah teks beku di atas; **uji utama tetap McNemar eksak
+baris-level** yang sudah ada (uji cluster tetap sensitivitas, bukan pengganti).
+
+**Amendemen implementasi `k = n` (2026-12-28, pasca-Gate 1).** Teks beku di
+atas menyatakan sel dengan `k = n` identik dengan uji baris. Secara matematis
+enumerasi eksak seluruh `2^k` pola sign-flip untuk klaster singleton memang
+sama dengan McNemar eksak dua sisi berpasangan atas pasangan diskordan
+`(b, c)`, tetapi implementasi awal script memakai 20.000 resampel Monte Carlo
+untuk semua `k > 16`; karena 49 sel per baseline berklaster unik (`k = n`) dan
+semuanya `n ≥ 28`, seluruh 49 sel tersebut memakai MC, sehingga p bisa berbeda
+di batas dari uji baris. Implementasi diperbaiki: untuk `k = n` dipakai
+`binomtest(b, b+c, 0.5).pvalue` (McNemar eksak dua sisi, `p = 1` bila
+`b + c = 0`); untuk `k < n` (17 sel per baseline: 6 exact `2^k` untuk `k ≤ 16`,
+11 MC 20k dengan koreksi `+1`) logika lama dipertahankan. Hasil baru (BH/Holm
+dalam keluarga 66 sel per baseline; `p_method` di `cluster_tests.csv`):
+`laya-zs` BH **37** (32+/5−), Holm **28** (24+/4−); `julia-zs` BH **40**
+(30+/10−), Holm **28** (23+/5−); `bekko-zs` BH **23** (17+/6−), Holm **15**
+(11+/4−). Perubahan vs implementasi awal hanya pada `julia-zs`: BH 39 → 40
+(sel `delvix_cyber/track2/recommended_action`, Δ −5,67 pp, q_BH 0,0495 menjadi
+signifikan) dan Holm 29 → 28 (sel `delvix_cyber/track3/business_impact`,
+Δ +13,33 pp, q_Holm 0,0587 tidak lagi < 0,05). Teks beku di atas tidak diubah.
+
+### 2.2 Sensitivitas truncation
+
+Flag `truncated` per baris per model sudah tersedia di prediksi. Untuk tiap
+pasangan (arm2, baseline) dan sel:
+
+1. **Complete-case**: keluarkan baris yang terpotong pada salah satu model;
+   hitung ulang `n`, akurasi kedua model, delta (pp), McNemar eksak dua sisi,
+   BH dalam 66 sel per baseline. Laporkan berapa sel yang tetap signifikan dan
+   apakah regresi besar bertahan.
+2. **Tabulasi silang truncation** per sel: `both`, `arm2_only`, `base_only`,
+   `neither`, beserta delta pada tiap strata bila n cukup.
+3. Korelasi Spearman deskriptif antara `truncation_rate(arm2) −
+   truncation_rate(baseline)` dan delta akurasi tingkat sel.
+
+Tidak ada klaim baru dari subset non-truncated; ini menguji apakah perbedaan
+protokol/truncation menjelaskan regresi.
+
+### 2.3 Kalibrasi dan selective risk (deskriptif per sel)
+
+Dari probabilitas raw: ECE 15-bin (semantik `laya.common.ece_score`), Brier
+multiclass, rata-rata confidence, risiko pada coverage `{0.5, 0.7, 0.8, 0.9,
+1.0}` (pilih baris paling yakin per sel; risiko = 1 − akurasi), dan AURC
+(area di bawah risk–coverage). Dilaporkan per sel per model; ringkasan
+perbandingan hanya hitungan sel menang/seri/kalah. Tidak ada fitting
+temperature baru.
+
+### 2.4 Diagnosis regresi (eksploratif)
+
+Untuk sel regresi besar arm2 (Delvix `recommended_action` track1/2,
+`has_prompt_injection` track1/2/4, `verdict`; Chris T3/T5) dan pembanding
+yang relevan: distribusi label, confusion matrix, tingkat truncation,
+irisan baris salah-benar, serta stratifikasi meta yang tersedia
+(`family`, `evidence`, `question_variant`, `condition`, `mismatch`,
+`injection_style`). Ini eksploratif untuk hipotesis, bukan uji konfirmatori.
+
+## 3. Prinsip pelaporan hasil baru
+
+- Uji utama per sel: McNemar eksak dua sisi; BH dalam keluarga sel per
+  baseline; Holm dilaporkan lebih ketat. Ukuran efek (pp) + CI 95% selalu
+  disertakan; signifikansi tanpa ukuran efek tidak cukup.
+- Semua sel (menang, seri, kalah) dilaporkan; regresi tidak boleh disembunyikan.
+- Bila ada run yang gagal/timeout/parsial: tulis apa adanya, jangan
+  mengganti protokol/seed di tengah jalan.
+- Klaim naratif hanya boleh menyebut arah yang didukung uji pada sel/dataset
+  yang selesai; tidak ada klaim "universal" atau "state of the art" absolut.
+
+## 4. Run baru A — baseline donor Laya di DecisionBank
+
+Tujuan: menutup syarat klaim DecisionBank yang selama ini belum diuji.
+Data dan split sama persis dengan [`docs/02`](02-arm-decisionbank-nextera-full.md):
+`jgeuter/DecisionBank` @ `fbeee67758966fe78bfb008b28fc771924c0bc71`, subset
+`DecisionBank-260k`, filter Inggris terkunci, split level family
+(`TEST_FAMS`/`DEV_FAMS`), dev 15.621 baris dan test 21.399 baris. Verifikasi
+`uid`/label/urutan baris harus identik dengan keluaran arm2.
+
+Model: `convaiinnovations/laya-multilingual` @
+`d271d5625fc09acfb6e28398584275fdbec9134f`, format native Laya
+(`laya.common.build_sequence`, `MAX_LEN=512`, `HEAD_MAX_LEN=256`, potong
+kanan, state dipertahankan) dan gate 2×T4 seperti protokol lain.
+
+- **A1 — Laya donor zero-shot**: evaluasi checkpoint upstream pada dev/test
+  tanpa training. Metrik: akurasi/loss/ECE/Brier per qtype dan per family,
+  overall mikro test (satu dataset, bukan pooling lintas dataset). Pembanding
+  arm2-FT adalah **beda rezim**; hanya deskriptif.
+- **A2 — Laya donor fine-tuned (wajib untuk klaim setara)**: full fine-tune
+  Laya pada pool train DecisionBank yang sama (213.777 baris), soft CE 2
+  epoch, effective batch 64, seed `20261224`, `MAX_LEN=512`,
+  `HEAD_MAX_LEN=256`; LR encoder/head `2,5e-5`/`1e-4`, cosine warmup 3%,
+  AdamW wd 0,01, grad clip 1,0. Jika memori T4 memaksa, micro-batch boleh
+  diturunkan dengan grad-accum dinaikkan agar effective batch tetap 64 dan
+  dicatat eksplisit; tidak ada early stopping/selection di test. Evaluasi
+  dev/test pada baris yang sama dengan arm2.
+
+> **Amendemen pra-run A2 (2026-12-28, sebelum A2 dijalankan; teks beku di atas dipertahankan).** Resep arm2-FT aktual (`docs/02`; `notebooks/02-decisionbank-nextera-full.ipynb`) memakai `torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=total_updates, eta_min=1e-6)` dengan `scheduler.step()` setelah tiap update, **tanpa warmup**; `docs/02` mencatat “cosine, min LR 1e-6”. Frasa “cosine warmup 3%” pada §4 A2 adalah salah kutip dari resep FT fresh (`docs/03`), bukan resep arm2-FT. Karena endpoint A2 membandingkan arm2-FT yang sudah dilatih dengan resep aktual tersebut dan belum ada hasil A2 yang dilihat, A2 dijalankan dengan cosine tanpa warmup (`T_max=total_updates`, `eta_min=1e-6`, step per update) agar resep pelatihan identik dengan arm2-FT. Parameter lain §4 A2 tetap: 2 epoch, effective batch 64, seed `20261224`, LR encoder/head `2,5e-5`/`1e-4`, AdamW wd `0,01`, grad clip `1,0`, `MAX_LEN=512`, `HEAD_MAX_LEN=256`, tanpa early stopping/selection di test. Endpoint utama dan analisis sekunder tidak berubah. Amendemen dicatat sebelum run/result A2 ada.
+
+**Bagian dari amendemen pra-run 2026-12-28 — pra-registrasi rencana analisis sekunder DecisionBank (sebelum run A1/A2).**
+
+- **Primer**: McNemar eksak dua sisi berpasangan baris `arm2-FT − Laya-FT` pada 21.399 baris test, satu perbandingan utama tanpa koreksi ganda; CI 95% paired bootstrap 4.000 resampel seed `20261228`.
+- **Sekunder**: per qtype (3: choice/score/noul) dan 7 family test, dengan koreksi BH (dan Holm dilaporkan) dalam keluarga masing-masing; replikasi internal pada dev memakai prosedur sama; sensitivitas cluster-robust sign-flip memakai `group_id` mentah (fallback `family`) dengan exact McNemar bila k=n, exact 2^k bila k≤16, dan 20.000 MC untuk k>16, mengikuti `scripts/stat_robustness.py` (seed `20261228`).
+- **A1 (zero-shot) vs arm2-FT**: deskriptif saja, beda rezim; bukan klaim utama.
+
+**Endpoint utama A2**: akurasi test keseluruhan arm2-FT − Laya-FT diuji
+McNemar eksak dua sisi berpasangan baris (satu perbandingan utama; tanpa
+koreksi ganda), CI 95% paired bootstrap 4.000 resampel seed `20261228`;
+sekunder: per qtype (choice/score/noul) dan 7 family test dengan BH dalam
+keluarga tersebut, serta dev sebagai replikasi internal. Jika A2 tidak
+selesai, klaim "lebih akurat daripada Laya di DecisionBank" tetap **belum
+sah**; A1 hanya dilaporkan sebagai referensi zero-shot.
+
+## 5. Run baru B — fine-tune target fresh (`RUN_FT`)
+
+Mengikuti §Fine-tune target [`docs/03`](03-fresh-comparison-protocol.md)
+tanpa perubahan: 12 run `{decisiongator, routing, refusal} × {arm2, laya,
+julia, bekko}`, train set sesuai `FT_SETS`, resep terkunci (2 epoch, seed
+`20261224`, effective batch 64, LR native per model, tanpa seleksi test),
+evaluasi pada sel eval yang ditetapkan (DecisionGator 4 sel, routing 2 sel,
+refusal 3 sel), probabilitas raw.
+
+**Endpoint utama per sel**: akurasi `arm2-ft-<ds>` − `<baseline>-ft-<ds>`
+dengan McNemar eksak dua sisi; BH dalam keluarga seluruh sel eval untuk
+dataset itu per baseline (4/2/3 sel), Holm dilaporkan. Perbandingan
+`arm2-ft-<ds>` vs `arm2-transfer` (sebelum FT target) deskriptif untuk
+mengukur adaptasi. Sel yang belum selesai ditulis belum dijalankan.
+
+## 6. Multi-seed dan run tambahan (hanya bila kuota/waktu cukup)
+
+- Seed yang diizinkan: `20261224` (sudah ada), `20261225`, `20261226`.
+  Semua seed yang selesai dilaporkan; tidak memilih seed terbaik. Klaim
+  varians antar-seed hanya bila ≥3 seed selesai untuk run yang sama.
+- Run tambahan yang direncanakan hanya setelah A2/B selesai: benchmark
+  latency/memori terkontrol (batch dan panjang tetap, warmup, berulang,
+  tanpa preprocessing), dan baseline encoder modern. Tidak ada klaim atas
+  run yang tidak selesai.
+
+## 7. Rilis bobot dan lisensi
+
+- Audit lisensi wajib sebelum rilis publik. `jgeuter/DecisionBank` berlabel
+  `license: other (mixed)` dengan subset `unknown`, `non-commercial`,
+  `research-only`, dan `cc-by-nc`; lisensi encoder NexteraBERTv2-base MIT,
+  Laya Apache-2.0, tetapi data latih DecisionBank membatasi redistribusi.
+- Upload bobot ke Hugging Face dilakukan sebagai repo **privat** (atau
+  dibatasi) untuk kebutuhan riset sampai audit lisensi selesai; model card
+  wajib mencantumkan status lisensi, batasan, hasil saat ini, dan caveat.
+  Rilis publik hanya setelah ada dasar lisensi yang jelas.
+- Bobot tidak di-commit ke git. Bila bobot sudah terverifikasi di HF,
+  salinan lokal boleh dihapus; checksum SHA-256 dan revisi HF dicatat.
+
+**Catatan pasca-audit (2026-12-28).** Pengguna secara eksplisit mengarahkan
+upload publik meskipun audit lisensi belum selesai. Repo
+https://huggingface.co/keinan21/next-laya kini **publik**; model card
+mencantumkan status lisensi campuran/belum terselesaikan dan tidak ada izin
+komersial/redistribusi yang jelas. Salinan lokal `model.safetensors` telah
+dihapus setelah verifikasi checksum LFS SHA-256
+`85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+(287.471.824 byte). **Risiko lisensi tetap ada** dan belum terselesaikan:
+kewajiban/restriksi data latih DecisionBank (`license: other (mixed)`; subset
+`unknown`, `non-commercial`, `research-only`, `cc-by-nc`) dapat membatasi
+penggunaan/redistribusi bobot meskipun bobot tersedia publik. Keputusan
+tersebut diambil oleh pengguna; dokumen ini mencatat status apa adanya, bukan
+sebagai izin lisensi.
+
+## 8. Artefak dan reproduksi
+
+Semua keluaran baru ditulis deterministik di
+`results-summary/v3-fresh-compare/stats/` (sensitivitas) dan
+`results-summary/v4-...` (run GPU baru), dengan seed tetap, skrip yang
+menolak data tidak valid, serta hash artefak. Laporan diperbarui di docs/05
+(sensitivitas) dan dokumen hasil baru; klaim yang tidak lolos gate ditulis
+belum sah.
+
+## 9. Amendemen pra-run — evaluasi eksternal Decision Index (eksploratif)
+
+Tanggal: 2026-12-28. Status: **dikunci sebelum run Decision Index pertama**;
+teks beku di atas tidak diubah. Bagian ini tidak mengubah protokol fresh
+`docs/03` maupun endpoint konfirmatori §4–§5. Evaluasi Decision Index adalah
+**eksploratif/eksternal**, bukan uji konfirmatori baru, bukan "run tambahan"
+§6, dan bukan dasar klaim SOTA. Evaluasi ini dijalankan terpisah di Google
+Colab memakai kuota Google Colab pengguna sendiri (bukan kuota Kaggle proyek),
+tidak menunda atau mengubah endpoint §4–§5, dan hasilnya tidak boleh
+memengaruhi klaim §4–§5.
+
+### 9.1 Tujuan, pin, dan rezim
+
+Evaluasi `keinan21/next-laya` (DecisionBank arm 2; model yang sama dengan
+`arm2-transfer`) pada public suite Decision Index melalui kit
+`apolinario/decision-index` commit
+`25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d` (merge "Decision Index 0.4";
+paket default dan suite publik = edisi **0.3**, README menyatakan papan
+0.4 memakai suite publik 0.3 yang sama). Pin model: repo
+`keinan21/next-laya` revisi `11c55a83a8f7c8552911e27071a0be7d75eac527`,
+`model.safetensors` SHA-256
+`85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+(287.471.824 byte), encoder `RikkaBotan/NexteraBERTv2-base` revisi
+`4c7e93dfc8480cfd9e1d91e8070866242ea0da9c`, `laya==0.7.0`. Model tidak
+dilatih pada Decision Index; rezim dilaporkan sebagai DecisionBank-FT /
+transfer terhadap Decision Index, tanpa tuning per benchmark.
+
+Engine adapter adalah `scripts/jev_next_laya_engine.py:NextLayaEngine`
+(spesifikasi desain:
+`.slim/deepwork/sota-hardening/jev-nextlaya-adapter-spec.md`); notebook
+Colab mandiri yang menjalankan alur ini adalah
+`notebooks/07-jev-decision-index-colab.ipynb` (sumber adapter disematkan
+sebagai base64 + SHA-256 yang dihitung dari file aktual saat notebook
+dibangun). Satu rendering native Laya tetap: `build_sequence` `MAX_LEN=512`,
+`HEAD_MAX_LEN=256`, layout opsi sekuensial, state + pertanyaan dirender oleh
+Laya 0.7.0. `noul` Decision Index adalah probabilitas yes/no
+(`p_yes = P(true)`), bukan opsi "none of the above"; Laya memetakan urutan
+kanonik `[false, true]` dan mengembalikan `noul = p[1]`. Probabilitas yang
+dilaporkan adalah softmax logit **raw** pada suhu 1,0; nilai
+`temperature`/kalibrasi di `rl_agent_config.json` tidak dipakai untuk metrik
+utama. Tidak ada temperature fitting, prompt tuning, pemfilteran opsi, atau
+pengubahan urutan/kriteria.
+
+Hash SHA-256 adapter yang benar-benar dijalankan dicatat saat run pada paket
+hasil yang dikembalikan (antara lain `versions.json` dan hash salinan
+adapter); dokumen ini tidak mengeraskan hash adapter yang belum diverifikasi.
+Nilai yang tercatat harus cocok dengan hash salinan adapter di paket hasil.
+
+### 9.2 Aturan no-truncation dan penanganan kegagalan
+
+Sesuai aturan kit (`README.md` §Rules), tidak boleh ada pemotongan state,
+instruksi, atau teks opsi; semua opsi wajib diberi probabilitas. Adapter
+harus menolak seluruh request dengan `Unsupported` bila: token state
+terpotong; teks opsi melewati cap native 48 token; budget head memotong
+opsi/instruksi; marker opsi hilang atau melewati `max_len=512`; atau dua
+opsi runtuh menjadi token span yang sama (`options_distinct < options`).
+Baris `unsupported` bersifat final, dihitung salah oleh coverage kit, dan
+tidak boleh di-retry dengan pemendekan atau filter opsi. Error runtime
+(malformed/NaN/OOM) dicatat sebagai `error` sesuai runner; jika OOM/device
+error menghentikan run, hal itu dilaporkan apa adanya. Tidak ada fallback
+yang mengubah protokol.
+
+### 9.3 Suite, metrik, dan pelaporan
+
+Run hanya memakai **public suite edisi 0.3** (37 benchmark, 5 area,
+140.178 request scoreable bila lengkap: 109.759 base + 30.419 tambahan),
+dengan verifikasi hash kit/suite. Run memakai GPU Google Colab T4 dan kuota
+Google Colab pengguna (bukan RTX PRO 6000 dan bukan kuota Kaggle proyek);
+latensi Colab tidak dipakai untuk klaim latensi papan. Semua hasil yang
+selesai dilaporkan: `benchmark-summary.json`, `index.json`, `scores.json`,
+`environment.json`, `status.json`, jumlah
+`ok`/`unsupported`/`error`/`abstained`/`pending`, cakupan per
+benchmark/area, serta `raw_index` dan public index. `scores.json.complete`
+adalah satu-satunya otoritas kelengkapan; run yang tidak lengkap dilaporkan
+sebagai **parsial**. **Public index bukan Full score**; bagian privat 60/40
+hanya dijalankan maintainer dan tidak dijalankan di sini. Tidak ada klaim
+leaderboard, peringkat, atau "SOTA" tanpa keputusan terpisah. Bila run tidak
+lengkap/timeout, laporkan sebagai parsial; jangan mengganti protokol, seed,
+atau batas di tengah jalan. Seed runner kit (`20260919`) dicatat; inference
+eval deterministik tanpa sampling.
+
+### 9.4 Output dan batas klaim
+
+Keluaran disimpan di `results-summary/v5-jev-decision-index/` dengan
+salinan `results.jsonl` (atau `.gz`), `benchmark-summary.json`,
+`index.json`, `scores.json`, `environment.json`, `status.json`, skrip
+adapter + hash, pin kit, dan log/notebook Colab; hash artefak dicatat.
+Run penuh memakai mode `--compact`: `results.jsonl` tidak menyimpan
+`payload`/`raw_output` (data suite tidak ikut terbawa), sedangkan field
+skor/metrik tetap dihitung ulang dari `results.jsonl` compact + suite oleh
+`score`/`pipeline`; uji asap sintetis tetap non-compact untuk memeriksa
+`validate` dan `raw_output`. Temuan Decision Index tidak digabung sebagai
+klaim pooled dengan dataset fresh v3 dan tidak mengubah klaim §1–§8; bila
+dilaporkan bersama, harus dilabeli eksploratif/eksternal. Lisensi: bobot
+Next-Laya berstatus other/research-only belum terselesaikan (sumber
+DecisionBank campuran), sedangkan kode kit MIT dan sumber suite campuran;
+suite tidak diredistribusikan, tidak ada upload publik/leaderboard tanpa
+persetujuan terpisah. Bila run penuh tidak selesai dalam kuota, hasil
+parsial tetap dilaporkan lengkap dengan batasnya dan tidak ada klaim
+kelengkapan.
+
+### 9.5 Amendemen pra-run — eksekusi Decision Index di Kaggle T4×2
+
+Tanggal: 2026-12-29. Status: **dikunci sebelum run Decision Index pertama**;
+teks beku di atas (termasuk §9.1–§9.4) tidak diubah. Pengguna melaporkan
+Google Colab tidak dapat dipakai dan mengarahkan evaluasi Decision Index JEV
+ini dijalankan di Kaggle dengan 2×T4. Seluruh batasan §9.1–§9.4 tetap
+berlaku; yang berubah hanya venue/kuota dan mekanisme eksekusi: kuota yang
+dipakai adalah **kuota proyek Kaggle pengguna** (bukan kuota Google Colab),
+dan eksekusi wajib **paralel 2 GPU T4** melalui
+`torchrun --standalone --nproc_per_node=2`. Tidak ada fallback 1 GPU; bila
+GPU tidak tepat 2×T4 atau `CUDA`/`WORLD_SIZE` tidak sesuai, runner gagal
+loud. Notebook Colab `notebooks/07-jev-decision-index-colab.ipynb` menjadi
+historis dan tidak dipakai; notebook aktif adalah
+`notebooks/08-jev-decision-index-kaggle.ipynb`, dibangun deterministik oleh
+`scripts/build_jev_kaggle_notebook.py` (adapter dan helper disematkan sebagai
+base64 + SHA-256 dari file aktual; pin kit, model, encoder, dan `laya==0.7.0`
+sama dengan §9.1). Torch Kaggle diharapkan `2.11.0+cu130`; bila versi berbeda,
+notebook gagal loud dan mencatat versi aktual.
+
+Eksekusi 2 rank memakai `scripts/jev_kaggle_two_gpu.py`: tiap rank di bawah
+torchrun memverifikasi `WORLD_SIZE==2`, `torch.cuda.is_available()`,
+`device_count()==2`, rank/local_rank/device_index `{0,1}`, menetapkan
+`cuda:{local_rank}`, dan menyuntikkan `device=cuda:{local_rank}` ke opsi
+engine (menolak device pengguna yang tidak cocok). Baris public suite 0.3
+(atau baris uji) dibagi deterministik dengan stride `indeks_kept % 2 == rank`;
+dalam mode suite, `suite.verify(strict=True)` harus cocok dan
+`corpus_sha256` serta `suite.row_paths` diteruskan ke kit. Tiap rank menulis
+hasil ke `rank{r}/results.jsonl` dan bukti atomik `proof_rank{r}.json` berisi
+rank, local_rank, world_size, device_count, device_index, nama device,
+versi torch/CUDA, hitungan status, jumlah baris, peak allocated/reserved MB,
+durasi, SHA-256 hasil, opsi engine tanpa rahasia, dan commit kit.
+Subperintah `merge` berjalan CPU-only, memeriksa kedua bukti dan hasil,
+memastikan kedua rank memproses baris >0, jumlah baris sama dengan baris
+kept yang diharapkan, `run_id` kedua shard disjoint dan union-nya tepat sama
+dengan `run_id` yang diharapkan tanpa duplikat, lalu menggabungkan
+`results.jsonl` sesuai urutan baris yang diharapkan dan menulis
+`eval-ranks.json` (`proofs`, hitungan, SHA-256 merged, `verified=true`).
+Ketidakcocokan apa pun gagal loud; merge idempoten untuk resume. Bukti device
+berbeda (device_index `{0,1}`) dan nama device per rank wajib tercatat.
+
+Token Hugging Face hanya boleh berasal dari Kaggle secret `HF_TOKEN`, env
+`HF_TOKEN`, atau file input privat `/kaggle/input/**/hf_token.txt`; token tidak
+pernah dicetak, di-commit, atau disematkan di notebook/repo. Ketentuan HLE
+(`cais/hle`) tetap harus diterima manual di browser dengan akun yang sama;
+preflight memakai metadata file gated terpin (`get_hf_file_metadata` +
+`hf_hub_url` untuk `data/test-00000-of-00001.parquet`, revisi
+`5a81a4c7271a2a2a312b9a690f0c2fde837e4c29`), bukan metadata repo/`dataset_info`.
+Workspace besar dipilih otomatis di antara `/kaggle/tmp`, `/tmp`, dan
+`/kaggle/working` berdasarkan ruang kosong (minimal ~40 GB untuk rebuild suite
+publik 0.3 ~7 GB unduhan + ~17 GB kerja + model); hanya artefak akhir dan
+tarball yang ditulis di `/kaggle/working`, lalu workspace besar dibersihkan.
+Uji asap sintetis 3 baris (2 `ok` choice/noul + 1 `unsupported` overlong)
+dijalankan 2 rank + merge sebagai non-compact dan wajib lolos `validate`,
+`raw_output` ada, proof kedua rank ada, serta resume idempoten. Run penuh
+public suite 0.3 dijalankan 2 rank secara compact, di-merge terverifikasi,
+lalu di-skorkan dengan kit; sampel-100/20 opsional tidak dianggap lengkap.
+Bila deadline internal ~9 jam tercapai, run dilaporkan **parsial**, hasil
+parsial tidak dihapus, dan tidak ada klaim kelengkapan. Tidak ada `--upload`,
+`--fresh`, papan peringkat, atau suite privat; `scores.json.complete` tetap
+satu-satunya otoritas kelengkapan dan public index tetap bukan Full score.
+Paket kembali di `/kaggle/working/next-laya-jev-decision-index-return.tar.gz`
+memuat adapter + helper + SHA-256, pin kit/model/encoder, `versions.json`,
+`environment.json`, `status.json`, `eval-ranks.json` + proof, `scores.json`
+bila ada, hasil penuh compact (`results.jsonl.gz`), log, catatan run, dan
+manifest hash; baris suite/HLE/weight tidak disertakan. Keluaran akhir tetap
+dikembalikan ke `results-summary/v5-jev-decision-index/` di repo.
+
+
+## 10. Amendemen pra-run — preservasi config checkpoint pada A2 (v2)
+
+Tanggal: 2026-12-29. Status: **dikunci sebelum run A2 v2**; seluruh teks beku di
+atas tidak diubah. Percobaan A2 v1 (kernel
+`muhammadyusufsintara/next-laya-laya-donor-a2`, versi 1) berhenti pada tahap
+`reload-gate`, sebelum satu pun update optimizer, dengan kegagalan
+`laya.train.load_checkpoint` (`size mismatch for act_head.2.weight: [2, 256] vs
+[1, 256]`). Penyebab: skrip donor menyusun ulang `rl_agent_config.json` saat
+menyimpan checkpoint tanpa kunci `act_costs` dari config dasar
+`convaiinnovations/laya-multilingual`, sehingga `laya.build_model` membentuk
+`n_act = len(act_costs)+1 = 1`, bukan 2. Perbaikan: kedua tempat penyimpanan
+config (`reload-gate` dan checkpoint akhir training) mempertahankan seluruh
+kunci config dasar (`dict(cfg)` / `dict(cfg0)`) lalu menimpa field yang
+memang diubah. Resep, hiperparameter, seed (`20261224`), data, dan endpoint
+A2 tidak berubah; v2 adalah eksekusi terdaftar A2, sedangkan v1 dilaporkan
+jujur sebagai kegagalan pra-training (bukan hasil). Tidak ada hasil baru yang
+dilihat sebelum amendemen ini ditulis.
+
+
+## 11. Amendemen pra-run — wheel resmi `laya==0.7.0` terpreservasi (A2 v3, JEV v2)
+
+Tanggal: 2026-12-29 (UTC). Status: **dikunci sebelum hasil A2/JEV apa pun**;
+seluruh teks beku di atas tidak diubah.
+
+- Pada 2026-12-29, `laya==0.7.0` dihapus dari PyPI: `pip` hanya menemukan
+  versi sampai `0.6.0` dan `0.7.1`. Akibatnya A2 v2 (kernel
+  `muhammadyusufsintara/next-laya-laya-donor-a2`, versi 2) berstatus ERROR
+  pada tahap instalasi (`pip install gagal: laya==0.7.0, ...`,
+  `No matching distribution found for laya==0.7.0`) sekitar 18 dtk setelah
+  sel mulai — sebelum data dimuat dan sebelum training; A2 v2 **bukan hasil**.
+  JEV v1 (kernel `muhammadyusufsintara/next-laya-jev-decision-index`, versi 1)
+  di-push dengan pin `laya==0.7.0` dari PyPI sehingga akan gagal pada tahap
+  instalasi yang sama; v1 **bukan hasil** dan digantikan v2.
+- Wheel resmi `laya-0.7.0-py3-none-any.whl` yang diunduh dari PyPI sebelum
+  penghapusan (1.956.120 byte, sha256
+  `628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7`)
+  dipreservasi sebagai dataset Kaggle privat
+  `muhammadyusufsintara/next-laya-laya-wheel` (berisi wheel + `checksums.sha256`).
+- A2 v3 dan JEV v2 memasang `laya 0.7.0` dari wheel tersebut di
+  `/kaggle/input` dengan verifikasi SHA-256 eksak `628fd1ff…`; gagal loud bila
+  file wheel tidak tepat satu atau hash berbeda. Versi pin tetap `0.7.0`;
+  `laya 0.7.1` tidak dipakai. Untuk A2 tetap `pip install --no-deps` + daftar
+  paket yang sama (`transformers==5.20.2`, `pyarrow`, `scikit-learn`,
+  `safetensors`, `huggingface_hub`, `tqdm`). Untuk JEV, `pip install` dari path
+  wheel mempertahankan resolusi dependensi yang sama seperti `laya==0.7.0`
+  sebelumnya (kit dipasang lebih dulu dengan `-e [transformers,rebuild]`).
+- Dataset `next-laya-laya-wheel` ditambahkan ke `dataset_sources` kernel A2
+  dan JEV. Tidak ada perubahan pada data, model, resep, seed (`20261224`),
+  hiperparameter, endpoint, aturan 2×T4, atau batas klaim. Tidak ada hasil
+  yang dilihat sebelum amendemen ini ditulis.
+- Artefak berubah: notebook 06 sha256
+  `c0298931d6b11996f962c69c2f0d6a65e52ff5fb2b771a0be22237b19b03ad89`,
+  notebook 08 sha256
+  `10770076dcccc9406a82579d5791cfb4a28cfc897fddf854271b2290862a93d2`,
+  `scripts/build_jev_kaggle_notebook.py` sha256
+  `dde62839c1dd6f51501439ba90a380428e928be677906ba96e6fc2a04769a56f`.
+  Adapter `scripts/jev_next_laya_engine.py` (sha256 `f5efc6aa…`) dan helper
+  `scripts/jev_kaggle_two_gpu.py` (sha256 `d8752cad…`) tidak berubah.
+
+
+## 12. Amendemen pra-run — perbaikan import `decision_index` di JEV (JEV v3)
+
+Tanggal: 2026-12-29 (UTC). Status: **dikunci sebelum hasil JEV apa pun ada**;
+seluruh teks beku di atas (termasuk §11) tidak diubah.
+
+- JEV v2 (kernel `muhammadyusufsintara/next-laya-jev-decision-index` versi 2,
+  notebook 08 sha256 `10770076…`) berstatus ERROR sekitar 30 dtk setelah mulai,
+  pada sel instalasi (`In [2]`): setelah kit terpin `25c6ec7b…` berhasil
+  dipasang editable (`decision-index==0.3` terlihat via metadata) dan wheel
+  resmi `laya 0.7.0` terpasang dengan verifikasi SHA-256 `628fd1ff…`,
+  `import decision_index` gagal dengan
+  `ModuleNotFoundError: No module named 'decision_index'`. Tidak ada data,
+  model, HLE, atau evaluasi yang dimuat; v2 **bukan hasil**.
+- Akar masalah: sel awal notebook memasukkan `KIT_DIR`
+  (`/tmp/jev-decision-index-work/decision-index`) ke `sys.path` sebelum
+  direktori itu ada (clone baru terjadi di sel instalasi). CPython menyimpan
+  `None` di `sys.path_importer_cache` untuk entri path yang tidak ada; setelah
+  clone/instalasi di proses yang sama, impor tetap gagal. Direproduksi lokal
+  dan diperbaiki dengan membersihkan cache importer untuk `KIT_DIR`/`ROOT`,
+  memastikan `KIT_DIR` ada di `sys.path`, dan `importlib.invalidate_caches()`
+  sebelum `import decision_index`.
+- Tidak ada perubahan pada commit pin kit, data, model, resep, seed, scorer,
+  aturan 2×T4, maupun batas klaim. JEV v3 akan di-push dengan notebook 08
+  yang diperbaiki; JEV v2 tidak menghasilkan skor/artefak.
+- Artefak berubah: `scripts/build_jev_kaggle_notebook.py` sha256
+  `6c222b47e487722683701f7e773afbbd7ef3f4c1b1a921fbbeffda743a21a4bb`,
+  notebook 08 sha256
+  `be5b6d2f849fe568f68ef8de45bcbf3a1833225c92a6ff1344048f723f63d575`.
+  Notebook 06 (`c0298931…`), adapter `jev_next_laya_engine.py` (`f5efc6aa…`),
+  dan helper `jev_kaggle_two_gpu.py` (`d8752cad…`) tidak berubah.
+
+
+## 13. Amendemen pra-run — pin kit JEV ke commit v0.3 untuk rebuild byte-identik (JEV v4)
+
+Tanggal: 2026-12-29 (UTC). Status: **dikunci sebelum hasil JEV apa pun ada**;
+seluruh teks beku di atas (termasuk §11 dan §12) tidak diubah.
+
+- **Ruang lingkup.** Amendemen ini hanya mengganti pin commit kit Decision
+  Index untuk rebuild/run JEV pada §9.1/§9.5 dari
+  `25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d` menjadi
+  `9eb2dbe2a358004c8782c66e40a83ac07b953fec` (merge v0.3, 2026-10-07). Semua
+  batasan §9 lain dan §11–§12 tetap berlaku. A2 v3 tidak disentuh; notebook 07
+  tetap historis sesuai §9.5. Tidak ada perubahan pada adapter, helper,
+  aturan no-truncation, scoring/metrik, model/data/seed, aturan 2×T4,
+  larangan `--upload`/`--fresh`/papan peringkat/suite privat, batas klaim
+  eksploratif, maupun pembatasan ke public suite 0.3 saja.
+- **Kegagalan JEV v3 (bukan hasil).** JEV v3 (notebook 08 sha `be5b6d2f…`)
+  berstatus ERROR pada sel rebuild (`In [7]`): kit `suite rebuild --edition
+  0.3` membangun release-v1 dengan jumlah identik (`requests=132422`,
+  `selected_cases=117764`, `fields=775202`), tetapi
+  `selected_rows_sha256=7068220a389197f8ee5076b388cfafd5b15fead0a8119e0234d84a5d5b6ca310`
+  ≠ expected
+  `288d37207a9581187bdf83eada1983aa63de6fc50b0108e2badb229547a57f99`
+  (`byte_identical=false`). Kit melewati cut release-v2 dan GSM8K v3
+  (`release_v2_skipped`, `gsm8k_v3_skipped`) sehingga guard notebook gagal
+  loud; added-rows tetap byte-identik (`7429f3c9…`). Tidak ada data, model,
+  HLE, atau evaluasi yang dimuat; v3 **bukan hasil**. JEV v1–v3 seluruhnya
+  kegagalan infrastruktur; JEV v4 adalah run pertama yang layak dinilai.
+- **Akar masalah dan pin baru.** Commit upstream
+  `2d7791c56b3eb98e4940efc056fba28032cad54e` (PR #165, 2026-10-14) mengubah
+  builder SGD setelah suite dibekukan; isu upstream #274 (masih terbuka)
+  melaporkan kegagalan rebuild byte-identik yang sama. Bukti lokal: build
+  `--only 10` pada `25c6ec7b…` menghasilkan sha normalized SGD
+  `e57d11fd…` ≠ manifest `8496e556…`; pada `9eb2dbe2a358…` (sebelum
+  `2d7791c`) menghasilkan
+  `8496e556c48913d80bfff6e686585bcd7c49fc1b26fab28b4fe5c6a69f97a6e3` sesuai
+  manifest. Diff `9eb2dbe..25c6ec7` tidak mengubah builder suite lain, scorer,
+  runner, io, maupun editions (hanya baris SGD, tambahan vision/CLI, dan
+  signature `RandomEngine`); adapter `__call__(state, questions)` kompatibel.
+  Guard rebuild ketat tidak diubah; JEV v4 gagal loud bila masih tidak cocok.
+  Dataset suite resmi di HF tidak dapat diakses publik (401/404), sehingga
+  rebuild dengan commit pre-fix adalah satu-satunya jalur yang mereproduksi
+  byte suite beku; mirror pihak ketiga yang tidak byte-identik ditolak.
+- **Komitmen pengungkapan cacat suite beku.** Baris SGD suite 0.3 beku
+  mengandung cacat historis aliasing: `state.history` pada
+  `SGD-service-given-intent` memuat turn masa depan, bertentangan dengan
+  prompt baris yang melarang memakai future turns. Pin `9eb2dbe…` sengaja
+  mereproduksi byte suite beku tersebut; tidak ada baris, scoring, atau metrik
+  yang diubah. Laporan akhir wajib mengungkapkan ini secara menonjol:
+  paragraf/catatan kaki langsung di samping hasil/tabel JEV dan di bagian
+  Limitations/data-integrity; bila abstrak/ringkasan eksekutif menyebut skor
+  atau peringkat JEV, tambahkan satu kalimat di sana; bila hasil per-benchmark
+  ditampilkan, tandai `SGD-service-given-intent` dengan `†` dan catatan kaki.
+  Hasil dilaporkan hanya **as-scored pada suite beku**; bukan estimasi
+  clean-suite, bukan klaim SOTA/keunggulan suite bersih, dan hanya
+  sebanding dengan run lain pada suite beku yang sama.
+- **Artefak dan kuota.** `scripts/build_jev_kaggle_notebook.py` sha256
+  `7d6532f4ae8af724156fcb1f34c10a135990f955c744af9c5b2c16f83e70785a`,
+  notebook 08 sha256
+  `697563200983e081780b3f010c184a89b1c4a3974a011c6d82cb377cf51bf098`;
+  adapter `scripts/jev_next_laya_engine.py` (`f5efc6aa…`) dan helper
+  `scripts/jev_kaggle_two_gpu.py` (`d8752cad…`) tidak berubah. Sebelum push
+  JEV v4 kuota Kaggle 6.07 jam terpakai / 23.93 jam tersisa (10:15 UTC; reset
+  2027-01-02); JEV v4 memakai satu percobaan kuota lagi. Status dan kuota
+  sebelum/sesudah push dicatat di `docs/07-phase2-results.md` dan
+  `docs/kaggle-links.md`; selama JEV v4 belum selesai tidak ada angka JEV yang
+  dilaporkan. Review Oracle pra-push: APPROVE pin `9eb2dbe…` + amendemen §13
+  (tolak patch lokal pada `25c6ec7`).
+
+
+## 14. Amendemen pasca-review — koreksi bug label-order evaluasi A1/A2 (erratum)
+
+Tanggal: 2026-12-29. Status: **erratum pasca-run / pasca-review Oracle Gate 2**;
+seluruh teks beku di atas (§1–§13) tidak diubah (prefix sha256
+`7e82fd35d3e5d654084544de3e32e69959f4cb09225cbd8159e23a6da81635e2` utuh).
+Amendemen ini tidak mengubah protokol, data, model, resep, seed, aturan 2×T4,
+maupun batas klaim; ia mencatat koreksi deterministik atas agregasi metrik
+evaluasi A1/A2 yang salah sebelum review.
+
+- **Temuan.** Review Oracle Gate 2 memblokir A1/A2 karena bug urutan label pada
+  `scripts/laya_decisionbank_donor.py::_eval_record`: `correct` dan `p_gold`
+  memakai indeks `label` opsi dataset, padahal target internal Laya untuk
+  `noul` berurutan `false/true` sedangkan opsi dataset berurutan
+  `true/false` (`build_items`/`db_to_laya`). Referensi notebook 02
+  (`prob_stats`) memakai `gold = argmax(target)`, `p_gold = sum(p * target)`,
+  `correct = (pred == gold)`. Akibatnya `correct`, `p_gold`, `accuracy`,
+  `ECE`, dan `brier_top1` salah untuk baris `noul`; `loss`, `brier`
+  multikelas, `mean_confidence`, `truncated`, dan semua probabilitas tersimpan
+  tidak terpengaruh. Run GPU A1/A2 (2×T4, training, reload-gate, alignment,
+  rank proof) tetap valid; hanya agregasi evaluasi yang perlu dikoreksi.
+  Ditemukan juga cacat ringkasan A1: `arm2_truncated_ref_n` dev tertulis 0,
+  padahal manifest alignment menunjukkan 3013 (19.288%).
+- **Koreksi deterministik (tanpa run GPU ulang).** Artefak pra-koreksi
+  diarsipkan di `results-summary/v4-laya-donor-decisionbank/_archive_pre_label_fix/`
+  (53 file, termasuk `a1-zs/`, `a2-ft/`, `stats/`, `a1-zs-summary.*`).
+  `_eval_record` diperbaiki ke semantik referensi (`gold_internal =
+  argmax(target)`, `p_gold = sum(p*target)`, `correct = pred == gold`) dan
+  selftest ditambah; `verify-eval` memeriksa `gold_internal`, `correct`, dan
+  `p_gold` terhadap target. Skrip
+  `scripts/recompute_laya_decisionbank_eval.py` (sha256
+  `de4a011d113b9fa554441e6867d2515f1dff8abf846d0cda6c8a7c6d11d0fdf7`)
+  merekonstruksi target dari baris DecisionBank terpilih yang shard-nya
+  terverifikasi SHA256 terhadap `SHA256SUMS` (37.020 baris dev/test), lalu
+  menulis ulang `pred_rows_{dev,test}.jsonl.gz`, `metrics.csv/json`,
+  `eval-summary-{zs,after}.json`, `verify-eval-{zs,after}.json`,
+  `manifest.json`, dan `a1-zs-summary.json/.md`. Validasi: 37.020/37.020
+  baris cocok; seluruh `loss` tersimpan cocok dengan target rekonstruksi
+  (selisih maksimum 0.0); seluruh 12.311 baris `noul` dev/test berurutan opsi
+  `(True, False)` dengan `gold = 1 - label`; seluruh 21.399 baris test
+  `pred == argmax(target)` cocok dengan `correct_after_raw` arm2-FT
+  (0 mismatch); selftest PASS termasuk dua uji baru. `scripts/laya_decisionbank_donor.py`
+  sha256 `694f266f73f10af49ef14858f3e3b7c5d8d2e94ae38fa4d5974ce64e95382349`;
+  `analyze` CPU dijalankan ulang dari pred rows terkoreksi. Log mentah
+  `eval-zs.log`, `eval-after.log`, `kernel.log` tetap berisi baris metrik
+  pra-koreksi sebagai jejak audit; angka resmi ada di metrics/eval-summary/
+  manifest/`stats/`.
+- **Angka terkoreksi.** A1 dev/test akurasi 0.4987/0.4906, ECE
+  0.1893/0.1892; A2 (Laya-FT) dev/test akurasi 0.6723/0.8026, ECE
+  0.0834/0.0345; arm2-FT 0.6374/0.7646. Endpoint primer
+  `arm2-FT − Laya-FT` test: Δ **−3.7946 pp**, CI95 paired bootstrap 4.000
+  seed `20261228` **[−4.3274, −3.2711] pp**, `b_arm2_only=1.260`,
+  `c_laya_only=2.072`, `p_exact=2.8491e-45`. Arah berbalik: Laya-FT/A2
+  signifikan lebih akurat daripada arm2-FT secara keseluruhan test. arm2-FT
+  tetap unggul signifikan pada qtype `score` (+3.11 pp), family `imdb`
+  (+2.05), `j11_llm_router` (+2.52), `prosocial_safety` (+3.68); Laya-FT
+  unggul signifikan pada qtype `choice` (−3.87), `noul` (−10.06), family
+  `boolq` (−28.46), `helpsteer3_pref` (−4.44), `mnli` (−21.97);
+  `rules_boolean` −0.29 pp tidak signifikan (p=0.263). Replikasi dev tetap
+  `unavailable_no_arm2_dev_per_row`; deskriptif A2 dev 0.6723 vs arm2-FT
+  skalar 0.6374 (A2 +3.49 pp, tidak berpasangan). Sensitivitas cluster
+  `group_id` (19.176 klaster, 0 missing, fallback tidak dipakai) Δ −3.7946 pp,
+  CI [−4.3542, −3.2495], `p_perm=4.99975e-05`; complete-case truncation
+  n=14.099 Δ −5.9153 pp, p=4.0529e-65. A1 vs arm2-FT deskriptif test
+  +27.40 pp (arm2 16.362 vs A1 10.499 benar), dev +13.87 pp; A1 vs A2
+  deskriptif test +31.19 pp, dev +17.36 pp. Klaim "arm2-FT lebih akurat
+  daripada Laya-FT" pra-koreksi **tidak sah** dan digantikan angka ini.
+- **Artefak & hash terkoreksi.** `a1-zs-summary.md` sha256
+  `9f114075538e1f486b503f53d8e7fd1fcfa63e749c97c3dcb7897d7337afd0a8`;
+  `a1-zs-summary.json` sha256
+  `9eca38a660a80ffbd50b510bcb9ae35d5d663c2f4eebed05201895ec257a63fd`;
+  `a1-zs/manifest.json` `03c76745555000ad1c70de28280c42cfc59be326fad5481b4c2dd811dd9b0533`;
+  `a2-ft/manifest.json` `908bc721ce3f008a577d8430b3cdfbe07583481b2ef441cc2dce2df28ce35b3c`;
+  `stats/summary.md` `9d3e25ee0939acef565c62e48d83c9aa5efe528e5f86db2d482ac294495cf264`;
+  `stats/analysis-summary.json` `99807ff28ed1cb64f7db40e507c5976f5f42c6b2aba5e5f1558b74bb9063c1eb`;
+  `stats/primary_endpoint.csv` `bc33a6a7c7f1da6b8b15aba4ac00187b90e47a11aa22ad8e96678782be108520`;
+  `stats/secondary_slices.csv` `bdc3aebbb701d563c9ab88b8109ec50dd8895de48356ef94cc11f02ae52bb2a9`;
+  `stats/cluster_sensitivity.csv` `5c5bcc730998eb73217700279784ae11d0ddc916d51def8745f19c59d5c71f67`;
+  `stats/truncation_sensitivity.csv` `8751748ab8da6b2d3a61d78e9d846c959c723e611ff9291b1b8ebf41f845db46`;
+  `stats/dev_replication.csv` `a4d40a59177f4da9bad9ffa96098f4b1d1e9ecca9c78bf46bc5c56c350f5e57e`;
+  `stats/a1_descriptive.csv` `64d184b42f61f28e096a6cf45ac9a4b3959d784f4a9252dc1b607c2ab1417aa0`.
+  Dokumen hasil (`docs/07`, `README.md`, `huggingface/README.md`,
+  `docs/kaggle-links.md`) diperbarui dengan angka terkoreksi; README HF
+  diunggah ulang setelah koreksi. Review Oracle Gate 2 diulang setelah
+  koreksi.
+
+
+## 15. Amendemen pasca-Phase 2 — catatan rilis/reproduksi (Phase 3)
+
+Tanggal: 2026-12-29. Status: **catatan rilis/reproduksi pasca-Phase 2**;
+seluruh teks beku di atas (§1–§14) tidak diubah (prefix sha256
+`4169fe58c3511ddab10c0286e2e79c88d98e3a53d4b4215fd6fbf0017849f57e` utuh,
+diverifikasi byte-wise). Amendemen ini tidak mengubah protokol, hasil, maupun
+batas klaim; ia mencatat lokasi artefak, alat reproduksi, dan status lisensi
+saat rilis.
+
+- **Direktori keluaran aktual Phase 2.** `results-summary/v4-fresh-ft/`
+  (`v3/`, `runs/`, `stats/`, arsip `v2/`), `results-summary/v4-laya-donor-decisionbank/`
+  (`a1-zs/`, `a2-ft/`, `stats/`, arsip `_archive_pre_label_fix/`), dan
+  `results-summary/v5-jev-decision-index/`; laporan `docs/07-phase2-results.md`.
+- **Skrip & lingkungan.** Statistik/analisis: `scripts/stat_fresh_compare.py`,
+  `scripts/stat_robustness.py`, `scripts/stat_phase2_fresh_ft.py`,
+  `scripts/laya_decisionbank_donor.py`, `scripts/recompute_laya_decisionbank_eval.py`.
+  JEV: `scripts/jev_next_laya_engine.py`, `scripts/jev_kaggle_two_gpu.py`,
+  `scripts/build_jev_kaggle_notebook.py` (+ `scripts/build_jev_colab_notebook.py`),
+  test `scripts/test_jev_*.py`. Pin lingkungan: `requirements-kaggle.txt`,
+  `requirements-analysis.txt`, `environments/kaggle-run-versions.json`
+  (`laya 0.7.0` dari wheel resmi sha256 `628fd1ff…`; `torch 2.11.0+cu130` dari
+  image Kaggle, jangan `pip install torch`).
+- **Integritas & CI.** `MANIFEST.sha256` + `MANIFEST.json` (generator
+  `scripts/build_manifest_sha256.py`), verifikasi `scripts/check_release.sh`,
+  unit test CPU `tests/`, CI `.github/workflows/checks.yml`; cakupan/eksklusi
+  dan cara verifikasi ada di README bagian "Verifikasi artefak".
+- **Lisensi.** `NOTICE.md` ditambahkan (bukan lisensi; tidak ada `LICENSE`
+  root). Status DecisionBank campuran/unknown/non-komersial dan "Do not use
+  this data commercially" tetap belum terselesaikan; tidak ada clearance
+  redistribusi bobot turunan. Bobot publik HF (`keinan21/next-laya`) atas
+  arahan pengguna (2026-12-28) dengan risiko tercatat; bukan clearance.
+- **HF.** README HF diperbarui dengan hasil Phase 2 terkoreksi dan diunggah
+  ulang (commit `39c5e580…`; sha256 README terkoreksi `e23ad9ab…`). README HF
+  lokal kemudian diedit lagi (baris arahan pengguna + tautan `NOTICE.md` repo)
+  dan akan diunggah ulang; cocokkan sha256 remote == lokal secara manual
+  (butuh network/token; lihat README).
+- **Verifikasi prefix.** Append §15 dilakukan hanya setelah verifikasi
+  `new_bytes[:len(old)] == old` dan prefix sha256
+  `4169fe58c3511ddab10c0286e2e79c88d98e3a53d4b4215fd6fbf0017849f57e`; sha256
+  file baru dan jumlah baris dilaporkan di ringkasan rilis.
+
+
+## 16. Catatan rilis lanjutan — unggah ulang README HF dan koreksi hash `docs/07`
+
+Tanggal: 2026-12-29. Status: **catatan rilis**; seluruh byte §1–§15 di atas
+tidak diubah (prefix sha256
+`cac4cc2ad4488be1b02567260cb16d65fdb00c0c34b04227de29ce0e4756d53f` utuh,
+diverifikasi byte-wise).
+
+- **README HF.** `huggingface/README.md` (sha256
+  `41619d93045649c8eb43ded22035a93a0c9e956d797834f8fe3f461c0c8563c3`, 28.893
+  byte) sudah diunggah ulang ke `keinan21/next-laya` (commit
+  `56ca38ed5166c4b5793a1fd1ff40195d989fac40`); sha256 remote == lokal
+  terverifikasi. Pernyataan unggah atas arahan pengguna tanpa clearance
+  lisensi dan tautan `NOTICE.md` repo tercantum di kartu; status lisensi tetap
+  belum terselesaikan.
+- **Koreksi hash `docs/07`.** Kutipan hash helper `scripts/jev_kaggle_two_gpu.py`
+  di `docs/07-phase2-results.md` sebelumnya salah ketik 63 hex
+  (`d8752cad40…`); dikoreksi menjadi 64 hex
+  `d8752cadb40b2fdae540db64056a712b27f7c64c506de9d7725e889c520406b8` sesuai
+  file aktual. Nilai hasil/klaim tidak berubah; sha256 `docs/07-phase2-results.md`
+  menjadi `1747d0f69ccf391b30a8cddd59eaa0791442d494e8007451f87349eb968de308`.
+  `tests/test_release_contract.py` dan `MANIFEST.sha256`/`MANIFEST.json`
+  diperbarui mengikuti sha baru ini.
+
+
+## 17. Koreksi higiene rilis — Oracle Gate 3 B1 (raw per-row/tarball bukan ledger)
+
+Tanggal: 2026-12-29. Status: **catatan rilis** (append-only); seluruh byte
+§1–§16 di atas tidak diubah (prefix sha256
+`e025c9e4312341e217a7e348dba99598a6326682eac1b44b8656513da057b4fe` utuh,
+diverifikasi byte-wise).
+
+- **B1 — file mentah dikecualikan dari ledger.** `MANIFEST.sha256` sebelumnya
+  memuat 14 file mentah/arsip duplikat: `pred_rows_{dev,test}.jsonl.gz` di
+  `results-summary/v4-laya-donor-decisionbank/{a1-zs,a2-ft,_archive_pre_label_fix/{a1-zs,a2-ft}}/`
+  (8 file), `results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/full/results.jsonl.gz`,
+  `sample20/results.jsonl`, `smoke/results.jsonl`, `smoke/smoke.jsonl`, serta
+  `next-laya-jev-decision-index-return.tar.gz` dan sidecar `.tar.gz.sha256`-nya.
+  File-file itu lokal/gitignored, bukan artefak ledger rilis; angka dan klaim
+  Phase 2 tidak berubah. Generator kini mengecualikan, hanya di bawah
+  `results-summary/`: `*.jsonl`, `*.jsonl.gz`, `*.tar.gz`, `*.tgz`, dan
+  `*.tar.gz.sha256` (plain `*.gz` lain tidak dikecualikan; `*.zip`,
+  `*.safetensors`, `*.pt`, `*.pyc`, `data/manifests/*.jsonl` tetap). Pola yang
+  sama ditambahkan ke `.gitignore` (`results-summary/**/...`).
+- **`.gitignore` diattestasi.** `.gitignore` masuk `EXPLICIT_FILES` dan ledger
+  `MANIFEST.sha256`/`MANIFEST.json` agar konfigurasi rilis ter-track ikut
+  terverifikasi; `README.md` bagian "Isi folder"/"Verifikasi artefak" dan
+  `docs/07-phase2-results.md` §4/§6 mengklarifikasi zip FT v3, prediksi mentah
+  per baris, tarball/sidecar JEV, serta sample20/smoke jsonl sebagai artefak
+  audit lokal, bukan file committed/ledger. `docs/07` sha256 baru
+  `23f13a256b4ff41c22a0adc4f53f7477b2448b3f73378b00ddb8f898c3c7267c`
+  (pin di `tests/test_release_contract.py` diperbarui); semua angka/hash hasil
+  lain tidak berubah.
+- **Verifikasi.** Ledger dibangun ulang (366 → 353 entri; 14 raw dihapus,
+  `.gitignore` ditambah), `--check` dan `sha256sum -c` PASS, test rilis
+  mencakup pola raw dan `.gitignore`. Ledger commit final (B2) masih menunggu
+  commit atas persetujuan pengguna; catatan ini tidak mengubah §1–§16.
+  Sha256 file `docs/06` pasca-§17 dan jumlah barisnya dilaporkan di ringkasan rilis.

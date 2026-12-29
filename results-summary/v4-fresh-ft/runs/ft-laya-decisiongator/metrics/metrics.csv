@@ -1,0 +1,5 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+laya-ft-decisiongator,ft,decisiongator,test,yes_no,480,480,0,480,0,0,0,0.670833,0.738606,0.183645,0.479243,0.239621,0.834332
+laya-ft-decisiongator,ft,decisiongator,test,choices,80,80,0,80,0,0,0,0.612500,1.218999,0.227934,0.630633,0.282273,0.797302
+laya-ft-decisiongator,ft,decisiongator,validation,yes_no,352,352,0,352,0,0,0,0.704545,0.678499,0.142912,0.421047,0.210524,0.847458
+laya-ft-decisiongator,ft,decisiongator,validation,choices,34,34,0,34,0,0,0,0.617647,1.154033,0.175516,0.550506,0.244410,0.709061

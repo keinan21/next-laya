@@ -1,0 +1,10 @@
+dataset,split,task,n,acc_arm2_ft,acc_arm2_transfer,delta_pp,note
+decisiongator,test,yes_no,480,0.743750,0.679167,6.458300,descriptive_only
+decisiongator,test,choices,80,0.725000,0.637500,8.750000,descriptive_only
+decisiongator,validation,yes_no,352,0.772727,0.701705,7.102227,descriptive_only
+decisiongator,validation,choices,34,0.617647,0.558824,5.882306,descriptive_only
+tamarillo_routing,phi4_ood_test,routing,334,0.982036,0.494012,48.802393,descriptive_only
+tamarillo_routing,val,routing,414,1.000000,0.512077,48.792300,descriptive_only
+tamarillo_refusal,synth_stress_test,refusal,534,1.000000,0.668539,33.146100,descriptive_only
+tamarillo_refusal,phi4_disclaimer_stress,refusal,252,0.742063,0.845238,-10.317451,descriptive_only
+tamarillo_refusal,synth_val,refusal,173,1.000000,0.572254,42.774600,descriptive_only

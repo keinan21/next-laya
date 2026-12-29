@@ -1,0 +1,251 @@
+{
+  "attempted": true,
+  "splits_built": [
+    "train",
+    "dev",
+    "test"
+  ],
+  "columns": [
+    "id",
+    "family",
+    "part",
+    "qtype",
+    "soft_target",
+    "k",
+    "gold_label"
+  ],
+  "test": {
+    "status": "PASS",
+    "rows": 21399,
+    "unique_ids": 21399,
+    "columns_checked": [
+      "id",
+      "family",
+      "part",
+      "qtype",
+      "soft_target",
+      "k",
+      "gold_label"
+    ],
+    "arm2_reference_has_state_tokens": true,
+    "arm2_reference_truncated_total": 7107,
+    "test_id_order_sha256": "cfcabaf112d09d6d545b07ef217e31afe793aec02d2f4572e2e7a8328df66fd8"
+  },
+  "dev": {
+    "status": "PASS",
+    "rows": 15621,
+    "unique_ids": 15621,
+    "qtype_counts": {
+      "choice": 4764,
+      "score": 4887,
+      "noul": 5970
+    },
+    "family_counts": {
+      "commands": 2094,
+      "helpsteer2": 2094,
+      "j11_fairness": 3474,
+      "qnli": 2094,
+      "rte": 1677,
+      "sst2": 2094,
+      "stsb": 2094
+    },
+    "id_label_order_sha256": "a2602c02bb54a5c5b2776fc05be7ae9b5cbf45ac70a86e57df7a8895f54206f7",
+    "arm2_dev_trunc_reference": {
+      "total": 3013,
+      "choice": 813,
+      "score": 1514,
+      "noul": 686
+    },
+    "note": "no arm2 per-row dev artifact; deterministic shared code path + test match + exact counts"
+  },
+  "group_stats": {
+    "train": {
+      "n_rows": 213777,
+      "n_clusters": 188603,
+      "n_singleton_clusters": 170037,
+      "max_cluster_size": 58,
+      "size_histogram": {
+        "1": 170037,
+        "2": 15514,
+        "3": 1637,
+        "4": 642,
+        "5": 405,
+        "6": 155,
+        "7": 74,
+        "8": 46,
+        "9": 23,
+        "10": 15,
+        "11": 8,
+        "12": 8,
+        "13": 9,
+        "14": 6,
+        "15": 2,
+        "16": 4,
+        "17": 3,
+        "18": 1,
+        "19": 2,
+        "20": 1,
+        "22": 1,
+        "25": 1,
+        "27": 1,
+        "28": 1,
+        "29": 1,
+        "39": 1,
+        "46": 1,
+        "47": 1,
+        "50": 1,
+        "58": 2
+      },
+      "group_id_nonempty_all": true
+    },
+    "dev": {
+      "n_rows": 15621,
+      "n_clusters": 12050,
+      "n_singleton_clusters": 9526,
+      "max_cluster_size": 28,
+      "size_histogram": {
+        "1": 9526,
+        "2": 2000,
+        "3": 356,
+        "4": 65,
+        "5": 44,
+        "6": 22,
+        "7": 8,
+        "8": 6,
+        "9": 4,
+        "10": 6,
+        "11": 1,
+        "12": 1,
+        "14": 4,
+        "16": 3,
+        "17": 1,
+        "18": 1,
+        "25": 1,
+        "28": 1
+      },
+      "group_id_nonempty_all": true
+    },
+    "test": {
+      "n_rows": 21399,
+      "n_clusters": 19176,
+      "n_singleton_clusters": 17792,
+      "max_cluster_size": 12,
+      "size_histogram": {
+        "1": 17792,
+        "2": 953,
+        "3": 202,
+        "4": 135,
+        "5": 49,
+        "6": 24,
+        "7": 11,
+        "8": 5,
+        "9": 3,
+        "10": 1,
+        "12": 1
+      },
+      "group_id_nonempty_all": true
+    }
+  },
+  "laya_truncation": {
+    "train": {
+      "choice": {
+        "n": 137647,
+        "truncated": 15963
+      },
+      "score": {
+        "n": 24295,
+        "truncated": 10677
+      },
+      "noul": {
+        "n": 51835,
+        "truncated": 6580
+      },
+      "total": {
+        "n": 213777,
+        "truncated": 33220,
+        "truncated_pct": 15.54
+      }
+    },
+    "dev": {
+      "choice": {
+        "n": 4764,
+        "truncated": 832
+      },
+      "score": {
+        "n": 4887,
+        "truncated": 1527
+      },
+      "noul": {
+        "n": 5970,
+        "truncated": 702
+      },
+      "total": {
+        "n": 15621,
+        "truncated": 3061,
+        "truncated_pct": 19.6
+      }
+    },
+    "test": {
+      "choice": {
+        "n": 9198,
+        "truncated": 2359
+      },
+      "score": {
+        "n": 5860,
+        "truncated": 3112
+      },
+      "noul": {
+        "n": 6341,
+        "truncated": 1769
+      },
+      "total": {
+        "n": 21399,
+        "truncated": 7240,
+        "truncated_pct": 33.83
+      }
+    }
+  },
+  "train": {
+    "status": "PASS",
+    "rows": 213777,
+    "unique_ids": 213777,
+    "qtype_counts": {
+      "choice": 137647,
+      "score": 24295,
+      "noul": 51835
+    },
+    "family_count": 83,
+    "id_order_sha256": "68c564f336f1a66a3acdecd3497235b5a84694b86bf272d675f6b8d8740de733",
+    "ddp_dropped_tail_index": 213776,
+    "ddp_dropped_tail_id": "j11g-usecase-8e93cda337",
+    "n_trim": 213776,
+    "n_per_rank": 106888
+  },
+  "skips": {
+    "train": {},
+    "dev": {},
+    "test": {}
+  },
+  "alignment_status": "PASS",
+  "reference_checks": {
+    "manifest_baris_item": {
+      "train": 213777,
+      "dev": 15621,
+      "test": 21399
+    },
+    "dev_trunc_arm2_reference": {
+      "total": 3013,
+      "choice": 813,
+      "score": 1514,
+      "noul": 686
+    },
+    "files": {
+      "test_csv": "/kaggle/input/next-laya-laya-donor-input/ref/test-per-baris.dat",
+      "manifest.json": "/kaggle/input/next-laya-laya-donor-input/ref/manifest.json",
+      "data-audit.json": "/kaggle/input/next-laya-laya-donor-input/ref/data-audit.json",
+      "split-families.json": "/kaggle/input/next-laya-laya-donor-input/ref/split-families.json",
+      "data-siap.csv": "/kaggle/input/next-laya-laya-donor-input/ref/data-siap.csv",
+      "metrik.csv": "/kaggle/input/next-laya-laya-donor-input/ref/metrik.csv"
+    }
+  }
+}

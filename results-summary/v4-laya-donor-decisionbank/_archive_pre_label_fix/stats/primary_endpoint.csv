@@ -1,0 +1,2 @@
+n,acc_a,acc_b,delta_pp,b_a_only,c_b_only,p_exact,ci_low_pp,ci_high_pp,comparison,split,dataset,revision,n_test,b_arm2_only,c_laya_only,mcnemar,bootstrap,multiplicity
+21399,0.7646151689331278,0.5811019206504977,18.351324828263003,5578,1651,0.0,17.598953222113177,19.070984625449793,arm2-FT minus Laya-FT,test,jgeuter/DecisionBank,fbeee67758966fe78bfb008b28fc771924c0bc71,21399,5578,1651,exact two-sided paired McNemar (scipy binomtest; p=1 if b+c==0),paired row bootstrap 4000 resamples seed 20261228 percentile 2.5/97.5,none for primary (single comparison)

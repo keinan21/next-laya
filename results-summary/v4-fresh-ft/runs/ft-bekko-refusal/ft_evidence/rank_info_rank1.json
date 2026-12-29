@@ -1,0 +1,45 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "device_index": 1,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 1923.8,
+  "peak_reserved_mb": 2283.8,
+  "model": "bekko",
+  "ft": {
+    "model": "bekko",
+    "seed": 20261224,
+    "train_groups": 4106,
+    "skipped_rows": 0,
+    "per_rank": 2053,
+    "dropped_tail": 0,
+    "epochs": 2,
+    "effective_batch": 64,
+    "micro": 4,
+    "accum": 8,
+    "enc_lr": 1e-05,
+    "head_lr": 0.0001,
+    "grad_sync": "manual allreduce (dict-input forward; DDP-equivalent for AdamW)",
+    "history": [
+      {
+        "epoch": 1,
+        "mean_loss": 0.1086,
+        "seconds": 83.1,
+        "steps_per_rank": 514
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.0,
+        "seconds": 81.3,
+        "steps_per_rank": 514
+      }
+    ]
+  },
+  "seed": 20261224,
+  "wall_seconds": 180.0,
+  "train_files": [
+    "tamarillo_refusal__synth_train__refusal.jsonl"
+  ]
+}

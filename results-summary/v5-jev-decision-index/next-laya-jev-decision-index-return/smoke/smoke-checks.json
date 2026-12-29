@@ -1,0 +1,18 @@
+{
+  "rows": 3,
+  "ok": 2,
+  "unsupported": 1,
+  "unsupported_reason": "q1: state_truncated: state tokens=700, used=492, dropped=208, truncated=True, expected=700",
+  "resume_idempotent": true,
+  "validate_ok": true,
+  "raw_json_safe": true,
+  "two_rank_verified": true,
+  "device_indices": [
+    0,
+    1
+  ],
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ]
+}

@@ -12,3 +12,15 @@ findings.md
 progress.md
 # manifest fresh turunan: dibangun ulang oleh scripts/build_manifests.py
 data/manifests/*.jsonl
+
+# prediksi mentah per baris, tarball duplikat, sidecar: audit lokal, bukan ledger
+results-summary/**/*.jsonl
+results-summary/**/*.jsonl.gz
+results-summary/**/*.tar.gz
+results-summary/**/*.tar.gz.sha256
+results-summary/**/*.tgz
+
+# deepwork orchestrator local state
+.slim/
+.ignore
+.pytest_cache/

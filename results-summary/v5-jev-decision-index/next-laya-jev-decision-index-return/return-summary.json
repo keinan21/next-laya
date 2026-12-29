@@ -1,0 +1,42 @@
+{
+  "generated_utc": "2026-12-29T12:53:36+00:00",
+  "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec",
+  "model": "keinan21/next-laya",
+  "model_revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+  "weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f",
+  "adapter_sha256": "f5efc6aa6a473362c15266dd67174a5eed9ee2ba17794daf0a57fa60a4548237",
+  "helper_sha256": "d8752cadb40b2fdae540db64056a712b27f7c64c506de9d7725e889c520406b8",
+  "suite_edition": "0.3",
+  "gpu_preflight": {
+    "device_count": 2,
+    "device_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "torch": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "expected_torch": "2.11.0+cu130"
+  },
+  "full_merged_exists": true,
+  "full_scores_exists": true,
+  "full_merged_verified": true,
+  "smoke_rows": 3,
+  "smoke_ok": 2,
+  "smoke_unsupported": 1,
+  "sample20_rows": 20,
+  "missing_at_packaging": [
+    "/tmp/jev-decision-index-work/runs/next-laya-smoke/proof_rank0.json",
+    "/tmp/jev-decision-index-work/runs/next-laya-smoke/proof_rank1.json",
+    "/tmp/jev-decision-index-work/runs/next-laya-0.3/deadline-partial.json",
+    "notebook 08-jev-decision-index-kaggle.ipynb (salin ke /kaggle/working/08-jev-decision-index-kaggle.ipynb sebelum packaging)"
+  ],
+  "full_scores_complete": true,
+  "full_decision_index": 1.61,
+  "full_raw_index": 18.31,
+  "full_completed": 140178,
+  "full_counts": {
+    "ok": 87640,
+    "unsupported": 52538
+  },
+  "full_index_label": "complete_public_index_not_full_score"
+}

@@ -38,7 +38,12 @@ perbandingan berpasangan per sel yang sama, bukan klaim agregat:
 | arm2-transfer vs bekko-zs | 37 | 7 | 22 |
 
 Model terbaik per sel (dari 66): arm2-transfer 33, bekko-zs 16, laya-zs 11,
-julia-zs 6.
+julia-zs 6. Hitungan ini memberi seri kepada arm2-transfer: ada 4 sel seri
+(Chris0035 `d2_dev`/`d2_heldout` T1: seri tiga arm2-transfer/laya-zs/bekko-zs;
+`d2_dev`/`d2_heldout` T6: seri dua arm2-transfer/bekko-zs). Bila semua model
+terbaik dihitung pada sel seri (any-best, tumpang tindih): arm2-transfer 33,
+bekko-zs 20, laya-zs 13, julia-zs 6. Kredit fraksional 1/k per sel seri:
+arm2-transfer 30,67, bekko-zs 17,67, laya-zs 11,67, julia-zs 6.
 
 Per dataset, arm2 vs laya (menang-kalah-seri): DecisionGator 7-1-0,
 Tamarillo routing 3-0-0, Tamarillo refusal 4-0-0, LiveQA 5-0-0,
@@ -101,8 +106,15 @@ struktural adaptive-v1, bukan skill; tetap dicatat apa adanya.
 - Suhu terpasang arm 2 hanya metrik sekunder di CSV (`transfer-secondary`);
   angka utama di laporan ini raw. Bekko memakai autocast bf16 native-nya;
   arm2/laya/julia fp16.
-- Bobot arm 2 tetap lokal/gitignored; dataset Kaggle privat. Rilis HF tetap
-  menunggu audit lisensi DecisionBank.
+- **Rilis bobot arm 2 (pasca-audit 2026-12-28):** bobot sudah diunggah
+  **publik** di https://huggingface.co/keinan21/next-laya atas arahan eksplisit
+  pengguna. Audit lisensi DecisionBank menemukan lisensi campuran/belum
+  terselesaikan (`license: other (mixed)`); tidak ada izin komersial/redistribusi
+  yang jelas. Model card dan `docs/06` §7 mencantumkan risiko ini; risiko lisensi
+  tetap belum terselesaikan. Salinan lokal `model.safetensors` telah dihapus
+  setelah verifikasi SHA-256
+  `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+  (287.471.824 byte). Dataset Kaggle tetap privat.
 
 ## Langkah berikutnya
 
@@ -112,3 +124,24 @@ struktural adaptive-v1, bukan skill; tetap dicatat apa adanya.
    domain DecisionBank.
 3. Selidiki regresi Delvix `recommended_action` dan Chris T3 sebelum klaim
    yang lebih luas.
+
+## Addendum pasca-Phase 2 (2026-12-29)
+
+Ditambahkan sebagai catatan bertanggal; badan laporan historis di atas tidak
+diubah.
+
+- **`RUN_FT` v3 complete 12/12** (v2 arsip 9/12); hasil dan 27 uji primer per
+  sel ada di `docs/07-phase2-results.md` §2 dan `results-summary/v4-fresh-ft/stats/`.
+  Tidak ada pooling lintas dataset.
+- **Baseline Laya donor A1/A2 selesai**; setelah koreksi label-order 2026-12-29
+  (`docs/06` §14, erratum), test akurasi A2/Laya-FT **0.8026** > arm2-FT
+  **0.7646** (`arm2-FT − Laya-FT` **−3,79 pp**, CI95 [−4,33, −3,27]).
+  Pernyataan "belum dijalankan"/"belum sah" di atas adalah status historis
+  saat laporan ditulis; lihat `docs/07` §3.
+- **Batasan yang digantikan hanya sebagai addendum bertanggal:** FT target dan
+  baseline Laya donor sudah dijalankan; batasan truncation, confound
+  transfer-vs-zero-shot, dan klaim per sel (tanpa pooling) tetap berlaku.
+- **Lisensi:** lihat [`NOTICE.md`](../NOTICE.md); DecisionBank "Do not use this
+  data commercially", bobot turunan belum ada clearance redistribusi; bobot
+  arm 2 publik HF atas arahan pengguna. Dataset fresh v3 tidak tercakup lisensi
+  bobot HF.

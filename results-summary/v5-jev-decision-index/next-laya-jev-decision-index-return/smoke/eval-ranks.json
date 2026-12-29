@@ -1,0 +1,116 @@
+{
+  "verified": true,
+  "verified_disjoint": true,
+  "verified_complete": true,
+  "world_size": 2,
+  "device_count": 2,
+  "ranks": [
+    0,
+    1
+  ],
+  "local_ranks": [
+    0,
+    1
+  ],
+  "device_indices": [
+    0,
+    1
+  ],
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "proofs": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "world_size": 2,
+      "device_count": 2,
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "counts": {
+        "ok": 1,
+        "unsupported": 1
+      },
+      "rows": 2,
+      "peak_allocated_mb": 604.173,
+      "peak_reserved_mb": 624.951,
+      "seconds": 12.082,
+      "results_file": "/tmp/jev-decision-index-work/runs/next-laya-smoke/rank0/results.jsonl",
+      "results_sha256": "ebac8f505b2a803993448d785e54ca4b70f92ec00222a2bd64775c99a6e76e3e",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "engine_options": {
+        "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+        "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+        "batch_size": 16,
+        "amp": true,
+        "device": "cuda:0"
+      },
+      "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "world_size": 2,
+      "device_count": 2,
+      "device_index": 1,
+      "device_name": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "counts": {
+        "ok": 1
+      },
+      "rows": 1,
+      "peak_allocated_mb": 604.173,
+      "peak_reserved_mb": 624.951,
+      "seconds": 12.304,
+      "results_file": "/tmp/jev-decision-index-work/runs/next-laya-smoke/rank1/results.jsonl",
+      "results_sha256": "e32475e9661d5330f5ac5f92a9b47971e77787b202079d4262749dc89916258c",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "engine_options": {
+        "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+        "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+        "batch_size": 16,
+        "amp": true,
+        "device": "cuda:1"
+      },
+      "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+    }
+  ],
+  "counts": {
+    "ok": 2,
+    "unsupported": 1
+  },
+  "per_rank_counts": {
+    "0": {
+      "ok": 1,
+      "unsupported": 1
+    },
+    "1": {
+      "ok": 1
+    }
+  },
+  "expected_counts": {
+    "total_rows": 3,
+    "rank0_rows": 2,
+    "rank1_rows": 1
+  },
+  "rows": {
+    "expected": 3,
+    "merged": 3,
+    "per_rank": {
+      "0": 2,
+      "1": 1
+    }
+  },
+  "expected_rows": 3,
+  "merged_rows": 3,
+  "expected_per_rank": {
+    "rank0": 2,
+    "rank1": 1
+  },
+  "merged_sha256": "9d550ef142baaa463cfcdc0d397cdc22d5346217d0c3a5448503c87ad162c918",
+  "results_sha256": "9d550ef142baaa463cfcdc0d397cdc22d5346217d0c3a5448503c87ad162c918"
+}

@@ -1,0 +1,52 @@
+
+=== 2026-12-29T12:52:36.647865+00:00 ===
++ /usr/bin/python3 -m decision_index score --edition 0.3 --suite-dir /tmp/jev-decision-index-work/suite-0.3 --results /tmp/jev-decision-index-work/runs/next-laya-0.3/results.jsonl --out /tmp/jev-decision-index-work/runs/next-laya-0.3 --engine next-laya
+{
+  "edition": "0.3",
+  "decision_index": 1.61,
+  "scores": {
+    "balanced_skill": 1.61,
+    "balanced_raw": 18.31,
+    "breadth_skill": 1.56
+  },
+  "areas": [
+    {
+      "id": "knowledge",
+      "skill": 0.021,
+      "raw": 0.2282,
+      "coverage": 0.7365,
+      "n": 11
+    },
+    {
+      "id": "language",
+      "skill": 0.0087,
+      "raw": 0.192,
+      "coverage": 0.6955,
+      "n": 9
+    },
+    {
+      "id": "retrieval",
+      "skill": 0.0002,
+      "raw": 0.1612,
+      "coverage": 0.3724,
+      "n": 6
+    },
+    {
+      "id": "tools",
+      "skill": 0.0342,
+      "raw": 0.0942,
+      "coverage": 0.1439,
+      "n": 5
+    },
+    {
+      "id": "arts",
+      "skill": 0.0217,
+      "raw": 0.2498,
+      "coverage": 0.5906,
+      "n": 6
+    }
+  ],
+  "completed": 140178,
+  "complete": true,
+  "out": "/tmp/jev-decision-index-work/runs/next-laya-0.3"
+}

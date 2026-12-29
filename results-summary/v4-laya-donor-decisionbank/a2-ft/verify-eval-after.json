@@ -1,0 +1,34 @@
+{
+  "stage": "after",
+  "splits": {
+    "dev": {
+      "rows": 15621,
+      "unique_ids": 15621
+    },
+    "test": {
+      "rows": 21399,
+      "unique_ids": 21399
+    }
+  },
+  "rank_proof_ok": true,
+  "eval_summary": "/kaggle/working/laya-donor-a2/out/eval-summary-after.json",
+  "label_order_correction_checked": true,
+  "correction": {
+    "script": {
+      "path": "scripts/laya_decisionbank_donor.py",
+      "sha256": "694f266f73f10af49ef14858f3e3b7c5d8d2e94ae38fa4d5974ce64e95382349"
+    },
+    "recompute_script": {
+      "path": "scripts/recompute_laya_decisionbank_eval.py",
+      "sha256": "de4a011d113b9fa554441e6867d2515f1dff8abf846d0cda6c8a7c6d11d0fdf7"
+    },
+    "pred_rows_sha256": {
+      "dev": "ad27a0021e2281e7da98412911c50cdaf689deb4a61301261b29219f92eea495",
+      "test": "5fbe16277e276ff2db8d3c518508eaed685b72aba820bed5fffb45d5044329ec"
+    },
+    "metrics_sha256": {
+      "metrics.csv": "d4b51b49ebface13c2ca833a0cfd42689d563dd6f555205870f7b3f7b3c69db2",
+      "metrics.json": "13e9ab89f1b02ffa7bcac4fa0fc94495490fef129236d83818c5f87f03732424"
+    }
+  }
+}

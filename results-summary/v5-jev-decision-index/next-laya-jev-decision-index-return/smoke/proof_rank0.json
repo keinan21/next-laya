@@ -1,0 +1,29 @@
+{
+  "rank": 0,
+  "local_rank": 0,
+  "world_size": 2,
+  "device_count": 2,
+  "device_index": 0,
+  "device_name": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "counts": {
+    "ok": 1,
+    "unsupported": 1
+  },
+  "rows": 2,
+  "peak_allocated_mb": 604.173,
+  "peak_reserved_mb": 624.951,
+  "seconds": 12.082,
+  "results_file": "/tmp/jev-decision-index-work/runs/next-laya-smoke/rank0/results.jsonl",
+  "results_sha256": "ebac8f505b2a803993448d785e54ca4b70f92ec00222a2bd64775c99a6e76e3e",
+  "engine": "jev_next_laya_engine:NextLayaEngine",
+  "engine_options": {
+    "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+    "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+    "batch_size": 16,
+    "amp": true,
+    "device": "cuda:0"
+  },
+  "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+}

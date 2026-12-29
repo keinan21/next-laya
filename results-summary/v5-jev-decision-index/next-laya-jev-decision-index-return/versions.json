@@ -1,0 +1,99 @@
+{
+  "adapter_sha256": "f5efc6aa6a473362c15266dd67174a5eed9ee2ba17794daf0a57fa60a4548237",
+  "before_versions": {
+    "decision-index": null,
+    "huggingface_hub": "1.33.0",
+    "laya": null,
+    "numpy": "2.1.3",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "gpu_preflight": {
+    "cuda_version": "13.0",
+    "device_count": 2,
+    "device_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "expected_torch": "2.11.0+cu130",
+    "torch": "2.11.0+cu130"
+  },
+  "helper_sha256": "d8752cadb40b2fdae540db64056a712b27f7c64c506de9d7725e889c520406b8",
+  "install_info": {
+    "after_pip": {
+      "decision-index": "0.3",
+      "huggingface_hub": "1.33.0",
+      "laya": "0.7.0",
+      "numpy": "2.1.3",
+      "safetensors": "0.8.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    },
+    "before_pip": {
+      "decision-index": null,
+      "huggingface_hub": "1.33.0",
+      "laya": null,
+      "numpy": "2.1.3",
+      "safetensors": "0.8.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    },
+    "decision_index_file": "/tmp/jev-decision-index-work/decision-index/decision_index/__init__.py",
+    "gpu_count": 2,
+    "gpu_names": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "huggingface_hub": "1.33.0",
+    "kit_dir": "/tmp/jev-decision-index-work/decision-index",
+    "kit_head": "9eb2dbe2a358004c8782c66e40a83ac07b953fec",
+    "laya_version": "0.7.0",
+    "laya_wheel": "/kaggle/input/next-laya-laya-wheel/laya-0.7.0-py3-none-any.whl",
+    "laya_wheel_sha256": "628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7",
+    "numpy": "2.1.3",
+    "python": "3.13.16",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0",
+    "transformers": "5.20.2"
+  },
+  "kernel_versions": {
+    "decision-index": "0.3",
+    "huggingface_hub": "1.33.0",
+    "laya": "0.7.0",
+    "numpy": "2.1.3",
+    "safetensors": "0.8.0",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "model_verify": {
+    "config": {
+      "encoder": "RikkaBotan/NexteraBERTv2-base",
+      "encoder_revisi": "4c7e93dfc8480cfd9e1d91e8070866242ea0da9c",
+      "head_layers": 2,
+      "head_max_len": 256,
+      "max_len": 512,
+      "option_layout": "sequential"
+    },
+    "encoder_files": {
+      "__init__.py": "2c2c5616febd9a5469af60796dfe10574e4f1fd1351a373754c04c5aca264421",
+      "abgm_kernels.py": "a47a82bc5d553261ac8b4cb3899ae33e3ca8db6c5f942353c39cf291c1b05d17",
+      "config.json": "a663329759554e3042368d923b56b985a92e27d67188615ad851003140d0b9d6",
+      "configuration_nexterabert_v2.py": "bd0167714973e406cb1359d1ede03a4f2a2ac0a0a6af54cea8351efbf219a5b8",
+      "export.py": "44417df2c9c5075c4b57742f2e888a25a8abea4603be5de24021ed8955d553c3",
+      "loading.py": "f4d51e2096f9aa7a73712c36bba77f9261f95a12b31ab135ef361b2a079f3f13",
+      "modeling_nexterabert_v2.py": "11456a62b27d02d999b4e4038d0e96fe5b18a3413821464441a6e5b10a68a61e",
+      "modeling_nexterabert_v2_hf.py": "720d601121dfa77fff86eba9b11389af74d2b95af9ccac27906460759eb17854"
+    },
+    "repo": "keinan21/next-laya",
+    "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+    "tokenizer_files": [
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "weights_bytes": 287471824,
+    "weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f"
+  },
+  "workspace": "/tmp"
+}

@@ -122,8 +122,16 @@ protokol terpotong ini.
   [1,381; 1,609; 1,291] memperbaiki ECE 0,0708 → 0,0386 dan Brier 0,3960 → 0,3852;
   di test family unseen justru memperburuk ECE 0,0450 → 0,0579 dan Brier 0,3235 →
   0,3252. Jangan pakai kalibrasi dev ini sebagai klaim test.
-- Lisensi DecisionBank campuran termasuk unknown/non-komersial; bobot/belum dirilis
-  ke HF sebelum audit lisensi. Zip dan bobot hanya lokal dan gitignored.
+- Lisensi DecisionBank campuran termasuk unknown/non-komersial. Bobot arm 1 tetap
+  lokal dan gitignored (tidak diunggah ke HF); zip arm 1 lokal dan gitignored.
+- **Catatan pasca-audit (2026-12-28):** berbeda dari arm 1, bobot arm 2 kini
+  diunggah **publik** di https://huggingface.co/keinan21/next-laya atas arahan
+  eksplisit pengguna meskipun lisensi DecisionBank campuran (`license: other
+  (mixed)`) belum terselesaikan; tidak ada izin komersial/redistribusi yang jelas.
+  Model card mencantumkan risiko ini; lihat `docs/06` §7. Salinan lokal
+  `model.safetensors` arm 2 telah dihapus setelah verifikasi SHA-256
+  `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+  (287.471.824 byte).
 
 ## Headroom dan langkah berikutnya
 
@@ -139,3 +147,22 @@ menambah epoch. Kandidat arm berikut (satu variabel per run):
 4. Baseline Laya donor pada DecisionBank English yang sama — syarat klaim
    "lebih ringan dan lebih akurat".
 5. Protokol kalibrasi terpisah; jangan klaim suhu fit dev untuk test.
+
+## Addendum pasca-audit (2026-12-29)
+
+- Baseline Laya donor sudah dijalankan (A1 zero-shot, A2 full fine-tune;
+  `docs/06` §4). Metrik A1/A2 dikoreksi 2026-12-29 karena bug label-order
+  evaluasi `noul` (`docs/06` §14, erratum; rekomputasi deterministik CPU dari
+  probabilitas tersimpan, tanpa run GPU ulang).
+- Hasil terkoreksi test (n=21.399): A2/Laya-FT akurasi **0.8026** vs arm2-FT
+  **0.7646**; endpoint primer `arm2-FT − Laya-FT` = **−3,79 pp** (CI95
+  [−4,33, −3,27], exact McNemar p=2,85e−45). Laya-FT signifikan lebih akurat
+  daripada arm2-FT secara keseluruhan test; **tidak ada klaim arm2 lebih
+  akurat daripada Laya**. Rincian: `docs/07-phase2-results.md` §3,
+  `results-summary/v4-laya-donor-decisionbank/stats/summary.md`.
+- Pernyataan di atas bahwa baseline Laya donor "belum" dijalankan adalah
+  status historis saat laporan ditulis; batasan truncation, kalibrasi, dan
+  regresi `boolq` tetap berlaku.
+- Lisensi/notice: [`NOTICE.md`](../NOTICE.md) dan `docs/06` §7; bobot arm 2
+  publik HF atas arahan pengguna tanpa clearance ("Do not use this data
+  commercially").

@@ -1,0 +1,122 @@
+{
+  "schema": "next-laya-kaggle-versions/1",
+  "description": "Machine-readable Kaggle GPU run environment extracted from committed logs/manifests only. No guessed versions. torch/CUDA are preinstalled in the Kaggle image; do not pip install torch. See requirements-kaggle.txt and requirements-analysis.txt.",
+  "python": "3.13.16",
+  "cuda": "13.0",
+  "gpu": {
+    "count": 2,
+    "names": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "laya": "0.7.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "pyarrow": "23.0.1",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3",
+    "scikit-learn": null,
+    "tqdm": null,
+    "sentence-transformers": null
+  },
+  "not_captured": {
+    "scikit-learn": {
+      "reason": "VERSION NOT CAPTURED",
+      "evidence": "results-summary/v3-fresh-compare/kernel.log:16 names scikit-learn (via pip line) without a version; a1/a2 manifests package_versions print sklearn: None (results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:25)."
+    },
+    "tqdm": {
+      "reason": "VERSION NOT CAPTURED",
+      "evidence": "results-summary/v3-fresh-compare/kernel.log:16 pip install line names tqdm without a version; no version printed in committed logs."
+    },
+    "sentence-transformers": {
+      "reason": "VERSION NOT CAPTURED",
+      "evidence": "results-summary/v3-fresh-compare/kernel.log:16 pip install line names sentence-transformers without a version; not present in a1/a2/JEV manifests."
+    }
+  },
+  "evidence": {
+    "torch": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:14",
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:16",
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:18",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.torch)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.torch)",
+      "results-summary/v3-fresh-compare/kernel.log:17"
+    ],
+    "transformers": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:16",
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:19",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.transformers)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.transformers)",
+      "results-summary/v3-fresh-compare/kernel.log:17"
+    ],
+    "laya": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:15",
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:16",
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:20",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.laya)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.laya)",
+      "results-summary/v3-fresh-compare/kernel.log:17"
+    ],
+    "tokenizers": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:21",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.tokenizers)"
+    ],
+    "safetensors": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:22",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.safetensors)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.safetensors)"
+    ],
+    "huggingface_hub": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:23",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.huggingface_hub)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.huggingface_hub)"
+    ],
+    "pyarrow": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:24",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.pyarrow)"
+    ],
+    "pandas": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:26",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.pandas)"
+    ],
+    "numpy": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/manifest.json (packages.numpy)",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.numpy)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.numpy)"
+    ],
+    "python": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/manifest.json (packages.python)",
+      "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages.python)",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (install_info.python)"
+    ],
+    "cuda": [
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (gpu_preflight.cuda_version, install_info.torch_cuda)"
+    ],
+    "gpu": [
+      "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:17",
+      "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (gpu_preflight.device_count, device_names)"
+    ]
+  },
+  "laya_wheel": {
+    "wheel": "laya-0.7.0-py3-none-any.whl",
+    "sha256": "628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7",
+    "source": "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (install_info.laya_wheel, laya_wheel_sha256); results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log:15"
+  },
+  "decision_index_kit": {
+    "package": "decision-index",
+    "version": "0.3",
+    "commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec",
+    "source": "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json (kernel_versions.decision-index, install_info.kit_head)"
+  },
+  "sources": {
+    "a2_kernel_log": "results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log",
+    "a1_manifest": "results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json",
+    "jev_versions_json": "results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json",
+    "ft_v3_kernel_log": "results-summary/v3-fresh-compare/kernel.log"
+  }
+}

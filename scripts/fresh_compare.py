@@ -30,6 +30,7 @@ import time
 from pathlib import Path
 
 SEED = 20261224
+SEED_ALLOWLIST = (20261224, 20261225, 20261226)  # docs/06 §6 multi-seed allowlist
 MAX_LEN = 512
 HEAD_MAX_LEN = 256
 JULIA_MAX_TEXT = 512
@@ -455,9 +456,9 @@ def gate_2gpu():
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     world_env = int(os.environ.get("WORLD_SIZE", "1"))
     ndev = torch.cuda.device_count()
-    if ndev < 2 or world_env < 2:
-        raise RuntimeError(f"need 2 GPUs/world>=2, got device_count={ndev} WORLD_SIZE={world_env} "
-                           "(launch via torchrun --nproc_per_node=2)")
+    if ndev != 2 or world_env != 2:
+        raise RuntimeError(f"need exactly 2 GPUs/world==2, got device_count={ndev} WORLD_SIZE={world_env} "
+                           "(launch via torchrun --nproc_per_node=2; no 1-GPU fallback)")
     torch.cuda.set_device(local_rank)
     import torch.distributed as dist
     if not dist.is_initialized():
@@ -469,8 +470,8 @@ def gate_2gpu():
         raise RuntimeError(f"local_rank {local_rank} != rank {rank} (single node, 2 GPU expected)")
     if int(torch.cuda.current_device()) != local_rank:
         raise RuntimeError("current_device != local_rank")
-    if ndev < 2:
-        raise RuntimeError(f"need >=2 GPUs, detected {ndev}")
+    if ndev != 2:
+        raise RuntimeError(f"need exactly 2 GPUs, detected {ndev}")
     return rank, world, local_rank, torch.device("cuda", local_rank)
 
 
@@ -649,7 +650,7 @@ def eval_laya(model_name, ckpt, files, rank, world, device, out_dir, batch=16, l
     return {"seconds": round(time.time() - t0, 1), "counts": dict(counts)}
 
 
-def ft_laya(model_name, ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
+def ft_laya(model_name, ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS, seed=SEED):
     import torch
     import torch.distributed as dist
     from torch.nn.parallel import DistributedDataParallel as DDP
@@ -686,7 +687,7 @@ def ft_laya(model_name, ckpt, train_rows, rank, world, device, out_dir, epochs=E
     update = 0
     for ep in range(epochs):
         order = list(range(len(mine)))
-        random.Random(SEED + ep).shuffle(order)
+        random.Random(seed + ep).shuffle(order)
         opt.zero_grad(set_to_none=True)
         loss_sum, n_steps = 0.0, 0
         t_ep = time.time()
@@ -725,19 +726,24 @@ def ft_laya(model_name, ckpt, train_rows, rank, world, device, out_dir, epochs=E
         print(f"[{model_name} ft] epoch {ep+1} loss {history[-1]['mean_loss']} "
               f"({history[-1]['seconds']}s)", flush=True)
     dist.barrier()
-    result = {"model": model_name, "train_items": len(items), "skipped_items": len(failed),
+    result = {"model": model_name, "seed": seed, "train_items": len(items), "skipped_items": len(failed),
               "per_rank": len(mine), "dropped_tail": len(items) - my_n,
               "epochs": epochs, "effective_batch": EFFECTIVE_BATCH,
               "micro": micro, "accum": accum, "enc_lr": enc_lr, "head_lr": head_lr,
               "history": history}
     if rank == 0:
         out_ckpt = Path(out_dir)
-        cfg_out = {"encoder": cfg0.get("encoder"), "encoder_revisi": cfg0.get("encoder_revisi"),
-                   "head_layers": int(cfg0.get("head_layers", 2)),
-                   "max_len": MAX_LEN, "head_max_len": HEAD_MAX_LEN,
-                   "option_layout": cfg0.get("option_layout", "sequential"),
-                   "fine_tuned": True, "temperature": [1.0, 1.0, 1.0],
-                   "fresh_ft": result}
+        # Preserve base checkpoint config keys (esp. act_costs: laya.build_model derives
+        # n_act = len(act_costs)+1; dropping it builds a 1-logit act_head and strict load fails).
+        cfg_out = dict(cfg0)
+        cfg_out.update({
+            "encoder": cfg0.get("encoder"), "encoder_revisi": cfg0.get("encoder_revisi"),
+            "head_layers": int(cfg0.get("head_layers", 2)),
+            "max_len": MAX_LEN, "head_max_len": HEAD_MAX_LEN,
+            "option_layout": cfg0.get("option_layout", "sequential"),
+            "fine_tuned": True, "temperature": [1.0, 1.0, 1.0],
+            "fresh_ft": result,
+        })
         if out_ckpt.exists():
             import shutil
             shutil.rmtree(out_ckpt)
@@ -829,7 +835,7 @@ def eval_julia(ckpt, files, rank, world, device, out_dir, batch=16, limit_per_fi
     return {"seconds": round(time.time() - t0, 1), "counts": dict(counts)}
 
 
-def ft_julia(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
+def ft_julia(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS, seed=SEED):
     import torch
     import torch.distributed as dist
     from torch.nn.parallel import DistributedDataParallel as DDP
@@ -868,7 +874,7 @@ def ft_julia(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
     history, update = [], 0
     for ep in range(epochs):
         order = list(mine_idx)
-        random.Random(SEED + ep).shuffle(order)
+        random.Random(seed + ep).shuffle(order)
         opt.zero_grad(set_to_none=True)
         loss_sum, n_steps = 0.0, 0
         t_ep = time.time()
@@ -911,7 +917,7 @@ def ft_julia(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
                         "seconds": round(time.time() - t_ep, 1), "steps_per_rank": n_steps})
         print(f"[julia ft] epoch {ep+1} loss {history[-1]['mean_loss']} ({history[-1]['seconds']}s)", flush=True)
     dist.barrier()
-    result = {"model": "julia", "train_rows": len(jrows), "skipped_rows": skipped,
+    result = {"model": "julia", "seed": seed, "train_rows": len(jrows), "skipped_rows": skipped,
               "per_rank": len(mine_idx), "dropped_tail": len(jrows) - my_n,
               "epochs": epochs, "effective_batch": EFFECTIVE_BATCH,
               "micro": micro, "accum": accum, "enc_lr": enc_lr, "head_lr": head_lr,
@@ -1036,7 +1042,7 @@ def _allreduce_grads(model, world):
         off += n
 
 
-def ft_bekko(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
+def ft_bekko(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS, seed=SEED):
     import torch
     import torch.distributed as dist
     mod, runtime = load_bekko_runtime(ckpt)
@@ -1072,7 +1078,7 @@ def ft_bekko(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
     history, update = [], 0
     for ep in range(epochs):
         order = list(range(len(mine)))
-        random.Random(SEED + ep).shuffle(order)
+        random.Random(seed + ep).shuffle(order)
         opt.zero_grad(set_to_none=True)
         runtime.train()
         loss_sum, n_steps = 0.0, 0
@@ -1117,7 +1123,7 @@ def ft_bekko(ckpt, train_rows, rank, world, device, out_dir, epochs=EPOCHS):
                         "seconds": round(time.time() - t_ep, 1), "steps_per_rank": n_steps})
         print(f"[bekko ft] epoch {ep+1} loss {history[-1]['mean_loss']} ({history[-1]['seconds']}s)", flush=True)
     dist.barrier()
-    result = {"model": "bekko", "train_groups": len(groups_all), "skipped_rows": skipped,
+    result = {"model": "bekko", "seed": seed, "train_groups": len(groups_all), "skipped_rows": skipped,
               "per_rank": len(mine), "dropped_tail": len(groups_all) - my_n,
               "epochs": epochs, "effective_batch": EFFECTIVE_BATCH,
               "micro": micro, "accum": accum, "enc_lr": enc_lr, "head_lr": head_lr,
@@ -1176,7 +1182,10 @@ def cmd_eval(args):
 
 
 def cmd_ft(args):
+    if args.seed not in SEED_ALLOWLIST:
+        raise ValueError(f"seed {args.seed} not in allowlist {SEED_ALLOWLIST}")
     rank, world, _lr, device = gate_2gpu()
+    Path(args.out).mkdir(parents=True, exist_ok=True)
     files = select_files(args.manifests, args.files)
     train_rows = []
     for f in files:
@@ -1187,14 +1196,17 @@ def cmd_ft(args):
     t0 = time.time()
     if args.model in ("arm2", "laya"):
         result = ft_laya(args.model, args.checkpoint, labeled, rank, world, device,
-                         args.out, epochs=args.epochs)
+                         args.out, epochs=args.epochs, seed=args.seed)
     elif args.model == "julia":
-        result = ft_julia(args.checkpoint, labeled, rank, world, device, args.out, epochs=args.epochs)
+        result = ft_julia(args.checkpoint, labeled, rank, world, device, args.out,
+                          epochs=args.epochs, seed=args.seed)
     elif args.model == "bekko":
-        result = ft_bekko(args.checkpoint, labeled, rank, world, device, args.out, epochs=args.epochs)
+        result = ft_bekko(args.checkpoint, labeled, rank, world, device, args.out,
+                          epochs=args.epochs, seed=args.seed)
     else:
         raise ValueError(args.model)
     info = rank_info(rank, world, _lr, device, {"model": args.model, "ft": result,
+                                                "seed": args.seed,
                                                 "wall_seconds": round(time.time() - t0, 1),
                                                 "train_files": [p.name for p in files]})
     Path(args.out).mkdir(parents=True, exist_ok=True)
@@ -1237,6 +1249,8 @@ def build_parser():
             p.add_argument("--limit-per-file", type=int, default=None)
         else:
             p.add_argument("--epochs", type=int, default=EPOCHS)
+            p.add_argument("--seed", type=int, default=SEED,
+                           help=f"FT shuffle seed; allowlist {SEED_ALLOWLIST}")
     return ap
 
 

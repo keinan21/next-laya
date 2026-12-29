@@ -1,0 +1,10 @@
+tahap,catatan,waktu
+init,WORK=/kaggle/working/laya-donor-a1 ON_KAGGLE=True,2026-12-28 15:46:48
+input,SCRIPT=/kaggle/working/laya-donor-a1/laya_decisionbank_donor.py REF_DIR=/kaggle/input/datasets/muhammadyusufsintara/next-laya-laya-donor-input/ref REF_TEST=/kaggle/input/datasets/muhammadyusufsintara/next-laya-laya-donor-input/ref/test-per-baris.dat,2026-12-28 15:46:52
+env,"torch=2.11.0+cu130 transformers=5.20.2 laya=0.7.0 gpu=['Tesla T4', 'Tesla T4']",2026-12-28 15:47:15
+selftest,PASS,2026-12-28 15:47:18
+prepare,selesai,2026-12-28 15:49:15
+prepare-verify,"counts={'dev': 15621, 'test': 21399} alignment=PASS skips={} items=/kaggle/working/laya-donor-a1/items/eval_items.pt",2026-12-28 15:49:15
+eval-zs,torchrun 2 GPU selesai,2026-12-28 15:52:44
+verify-zs,2 GPU rank proof + output test alignment + verify-eval PASS,2026-12-28 15:52:49
+manifest,out/manifest.json ditulis,2026-12-28 15:52:49

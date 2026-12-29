@@ -1,0 +1,46 @@
+
+=== 2026-12-29T11:34:50.079391+00:00 ===
++ /usr/local/bin/torchrun --standalone --nproc_per_node=2 /tmp/jev-decision-index-work/jev_kaggle_two_gpu.py shard --rows /tmp/jev-decision-index-work/smoke.jsonl --out-dir /tmp/jev-decision-index-work/runs/next-laya-smoke --proof-out /tmp/jev-decision-index-work/runs/proofs/smoke --engine-options-json {"checkpoint":"/tmp/jev-decision-index-work/models/next-laya","revision":"11c55a83a8f7c8552911e27071a0be7d75eac527","batch_size":16,"amp":true} --no-compact
+W1229 11:34:51.860000 168 torch/distributed/run.py:851] 
+W1229 11:34:51.860000 168 torch/distributed/run.py:851] *****************************************
+W1229 11:34:51.860000 168 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1229 11:34:51.860000 168 torch/distributed/run.py:851] *****************************************
+[rank 1] logical=1 device=cuda:1 name='Tesla T4' world_size=2
+[rank 1] starting jev_next_laya_engine:NextLayaEngine rows=[PosixPath('/tmp/jev-decision-index-work/smoke.jsonl')] compact=False limit=None out=/tmp/jev-decision-index-work/runs/next-laya-smoke/rank1
+{"time":"2026-12-29T11:34:54.052732+00:00","event":"loading","engine":"jev_next_laya_engine:NextLayaEngine"}
+[rank 0] logical=0 device=cuda:0 name='Tesla T4' world_size=2
+[rank 0] starting jev_next_laya_engine:NextLayaEngine rows=[PosixPath('/tmp/jev-decision-index-work/smoke.jsonl')] compact=False limit=None out=/tmp/jev-decision-index-work/runs/next-laya-smoke/rank0
+{"time":"2026-12-29T11:34:54.073397+00:00","event":"loading","engine":"jev_next_laya_engine:NextLayaEngine"}
+{"time":"2026-12-29T11:35:15.009903+00:00","event":"ready","engine":"jev_next_laya_engine:NextLayaEngine"}{"time":"2026-12-29T11:35:15.009902+00:00","event":"ready","engine":"jev_next_laya_engine:NextLayaEngine"}
+
+{"time":"2026-12-29T11:35:15.055968+00:00","event":"complete","engine":"jev_next_laya_engine:NextLayaEngine","completed":2,"counts":{"ok":1,"unsupported":1},"elapsed_seconds":0.0}
+[rank 0] done rows=2 counts={'ok': 1, 'unsupported': 1} seconds=21.0 peak_allocated_mb=604.2 peak_reserved_mb=625.0
+{"time":"2026-12-29T11:35:15.071144+00:00","event":"complete","engine":"jev_next_laya_engine:NextLayaEngine","completed":1,"counts":{"ok":1},"elapsed_seconds":0.1}
+[rank 1] done rows=1 counts={'ok': 1} seconds=21.0 peak_allocated_mb=604.3 peak_reserved_mb=625.0
+
+=== 2026-12-29T11:35:22.607347+00:00 ===
++ /usr/bin/python3 /tmp/jev-decision-index-work/jev_kaggle_two_gpu.py merge --rows /tmp/jev-decision-index-work/smoke.jsonl --out-dir /tmp/jev-decision-index-work/runs/next-laya-smoke --proof-out /tmp/jev-decision-index-work/runs/proofs/smoke
+{"verified": true, "rows": 3, "expected_rows": 3, "counts": {"ok": 2, "unsupported": 1}, "device_indices": [0, 1], "device_names": ["Tesla T4", "Tesla T4"], "merged_sha256": "9d550ef142baaa463cfcdc0d397cdc22d5346217d0c3a5448503c87ad162c918", "results": "/tmp/jev-decision-index-work/runs/next-laya-smoke/results.jsonl", "eval_ranks": "/tmp/jev-decision-index-work/runs/next-laya-smoke/eval-ranks.json"}
+
+=== 2026-12-29T11:35:22.744352+00:00 ===
++ /usr/local/bin/torchrun --standalone --nproc_per_node=2 /tmp/jev-decision-index-work/jev_kaggle_two_gpu.py shard --rows /tmp/jev-decision-index-work/smoke.jsonl --out-dir /tmp/jev-decision-index-work/runs/next-laya-smoke --proof-out /tmp/jev-decision-index-work/runs/proofs/smoke --engine-options-json {"checkpoint":"/tmp/jev-decision-index-work/models/next-laya","revision":"11c55a83a8f7c8552911e27071a0be7d75eac527","batch_size":16,"amp":true} --no-compact
+W1229 11:35:24.416000 187 torch/distributed/run.py:851] 
+W1229 11:35:24.416000 187 torch/distributed/run.py:851] *****************************************
+W1229 11:35:24.416000 187 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1229 11:35:24.416000 187 torch/distributed/run.py:851] *****************************************
+[rank 0] logical=0 device=cuda:0 name='Tesla T4' world_size=2
+[rank 0] starting jev_next_laya_engine:NextLayaEngine rows=[PosixPath('/tmp/jev-decision-index-work/smoke.jsonl')] compact=False limit=None out=/tmp/jev-decision-index-work/runs/next-laya-smoke/rank0
+{"time":"2026-12-29T11:35:26.757641+00:00","event":"loading","engine":"jev_next_laya_engine:NextLayaEngine"}
+[rank 1] logical=1 device=cuda:1 name='Tesla T4' world_size=2
+[rank 1] starting jev_next_laya_engine:NextLayaEngine rows=[PosixPath('/tmp/jev-decision-index-work/smoke.jsonl')] compact=False limit=None out=/tmp/jev-decision-index-work/runs/next-laya-smoke/rank1
+{"time":"2026-12-29T11:35:26.781957+00:00","event":"loading","engine":"jev_next_laya_engine:NextLayaEngine"}
+{"time":"2026-12-29T11:35:38.835247+00:00","event":"ready","engine":"jev_next_laya_engine:NextLayaEngine"}
+{"time":"2026-12-29T11:35:38.837073+00:00","event":"complete","engine":"jev_next_laya_engine:NextLayaEngine","completed":2,"counts":{},"elapsed_seconds":0.0}
+[rank 0] done rows=2 counts={'ok': 1, 'unsupported': 1} seconds=12.1 peak_allocated_mb=604.2 peak_reserved_mb=625.0
+{"time":"2026-12-29T11:35:39.082845+00:00","event":"ready","engine":"jev_next_laya_engine:NextLayaEngine"}
+{"time":"2026-12-29T11:35:39.084441+00:00","event":"complete","engine":"jev_next_laya_engine:NextLayaEngine","completed":1,"counts":{},"elapsed_seconds":0.0}
+[rank 1] done rows=1 counts={'ok': 1} seconds=12.3 peak_allocated_mb=604.2 peak_reserved_mb=625.0
+
+=== 2026-12-29T11:35:41.206599+00:00 ===
++ /usr/bin/python3 /tmp/jev-decision-index-work/jev_kaggle_two_gpu.py merge --rows /tmp/jev-decision-index-work/smoke.jsonl --out-dir /tmp/jev-decision-index-work/runs/next-laya-smoke --proof-out /tmp/jev-decision-index-work/runs/proofs/smoke
+{"verified": true, "rows": 3, "expected_rows": 3, "counts": {"ok": 2, "unsupported": 1}, "device_indices": [0, 1], "device_names": ["Tesla T4", "Tesla T4"], "merged_sha256": "9d550ef142baaa463cfcdc0d397cdc22d5346217d0c3a5448503c87ad162c918", "results": "/tmp/jev-decision-index-work/runs/next-laya-smoke/results.jsonl", "eval_ranks": "/tmp/jev-decision-index-work/runs/next-laya-smoke/eval-ranks.json"}

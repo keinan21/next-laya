@@ -1,0 +1,81 @@
+W1228 15:49:17.062000 157 torch/distributed/run.py:851] 
+W1228 15:49:17.062000 157 torch/distributed/run.py:851] *****************************************
+W1228 15:49:17.062000 157 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1228 15:49:17.062000 157 torch/distributed/run.py:851] *****************************************
+  [zs] rank 0/2 cuda:0 (Tesla T4) | device_count=2  [zs] rank 1/2 cuda:1 (Tesla T4) | device_count=2
+
+  [zs/dev] n=15621 batch/GPU=16 amp=True
+  [zs/dev] rank0 1600/7811 (6.1s)
+  [zs/dev] rank0 3200/7811 (12.3s)
+  [zs/dev] rank0 4800/7811 (21.0s)
+  [zs/dev] rank0 6400/7811 (40.1s)
+  [zs/dev] rank0 7811/7811 (61.8s)
+  [zs/dev] per-rank counts: [7811, 7810] (total 15621)
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+  [zs/dev] merged 15621 rows -> pred_rows_dev.jsonl.gz
+  [zs/test] n=21399 batch/GPU=16 amp=True
+  [zs/test] rank0 1600/10700 (6.4s)
+  [zs/test] rank0 3200/10700 (14.3s)
+  [zs/test] rank0 4800/10700 (26.4s)
+  [zs/test] rank0 6400/10700 (48.4s)
+  [zs/test] rank0 8000/10700 (76.9s)
+  [zs/test] rank0 9600/10700 (104.0s)
+  [zs/test] rank0 10700/10700 (122.7s)
+  [zs/test] per-rank counts: [10700, 10699] (total 21399)
+  [zs/test] merged 21399 rows -> pred_rows_test.jsonl.gz
+{
+  "stage": "zs",
+  "overall": [
+    {
+      "split": "dev",
+      "group": "overall",
+      "name": "all",
+      "n": 15621,
+      "loss": 1.2619253894039946,
+      "accuracy": 0.41034504833237306,
+      "mean_confidence": 0.6880359427936728,
+      "ece": 0.2776908944613021,
+      "brier": 0.5446789048271917,
+      "brier_top1": 0.33129425661117434,
+      "truncated": 3061,
+      "truncated_pct": 19.59541642660521
+    },
+    {
+      "split": "test",
+      "group": "overall",
+      "name": "all",
+      "n": 21399,
+      "loss": 1.3222938539517037,
+      "accuracy": 0.40170101406607783,
+      "mean_confidence": 0.6798735197196133,
+      "ece": 0.27817250565353524,
+      "brier": 0.5770315238142965,
+      "brier_top1": 0.322227632872157,
+      "truncated": 7240,
+      "truncated_pct": 33.83335669891117
+    }
+  ],
+  "rank_devices": [
+    [
+      0,
+      0,
+      "Tesla T4",
+      1786.6,
+      {
+        "dev": 7811,
+        "test": 10700
+      }
+    ],
+    [
+      1,
+      1,
+      "Tesla T4",
+      1783.1,
+      {
+        "dev": 7810,
+        "test": 10699
+      }
+    ]
+  ]
+}

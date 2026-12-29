@@ -1,0 +1,13 @@
+run_id,model,dataset_key,dataset,label,manifest_status,status,valid_output,cells_complete,cells_expected,error,failed_stage,validation_error,expected_rows,observed_rows,missing_uids,extra_uids,duplicate_uids,n_truncated,n_skipped,n_errors
+ft-arm2-decisiongator,arm2,decisiongator,decisiongator,arm2-ft-decisiongator,complete,complete,True,4,4,,,,946,946,0,0,0,0,0,0
+ft-laya-decisiongator,laya,decisiongator,decisiongator,laya-ft-decisiongator,complete,complete,True,4,4,,,,946,946,0,0,0,0,0,0
+ft-julia-decisiongator,julia,decisiongator,decisiongator,julia-ft-decisiongator,complete,complete,True,4,4,,,,946,946,0,0,0,0,0,0
+ft-bekko-decisiongator,bekko,decisiongator,decisiongator,bekko-ft-decisiongator,complete,complete,True,4,4,,,,946,946,0,0,0,0,0,0
+ft-arm2-routing,arm2,routing,tamarillo_routing,arm2-ft-routing,complete,complete,True,2,2,,,,748,748,0,0,0,37,0,0
+ft-laya-routing,laya,routing,tamarillo_routing,laya-ft-routing,complete,complete,True,2,2,,,,748,748,0,0,0,33,0,0
+ft-julia-routing,julia,routing,tamarillo_routing,julia-ft-routing,complete,complete,True,2,2,,,,748,748,0,0,0,29,0,0
+ft-bekko-routing,bekko,routing,tamarillo_routing,bekko-ft-routing,complete,complete,True,2,2,,,,748,748,0,0,0,4,0,0
+ft-arm2-refusal,arm2,refusal,tamarillo_refusal,arm2-ft-refusal,complete,complete,True,3,3,,,,959,959,0,0,0,0,0,0
+ft-laya-refusal,laya,refusal,tamarillo_refusal,laya-ft-refusal,complete,complete,True,3,3,,,,959,959,0,0,0,0,0,0
+ft-julia-refusal,julia,refusal,tamarillo_refusal,julia-ft-refusal,complete,complete,True,3,3,,,,959,959,0,0,0,0,0,0
+ft-bekko-refusal,bekko,refusal,tamarillo_refusal,bekko-ft-refusal,complete,complete,True,3,3,,,,959,959,0,0,0,0,0,0

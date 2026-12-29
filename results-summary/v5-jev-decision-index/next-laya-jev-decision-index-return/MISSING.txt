@@ -1,0 +1,4 @@
+/tmp/jev-decision-index-work/runs/next-laya-smoke/proof_rank0.json
+/tmp/jev-decision-index-work/runs/next-laya-smoke/proof_rank1.json
+/tmp/jev-decision-index-work/runs/next-laya-0.3/deadline-partial.json
+notebook 08-jev-decision-index-kaggle.ipynb (salin ke /kaggle/working/08-jev-decision-index-kaggle.ipynb sebelum packaging)

@@ -1,0 +1,29 @@
+{
+  "model": "bekko",
+  "seed": 20261224,
+  "train_groups": 1642,
+  "skipped_rows": 0,
+  "per_rank": 821,
+  "dropped_tail": 0,
+  "epochs": 2,
+  "effective_batch": 64,
+  "micro": 4,
+  "accum": 8,
+  "enc_lr": 1e-05,
+  "head_lr": 0.0001,
+  "grad_sync": "manual allreduce (dict-input forward; DDP-equivalent for AdamW)",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_loss": 1.0108,
+      "seconds": 66.2,
+      "steps_per_rank": 206
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.7965,
+      "seconds": 64.7,
+      "steps_per_rank": 206
+    }
+  ]
+}

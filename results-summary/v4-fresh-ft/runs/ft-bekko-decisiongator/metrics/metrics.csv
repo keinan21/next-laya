@@ -1,0 +1,5 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+bekko-ft-decisiongator,ft,decisiongator,test,yes_no,480,480,0,480,0,0,0,0.708333,0.572310,0.066566,0.385580,0.192790,0.758512
+bekko-ft-decisiongator,ft,decisiongator,test,choices,80,80,0,80,0,0,0,0.662500,0.802156,0.162919,0.455605,0.203850,0.708369
+bekko-ft-decisiongator,ft,decisiongator,validation,yes_no,352,352,0,352,0,0,0,0.727273,0.526222,0.050179,0.356425,0.178213,0.753206
+bekko-ft-decisiongator,ft,decisiongator,validation,choices,34,34,0,34,0,0,0,0.647059,1.020092,0.182507,0.539857,0.242565,0.608207

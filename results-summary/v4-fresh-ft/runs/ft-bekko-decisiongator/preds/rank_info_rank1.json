@@ -1,0 +1,25 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "device_index": 1,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 646.7,
+  "peak_reserved_mb": 908.1,
+  "seconds": 4.5,
+  "counts": {
+    "scored": 473,
+    "truncated": 0,
+    "rows": 473
+  },
+  "model": "bekko",
+  "checkpoint": "/kaggle/working/ft/ft-bekko-decisiongator",
+  "files": [
+    "decisiongator__test__yes_no.jsonl",
+    "decisiongator__test__choices.jsonl",
+    "decisiongator__validation__yes_no.jsonl",
+    "decisiongator__validation__choices.jsonl"
+  ],
+  "wall_seconds": 14.4
+}

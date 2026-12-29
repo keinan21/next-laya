@@ -1,0 +1,25 @@
+{
+  "rank": 0,
+  "local_rank": 0,
+  "device_index": 0,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 1624.2,
+  "peak_reserved_mb": 1669.3,
+  "seconds": 2.4,
+  "counts": {
+    "scored": 473,
+    "truncated": 0,
+    "rows": 473
+  },
+  "model": "laya",
+  "checkpoint": "/kaggle/working/ft/ft-laya-decisiongator",
+  "files": [
+    "decisiongator__test__yes_no.jsonl",
+    "decisiongator__test__choices.jsonl",
+    "decisiongator__validation__yes_no.jsonl",
+    "decisiongator__validation__choices.jsonl"
+  ],
+  "wall_seconds": 18.1
+}

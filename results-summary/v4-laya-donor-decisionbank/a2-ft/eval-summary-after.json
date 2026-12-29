@@ -1,0 +1,266 @@
+{
+  "stage": "after",
+  "splits": [
+    "dev",
+    "test"
+  ],
+  "counts": {
+    "dev": 15621,
+    "test": 21399
+  },
+  "rank_info": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "world_size": 2,
+      "device_count": 2,
+      "counts": {
+        "dev": 7811,
+        "test": 10700
+      },
+      "truncated_counts": {
+        "dev": 1542,
+        "test": 3627
+      },
+      "oom_events": 0,
+      "seconds": 185.8,
+      "peak_allocated_mb": 1786.6,
+      "peak_reserved_mb": 2363.5
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "device_index": 1,
+      "device_name": "Tesla T4",
+      "world_size": 2,
+      "device_count": 2,
+      "counts": {
+        "dev": 7810,
+        "test": 10699
+      },
+      "truncated_counts": {
+        "dev": 1519,
+        "test": 3613
+      },
+      "oom_events": 0,
+      "seconds": 186.1,
+      "peak_allocated_mb": 1783.1,
+      "peak_reserved_mb": 2374.0
+    }
+  ],
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "world_size": 2,
+  "truncated": {
+    "dev": 3061,
+    "test": 7240
+  },
+  "overall": [
+    {
+      "split": "dev",
+      "group": "overall",
+      "name": "all",
+      "n": 15621,
+      "loss": 0.7860106374925103,
+      "accuracy": 0.67230010882786,
+      "mean_confidence": 0.7557102181915386,
+      "ece": 0.0834101093636771,
+      "brier": 0.3134424684696035,
+      "brier_top1": 0.16874476019505286,
+      "truncated": 3061,
+      "truncated_pct": 19.59541642660521
+    },
+    {
+      "split": "test",
+      "group": "overall",
+      "name": "all",
+      "n": 21399,
+      "loss": 0.5538183392069229,
+      "accuracy": 0.8025608673302491,
+      "mean_confidence": 0.8367865569858379,
+      "ece": 0.03445436337212015,
+      "brier": 0.19839786033122145,
+      "brier_top1": 0.10246795298991662,
+      "truncated": 7240,
+      "truncated_pct": 33.83335669891117
+    }
+  ],
+  "model_info": {
+    "ckpt": "/kaggle/working/laya-donor-a2/ckpt_final",
+    "model_type": "DecisionModel",
+    "param_total": 321908995,
+    "param_encoder": 306939648,
+    "param_head": 14969347,
+    "param_expected_approx_321_9m": 321900000,
+    "param_total_matches_approx": true,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 256000,
+    "tokenizer_specials": {
+      "cls": 2,
+      "sep": 1,
+      "pad": 0,
+      "mask": 4
+    },
+    "tokenizer_probe_len": 8,
+    "cfg_max_len": 512,
+    "cfg_head_max_len": 256,
+    "cfg_temperature": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cfg_temperature_expected_1_1_1": true,
+    "temperature_primary_metrics": "raw softmax, no temperature scaling",
+    "max_len_used": 512,
+    "head_max_len_used": 256,
+    "flex_disabled_mods": [],
+    "torch_dtype_after_load": "float32"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "laya": "0.7.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.1.3",
+    "pyarrow": "23.0.1"
+  },
+  "runtime_seconds": 200.3,
+  "metrics_file": "metrics.csv",
+  "pred_files": [
+    "pred_rows_dev.jsonl.gz",
+    "pred_rows_test.jsonl.gz"
+  ],
+  "max_len": 512,
+  "head_max_len": 256,
+  "batch_per_gpu": 16,
+  "amp": true,
+  "raw_probabilities_only": true,
+  "correction": {
+    "date_local": "2026-12-29",
+    "type": "post-hoc deterministic CPU recomputation from saved per-row probabilities; no GPU rerun; probs unchanged",
+    "bug": "_eval_record used dataset option-order label as gold index for correct/p_gold; noul internal Laya target order is false/true while dataset options are ordered true/false, so noul gold label != internal gold index; affected correct, p_gold, ECE and brier_top1 for noul rows (loss, multiclass brier, conf unchanged)",
+    "reference_semantics": "notebooks/02-decisionbank-nextera-full.ipynb prob_stats: gold=argmax(target), p_gold=sum(p*target), correct=(pred==gold)",
+    "script": {
+      "path": "scripts/laya_decisionbank_donor.py",
+      "sha256": "694f266f73f10af49ef14858f3e3b7c5d8d2e94ae38fa4d5974ce64e95382349"
+    },
+    "recompute_script": {
+      "path": "scripts/recompute_laya_decisionbank_eval.py",
+      "sha256": "de4a011d113b9fa554441e6867d2515f1dff8abf846d0cda6c8a7c6d11d0fdf7"
+    },
+    "dataset_rows": {
+      "path": "/tmp/opencode/decisionbank-devtest-rows.jsonl.gz",
+      "sha256": "9f43e030366bf1238df6e006935e7d38f15fca4a36a858aec25021decb005f0e",
+      "source": "selected dev/test rows extracted from jgeuter/DecisionBank DecisionBank-260k @ fbeee67758966fe78bfb008b28fc771924c0bc71 shards; per-shard SHA256 verified against pinned SHA256SUMS during extraction"
+    },
+    "ref_test_csv": {
+      "path": "results/arm2-decisionbank-nextera-full/out/test-per-baris.csv",
+      "sha256": "e5ee1dab9db5e46ff3e4a1e79b4d05221e8c0a8e14af720ae19529748f27fde0"
+    },
+    "validation": {
+      "splits": {
+        "dev": {
+          "rows": 15621,
+          "choice_score_gold_eq_label": 9651,
+          "choice_score_gold_mismatch": 0,
+          "noul_rows": 5970,
+          "noul_gold_eq_1_minus_label": 5970,
+          "noul_gold_mismatch": 0,
+          "noul_option_orders": {
+            "yes_no": 5970
+          },
+          "loss_max_abs_diff": 0.0,
+          "p_gold_old_vs_new_max_abs_diff": 0.9999379155407474,
+          "correct_changed": 5970,
+          "ref_test_semantics_mismatches": null
+        },
+        "test": {
+          "rows": 21399,
+          "choice_score_gold_eq_label": 15058,
+          "choice_score_gold_mismatch": 0,
+          "noul_rows": 6341,
+          "noul_gold_eq_1_minus_label": 6341,
+          "noul_gold_mismatch": 0,
+          "noul_option_orders": {
+            "yes_no": 6341
+          },
+          "loss_max_abs_diff": 0.0,
+          "p_gold_old_vs_new_max_abs_diff": 0.9999984748938477,
+          "correct_changed": 6341,
+          "ref_test_semantics_mismatches": 0
+        }
+      },
+      "all_rows_count_ok": true,
+      "loss_matches_reconstructed_target": true,
+      "ref_test_gold_semantics_verified": true
+    },
+    "overall_before": [
+      {
+        "split": "dev",
+        "group": "overall",
+        "name": "all",
+        "n": 15621,
+        "loss": 0.7860106374925103,
+        "accuracy": 0.4714166826707637,
+        "mean_confidence": 0.7557102181915386,
+        "ece": 0.2842935355207733,
+        "brier": 0.3134424684696035,
+        "brier_top1": 0.3226969752581078,
+        "truncated": 3061,
+        "truncated_pct": 19.59541642660521
+      },
+      {
+        "split": "test",
+        "group": "overall",
+        "name": "all",
+        "n": 21399,
+        "loss": 0.5538183392069229,
+        "accuracy": 0.5811019206504977,
+        "mean_confidence": 0.8367865569858379,
+        "ece": 0.25591331005187157,
+        "brier": 0.19839786033122145,
+        "brier_top1": 0.2790494984929761,
+        "truncated": 7240,
+        "truncated_pct": 33.83335669891117
+      }
+    ],
+    "overall_after": [
+      {
+        "split": "dev",
+        "group": "overall",
+        "name": "all",
+        "n": 15621,
+        "loss": 0.7860106374925103,
+        "accuracy": 0.67230010882786,
+        "mean_confidence": 0.7557102181915386,
+        "ece": 0.0834101093636771,
+        "brier": 0.3134424684696035,
+        "brier_top1": 0.16874476019505286,
+        "truncated": 3061,
+        "truncated_pct": 19.59541642660521
+      },
+      {
+        "split": "test",
+        "group": "overall",
+        "name": "all",
+        "n": 21399,
+        "loss": 0.5538183392069229,
+        "accuracy": 0.8025608673302491,
+        "mean_confidence": 0.8367865569858379,
+        "ece": 0.03445436337212015,
+        "brier": 0.19839786033122145,
+        "brier_top1": 0.10246795298991662,
+        "truncated": 7240,
+        "truncated_pct": 33.83335669891117
+      }
+    ],
+    "archive": "results-summary/v4-laya-donor-decisionbank/_archive_pre_label_fix/a2-ft",
+    "note": "GPU run artifacts (rank proofs, alignment, training, reload gate) unchanged and valid; only evaluation metric aggregation recomputed. Pre-fix files archived."
+  }
+}

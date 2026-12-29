@@ -1,0 +1,42 @@
+[
+  {
+    "rank": 0,
+    "local_rank": 0,
+    "device_index": 0,
+    "device_name": "Tesla T4",
+    "world_size": 2,
+    "device_count": 2,
+    "counts": {
+      "dev": 7811,
+      "test": 10700
+    },
+    "truncated_counts": {
+      "dev": 1542,
+      "test": 3627
+    },
+    "oom_events": 0,
+    "seconds": 187.6,
+    "peak_allocated_mb": 1786.6,
+    "peak_reserved_mb": 2363.5
+  },
+  {
+    "rank": 1,
+    "local_rank": 1,
+    "device_index": 1,
+    "device_name": "Tesla T4",
+    "world_size": 2,
+    "device_count": 2,
+    "counts": {
+      "dev": 7810,
+      "test": 10699
+    },
+    "truncated_counts": {
+      "dev": 1519,
+      "test": 3613
+    },
+    "oom_events": 0,
+    "seconds": 187.7,
+    "peak_allocated_mb": 1783.1,
+    "peak_reserved_mb": 2374.0
+  }
+]

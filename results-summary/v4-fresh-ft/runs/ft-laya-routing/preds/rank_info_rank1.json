@@ -1,0 +1,23 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "device_index": 1,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 1787.4,
+  "peak_reserved_mb": 1921.0,
+  "seconds": 7.0,
+  "counts": {
+    "scored": 374,
+    "truncated": 22,
+    "rows": 374
+  },
+  "model": "laya",
+  "checkpoint": "/kaggle/working/ft/ft-laya-routing",
+  "files": [
+    "tamarillo_routing__phi4_ood_test__routing.jsonl",
+    "tamarillo_routing__val__routing.jsonl"
+  ],
+  "wall_seconds": 22.6
+}

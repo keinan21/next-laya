@@ -1,0 +1,18 @@
+# Next-Laya — CPU analysis / statistics / figures environment
+#
+# Verified locally on Python 3.14.4 for the committed stats and figures:
+#   results-summary/v3-fresh-compare/stats/summary.json (provenance)
+#   results-summary/v4-fresh-ft/stats/summary.json (provenance)
+#   docs/figures/*
+# numpy 2.3.5, pandas 2.3.3, scipy 1.16.3, matplotlib 3.11.2.
+# These are the CPU analysis pins, NOT Kaggle kernel pins (see
+# requirements-kaggle.txt for the GPU kernel environment).
+# Pins also resolve on Python 3.11 / 3.12 (CI matrix).
+
+numpy==2.3.5
+pandas==2.3.3
+scipy==1.16.3
+matplotlib==3.11.2
+
+# Optional test runner (tests are stdlib unittest; pytest not required):
+# pytest

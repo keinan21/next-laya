@@ -1,0 +1,50 @@
+{
+  "mode": "torchrun_two_gpu",
+  "world_size": 2,
+  "event": "complete",
+  "merged_verified": true,
+  "ranks": {
+    "0": {
+      "time": "2026-12-29T11:35:15.055968+00:00",
+      "event": "complete",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "completed": 2,
+      "counts": {
+        "ok": 1,
+        "unsupported": 1
+      },
+      "elapsed_seconds": 0.0
+    },
+    "1": {
+      "time": "2026-12-29T11:35:15.071144+00:00",
+      "event": "complete",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "completed": 1,
+      "counts": {
+        "ok": 1
+      },
+      "elapsed_seconds": 0.1
+    }
+  },
+  "rank0": {
+    "time": "2026-12-29T11:35:15.055968+00:00",
+    "event": "complete",
+    "engine": "jev_next_laya_engine:NextLayaEngine",
+    "completed": 2,
+    "counts": {
+      "ok": 1,
+      "unsupported": 1
+    },
+    "elapsed_seconds": 0.0
+  },
+  "rank1": {
+    "time": "2026-12-29T11:35:15.071144+00:00",
+    "event": "complete",
+    "engine": "jev_next_laya_engine:NextLayaEngine",
+    "completed": 1,
+    "counts": {
+      "ok": 1
+    },
+    "elapsed_seconds": 0.1
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "stage": "after",
+  "splits": [
+    "dev",
+    "test"
+  ],
+  "counts": {
+    "dev": 15621,
+    "test": 21399
+  },
+  "rank_info": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "world_size": 2,
+      "device_count": 2,
+      "counts": {
+        "dev": 7811,
+        "test": 10700
+      },
+      "truncated_counts": {
+        "dev": 1542,
+        "test": 3627
+      },
+      "oom_events": 0,
+      "seconds": 185.8,
+      "peak_allocated_mb": 1786.6,
+      "peak_reserved_mb": 2363.5
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "device_index": 1,
+      "device_name": "Tesla T4",
+      "world_size": 2,
+      "device_count": 2,
+      "counts": {
+        "dev": 7810,
+        "test": 10699
+      },
+      "truncated_counts": {
+        "dev": 1519,
+        "test": 3613
+      },
+      "oom_events": 0,
+      "seconds": 186.1,
+      "peak_allocated_mb": 1783.1,
+      "peak_reserved_mb": 2374.0
+    }
+  ],
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "world_size": 2,
+  "truncated": {
+    "dev": 3061,
+    "test": 7240
+  },
+  "overall": [
+    {
+      "split": "dev",
+      "group": "overall",
+      "name": "all",
+      "n": 15621,
+      "loss": 0.7860106374925103,
+      "accuracy": 0.4714166826707637,
+      "mean_confidence": 0.7557102181915386,
+      "ece": 0.2842935355207733,
+      "brier": 0.3134424684696035,
+      "brier_top1": 0.3226969752581078,
+      "truncated": 3061,
+      "truncated_pct": 19.59541642660521
+    },
+    {
+      "split": "test",
+      "group": "overall",
+      "name": "all",
+      "n": 21399,
+      "loss": 0.5538183392069229,
+      "accuracy": 0.5811019206504977,
+      "mean_confidence": 0.8367865569858379,
+      "ece": 0.25591331005187157,
+      "brier": 0.19839786033122145,
+      "brier_top1": 0.2790494984929761,
+      "truncated": 7240,
+      "truncated_pct": 33.83335669891117
+    }
+  ],
+  "model_info": {
+    "ckpt": "/kaggle/working/laya-donor-a2/ckpt_final",
+    "model_type": "DecisionModel",
+    "param_total": 321908995,
+    "param_encoder": 306939648,
+    "param_head": 14969347,
+    "param_expected_approx_321_9m": 321900000,
+    "param_total_matches_approx": true,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 256000,
+    "tokenizer_specials": {
+      "cls": 2,
+      "sep": 1,
+      "pad": 0,
+      "mask": 4
+    },
+    "tokenizer_probe_len": 8,
+    "cfg_max_len": 512,
+    "cfg_head_max_len": 256,
+    "cfg_temperature": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cfg_temperature_expected_1_1_1": true,
+    "temperature_primary_metrics": "raw softmax, no temperature scaling",
+    "max_len_used": 512,
+    "head_max_len_used": 256,
+    "flex_disabled_mods": [],
+    "torch_dtype_after_load": "float32"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "laya": "0.7.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.1.3",
+    "pyarrow": "23.0.1"
+  },
+  "runtime_seconds": 200.3,
+  "metrics_file": "metrics.csv",
+  "pred_files": [
+    "pred_rows_dev.jsonl.gz",
+    "pred_rows_test.jsonl.gz"
+  ],
+  "max_len": 512,
+  "head_max_len": 256,
+  "batch_per_gpu": 16,
+  "amp": true,
+  "raw_probabilities_only": true
+}

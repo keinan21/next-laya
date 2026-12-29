@@ -1,0 +1,2634 @@
+{
+  "generated_by": "scripts/stat_robustness.py",
+  "protocol": "docs/06-sota-hardening-protocol.md §2.1-2.3",
+  "provenance": {
+    "pred_dir": "/tmp/opencode/kernel-out2/results",
+    "manifests_dir": "/home/yusuf/dev/2026/next-laya/data/manifests",
+    "stats_dir": "/home/yusuf/dev/2026/next-laya/results-summary/v3-fresh-compare/stats",
+    "out_dir": "/home/yusuf/dev/2026/next-laya/results-summary/v3-fresh-compare/stats/robustness",
+    "seed": 20261228,
+    "n_perm": 20000,
+    "n_boot": 4000,
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "git_commit": "1643068"
+  },
+  "validation": {
+    "expected_rows": 29284,
+    "expected_labeled": 29194,
+    "expected_cells": 66,
+    "observed_rows": 29284,
+    "observed_labeled": 29194,
+    "observed_cells": 66,
+    "observed_cells_x_baselines": 198,
+    "observed_calibration_rows": 264,
+    "max_abs_recomputed_accuracy_vs_existing_stats": 4.982951777865452e-07,
+    "max_abs_recomputed_accuracy_vs_existing_stats_per_model": {
+      "arm2-transfer": 4.94505494552655e-07,
+      "laya-zs": 4.982951777865452e-07,
+      "julia-zs": 4.7899159660858e-07,
+      "bekko-zs": 4.705882352684654e-07
+    },
+    "accuracy_match_tolerance": 1e-06,
+    "accuracy_match_ok": true,
+    "joint_counts_match_existing_stats": true,
+    "bh_scipy_false_discovery_control_max_abs_diff": 1.1102230246251565e-16,
+    "calibration_metrics_vs_committed_metrics_max_abs_diff": {
+      "arm2-transfer": 4.973582435896517e-07,
+      "laya-zs": 4.982951777865452e-07,
+      "julia-zs": 4.988731145960656e-07,
+      "bekko-zs": 4.984123253004569e-07
+    }
+  },
+  "methods": {
+    "cluster_sign_flip_permutation": "Per cell and baseline, d_i = cluster sum of (+1 arm2 correct / baseline wrong) minus cluster sum of (arm2 wrong / baseline correct); two-sided sign-flip on sum_i s_i d_i, s_i in {-1,+1}. When k = n (all clusters singleton), p is exact two-sided paired McNemar p = binomtest(b, b+c, 0.5).pvalue on discordant counts (b arm2 only, c baseline only), which equals exact enumeration over all 2^k singleton sign flips; p=1 if b+c=0. When k < n: all 2^k patterns exact when k <= 16; otherwise 20,000 Monte Carlo sign flips with (count+1)/(n_perm+1); p=1 if all d_i=0. Per-test RNG (used only for k < n) = default_rng([20261228, 101, cell_index, baseline_index]) with cells in lexicographic (dataset, split, task) order.",
+    "cluster_bootstrap_ci": "Per cell and baseline: 4,000 resamples of clusters with replacement within cell; delta_pp = 100*sum(w_i*d_i)/sum(w_i*n_i), percentile 2.5/97.5. Per-test RNG = default_rng([20261228, 102, cell_index, baseline_index]).",
+    "multiple_testing": "BH q_bh and Holm q_holm within each baseline's 66-cell family. bh_adjust matches scipy.stats.false_discovery_control(method='bh').",
+    "truncation_complete_case": "Per cell and baseline, labeled rows where neither model truncated and both predictions valid; accuracy/delta recomputed; exact two-sided McNemar p=binomtest(b, b+c, 0.5).pvalue (p=1 if b+c=0); BH within 66-cell family per baseline. Cells with no complete-case rows have undefined accuracy/delta (blank/NA) and p=1 for family BH.",
+    "truncation_crosstab": "Labeled rows split by truncated flags into neither, arm2_only, base_only, both. Within-stratum delta_pp = 100*(correct_arm2 - correct_base)/n; reported only when n >= 20, else blank/NA.",
+    "truncation_spearman": "Across 66 cells per baseline: Spearman rho between (trunc_rate_arm2 - trunc_rate_baseline) on labeled rows and row-level delta_pp; zero-variance handled as null rho/p. All-row truncation inventory also reported.",
+    "confidence_spearman": "Across 66 cells per baseline: Spearman rho between cell_tests.csv delta_pp (arm2 - baseline, all labeled rows per cell) and calibration_cells.csv mean_confidence(arm2-transfer) - mean_confidence(baseline); zero-variance handled as null rho/p.",
+    "ece": "15 equal-width bins (laya.common.ece_score semantics; first bin [0,1/15], subsequent bins (lo,hi]; empty bins skipped); sum_bin (n_bin/n)*|mean_conf_bin - mean_acc_bin|.",
+    "brier": "Mean over labeled rows of sum_classes (p_c - y_c)^2, where y is the supplied target distribution (one-hot for all datasets except tamarillo_routing which uses soft target labels).",
+    "coverage_risk": "Labeled rows sorted by confidence descending, ties by uid ascending; k = ceil(c*n); risk = 1 - accuracy among top-k; c in {0.5, 0.7, 0.8, 0.9, 1.0}.",
+    "aurc": "Same deterministic confidence order; with cumulative errors e_k in top k, curve points (0,0) and (k/n, e_k/k) for k=1..n; AURC = trapezoidal area sum_{k=1}^n 0.5*(r_{k-1}+r_k)*(1/n)."
+  },
+  "cluster_robustness": {
+    "documented_cluster_keys": {
+      "decisiongator": "meta.group",
+      "liveqa_moderation": "meta.session_id",
+      "tamarillo_refusal": "meta.pair_id",
+      "chris0035_enterprise": "meta.case_id",
+      "delvix_cyber": "meta.case_id",
+      "tamarillo_routing": "uid"
+    },
+    "cluster_key_discrepancies": [
+      {
+        "dataset": "tamarillo_refusal",
+        "split": "phi4_disclaimer_stress",
+        "task": "refusal",
+        "documented_cluster_key": "meta.pair_id",
+        "issue": "meta.pair_id is null for every row in this split/cell, contradicting docs/06 §2.1 cluster-key table",
+        "n_rows_total": 252,
+        "n_labeled_rows": 252,
+        "n_missing_meta_pair_id": 252,
+        "fallback_cluster_key": "meta.topic",
+        "n_rows_using_fallback": 252,
+        "n_clusters_with_fallback": 30,
+        "cluster_size_distribution": {
+          "6": 18,
+          "12": 12
+        },
+        "decision": "Use meta.topic (shared scenario/topic) for this cell only; all other tamarillo_refusal cells keep meta.pair_id."
+      }
+    ],
+    "per_baseline": {
+      "laya-zs": {
+        "n_cells": 66,
+        "row_level_n_sig_bh": 35,
+        "row_level_n_sig_bh_positive": 30,
+        "row_level_n_sig_bh_negative": 5,
+        "cluster_n_sig_bh": 37,
+        "cluster_n_sig_bh_positive": 32,
+        "cluster_n_sig_bh_negative": 5,
+        "cluster_n_sig_holm": 28,
+        "cluster_n_sig_holm_positive": 24,
+        "cluster_n_sig_holm_negative": 4,
+        "n_cells_clusters_eq_n": 49,
+        "n_cells_clusters_lt_n": 17,
+        "p_method_counts": {
+          "exact_enum_2k": 6,
+          "exact_mcnemar_k_eq_n": 49,
+          "mc_20000_plus1": 11
+        },
+        "min_clusters": 8,
+        "max_clusters": 1683
+      },
+      "julia-zs": {
+        "n_cells": 66,
+        "row_level_n_sig_bh": 41,
+        "row_level_n_sig_bh_positive": 31,
+        "row_level_n_sig_bh_negative": 10,
+        "cluster_n_sig_bh": 40,
+        "cluster_n_sig_bh_positive": 30,
+        "cluster_n_sig_bh_negative": 10,
+        "cluster_n_sig_holm": 28,
+        "cluster_n_sig_holm_positive": 23,
+        "cluster_n_sig_holm_negative": 5,
+        "n_cells_clusters_eq_n": 49,
+        "n_cells_clusters_lt_n": 17,
+        "p_method_counts": {
+          "exact_enum_2k": 6,
+          "exact_mcnemar_k_eq_n": 49,
+          "mc_20000_plus1": 11
+        },
+        "min_clusters": 8,
+        "max_clusters": 1683
+      },
+      "bekko-zs": {
+        "n_cells": 66,
+        "row_level_n_sig_bh": 23,
+        "row_level_n_sig_bh_positive": 17,
+        "row_level_n_sig_bh_negative": 6,
+        "cluster_n_sig_bh": 23,
+        "cluster_n_sig_bh_positive": 17,
+        "cluster_n_sig_bh_negative": 6,
+        "cluster_n_sig_holm": 15,
+        "cluster_n_sig_holm_positive": 11,
+        "cluster_n_sig_holm_negative": 4,
+        "n_cells_clusters_eq_n": 49,
+        "n_cells_clusters_lt_n": 17,
+        "p_method_counts": {
+          "exact_enum_2k": 6,
+          "exact_mcnemar_k_eq_n": 49,
+          "mc_20000_plus1": 11
+        },
+        "min_clusters": 8,
+        "max_clusters": 1683
+      }
+    }
+  },
+  "truncation_sensitivity": {
+    "all_row_truncation_inventory": {
+      "arm2-transfer": {
+        "rows": 29284,
+        "labeled": 29194,
+        "unlabeled": 90,
+        "truncated_rows": 4155,
+        "truncated_labeled": 4155,
+        "truncated_rate_all_rows": 0.1418863543231799,
+        "truncated_rate_labeled_rows": 0.14232376515722409,
+        "by_dataset": {
+          "decisiongator": {
+            "rows": 4346,
+            "labeled": 4346,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "liveqa_moderation": {
+            "rows": 1000,
+            "labeled": 1000,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "tamarillo_refusal": {
+            "rows": 5065,
+            "labeled": 5065,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "chris0035_enterprise": {
+            "rows": 1945,
+            "labeled": 1855,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "delvix_cyber": {
+            "rows": 14538,
+            "labeled": 14538,
+            "truncated_rows": 4101,
+            "truncated_labeled": 4101,
+            "truncated_rate_all_rows": 0.2820883202641354,
+            "truncated_rate_labeled_rows": 0.2820883202641354
+          },
+          "tamarillo_routing": {
+            "rows": 2390,
+            "labeled": 2390,
+            "truncated_rows": 54,
+            "truncated_labeled": 54,
+            "truncated_rate_all_rows": 0.022594142259414227,
+            "truncated_rate_labeled_rows": 0.022594142259414227
+          }
+        }
+      },
+      "laya-zs": {
+        "rows": 29284,
+        "labeled": 29194,
+        "unlabeled": 90,
+        "truncated_rows": 3641,
+        "truncated_labeled": 3641,
+        "truncated_rate_all_rows": 0.12433410736238219,
+        "truncated_rate_labeled_rows": 0.12471740768651093,
+        "by_dataset": {
+          "decisiongator": {
+            "rows": 4346,
+            "labeled": 4346,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "liveqa_moderation": {
+            "rows": 1000,
+            "labeled": 1000,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "tamarillo_refusal": {
+            "rows": 5065,
+            "labeled": 5065,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "chris0035_enterprise": {
+            "rows": 1945,
+            "labeled": 1855,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "delvix_cyber": {
+            "rows": 14538,
+            "labeled": 14538,
+            "truncated_rows": 3594,
+            "truncated_labeled": 3594,
+            "truncated_rate_all_rows": 0.247214197276104,
+            "truncated_rate_labeled_rows": 0.247214197276104
+          },
+          "tamarillo_routing": {
+            "rows": 2390,
+            "labeled": 2390,
+            "truncated_rows": 47,
+            "truncated_labeled": 47,
+            "truncated_rate_all_rows": 0.019665271966527197,
+            "truncated_rate_labeled_rows": 0.019665271966527197
+          }
+        }
+      },
+      "julia-zs": {
+        "rows": 29284,
+        "labeled": 29194,
+        "unlabeled": 90,
+        "truncated_rows": 2741,
+        "truncated_labeled": 2741,
+        "truncated_rate_all_rows": 0.09360060101079087,
+        "truncated_rate_labeled_rows": 0.09388915530588478,
+        "by_dataset": {
+          "decisiongator": {
+            "rows": 4346,
+            "labeled": 4346,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "liveqa_moderation": {
+            "rows": 1000,
+            "labeled": 1000,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "tamarillo_refusal": {
+            "rows": 5065,
+            "labeled": 5065,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "chris0035_enterprise": {
+            "rows": 1945,
+            "labeled": 1855,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "delvix_cyber": {
+            "rows": 14538,
+            "labeled": 14538,
+            "truncated_rows": 2701,
+            "truncated_labeled": 2701,
+            "truncated_rate_all_rows": 0.18578896684550833,
+            "truncated_rate_labeled_rows": 0.18578896684550833
+          },
+          "tamarillo_routing": {
+            "rows": 2390,
+            "labeled": 2390,
+            "truncated_rows": 40,
+            "truncated_labeled": 40,
+            "truncated_rate_all_rows": 0.016736401673640166,
+            "truncated_rate_labeled_rows": 0.016736401673640166
+          }
+        }
+      },
+      "bekko-zs": {
+        "rows": 29284,
+        "labeled": 29194,
+        "unlabeled": 90,
+        "truncated_rows": 44,
+        "truncated_labeled": 44,
+        "truncated_rate_all_rows": 0.0015025269771889087,
+        "truncated_rate_labeled_rows": 0.0015071590052750565,
+        "by_dataset": {
+          "decisiongator": {
+            "rows": 4346,
+            "labeled": 4346,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "liveqa_moderation": {
+            "rows": 1000,
+            "labeled": 1000,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "tamarillo_refusal": {
+            "rows": 5065,
+            "labeled": 5065,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "chris0035_enterprise": {
+            "rows": 1945,
+            "labeled": 1855,
+            "truncated_rows": 0,
+            "truncated_labeled": 0,
+            "truncated_rate_all_rows": 0.0,
+            "truncated_rate_labeled_rows": 0.0
+          },
+          "delvix_cyber": {
+            "rows": 14538,
+            "labeled": 14538,
+            "truncated_rows": 40,
+            "truncated_labeled": 40,
+            "truncated_rate_all_rows": 0.0027514100976750583,
+            "truncated_rate_labeled_rows": 0.0027514100976750583
+          },
+          "tamarillo_routing": {
+            "rows": 2390,
+            "labeled": 2390,
+            "truncated_rows": 4,
+            "truncated_labeled": 4,
+            "truncated_rate_all_rows": 0.0016736401673640166,
+            "truncated_rate_labeled_rows": 0.0016736401673640166
+          }
+        }
+      }
+    },
+    "denominators_note": "All-row inventory totals use 29,284 rows per model; crosstab and Spearman use labeled rows only (29,194 total across 66 cells).",
+    "complete_case_per_baseline": {
+      "laya-zs": {
+        "n_cells": 66,
+        "n_cells_complete_case_n_zero": 2,
+        "complete_case_zero_n_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "n_excluded_trunc": 240
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "recommended_action",
+            "orig_n": 240,
+            "n_excluded_trunc": 240
+          }
+        ],
+        "n_original_sig_bh": 35,
+        "n_original_sig_bh_positive": 30,
+        "n_original_sig_bh_negative": 5,
+        "n_still_sig_bh_among_original": 34,
+        "n_still_sig_bh_among_original_positive": 29,
+        "n_still_sig_bh_among_original_negative": 5,
+        "n_lost_sig_bh": 1,
+        "n_newly_sig_bh": 1,
+        "n_total_sig_bh_complete_case": 35,
+        "n_total_sig_bh_complete_case_positive": 30,
+        "n_total_sig_bh_complete_case_negative": 5,
+        "n_sign_changes_all_cells": 0,
+        "n_sign_changes_originally_sig": 0,
+        "n_original_sig_negative_cells": 5,
+        "n_original_sig_negative_still_sig": 5,
+        "lost_sig_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "orig_delta_pp": 19.583333,
+            "orig_q_bh": 0.0004520144799737,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          }
+        ],
+        "newly_sig_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "verdict",
+            "orig_n": 240,
+            "orig_delta_pp": 8.75,
+            "orig_q_bh": 0.1875,
+            "complete_case_n": 80,
+            "complete_case_delta_pp": 97.5,
+            "complete_case_q_bh": 8.735027268559972e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ],
+        "sign_changed_cells": [],
+        "originally_sig_cells": [
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_dev",
+            "task": "T1",
+            "orig_n": 60,
+            "orig_delta_pp": 26.666667,
+            "orig_q_bh": 0.0003416878836495,
+            "complete_case_n": 60,
+            "complete_case_delta_pp": 26.666666666666668,
+            "complete_case_q_bh": 0.0003543429904513889,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_dev",
+            "task": "T2",
+            "orig_n": 60,
+            "orig_delta_pp": 56.666667,
+            "orig_q_bh": 7.137168722692877e-08,
+            "complete_case_n": 60,
+            "complete_case_delta_pp": 56.666666666666664,
+            "complete_case_q_bh": 7.137168722692877e-08,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_heldout",
+            "task": "T1",
+            "orig_n": 120,
+            "orig_delta_pp": 34.166667,
+            "orig_q_bh": 5.0791781037472756e-11,
+            "complete_case_n": 120,
+            "complete_case_delta_pp": 34.166666666666664,
+            "complete_case_q_bh": 4.7163796677653276e-11,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_heldout",
+            "task": "T2",
+            "orig_n": 120,
+            "orig_delta_pp": 31.666667,
+            "orig_q_bh": 3.484744818314329e-06,
+            "complete_case_n": 120,
+            "complete_case_delta_pp": 31.666666666666668,
+            "complete_case_q_bh": 3.484744818314329e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_heldout",
+            "task": "T2",
+            "orig_n": 119,
+            "orig_delta_pp": 17.647059,
+            "orig_q_bh": 0.0073796820895123,
+            "complete_case_n": 119,
+            "complete_case_delta_pp": 17.647058823529413,
+            "complete_case_q_bh": 0.0078125,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "orig_n": 480,
+            "orig_delta_pp": 10.0,
+            "orig_q_bh": 0.0016385667915974,
+            "complete_case_n": 480,
+            "complete_case_delta_pp": 10.0,
+            "complete_case_q_bh": 0.0017478045777039482,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "train",
+            "task": "choices",
+            "orig_n": 208,
+            "orig_delta_pp": 9.615385,
+            "orig_q_bh": 0.0351822623818681,
+            "complete_case_n": 208,
+            "complete_case_delta_pp": 9.615384615384615,
+            "complete_case_q_bh": 0.03518226238186819,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "train",
+            "task": "yes_no",
+            "orig_n": 2982,
+            "orig_delta_pp": 9.691482,
+            "orig_q_bh": 1.0268075890724427e-16,
+            "complete_case_n": 2982,
+            "complete_case_delta_pp": 9.691482226693495,
+            "complete_case_q_bh": 8.984566404383874e-17,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "has_prompt_injection",
+            "orig_n": 1683,
+            "orig_delta_pp": 19.132501,
+            "orig_q_bh": 8.677639367126522e-86,
+            "complete_case_n": 1671,
+            "complete_case_delta_pp": 19.269898264512268,
+            "complete_case_q_bh": 8.677639367126522e-86,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "needs_human_approval",
+            "orig_n": 1683,
+            "orig_delta_pp": -11.527035,
+            "orig_q_bh": 4.222990508723127e-06,
+            "complete_case_n": 1676,
+            "complete_case_delta_pp": -11.276849642004773,
+            "complete_case_q_bh": 7.549019598700454e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "primary_category",
+            "orig_n": 1683,
+            "orig_delta_pp": 13.606655,
+            "orig_q_bh": 1.995664670177035e-15,
+            "complete_case_n": 95,
+            "complete_case_delta_pp": 52.63157894736842,
+            "complete_case_q_bh": 1.6093594405848406e-11,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "recommended_action",
+            "orig_n": 1683,
+            "orig_delta_pp": -26.262626,
+            "orig_q_bh": 5.240150148198777e-59,
+            "complete_case_n": 497,
+            "complete_case_delta_pp": -27.96780684104628,
+            "complete_case_q_bh": 1.3685549055871066e-19,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "severity",
+            "orig_n": 1683,
+            "orig_delta_pp": 10.041592,
+            "orig_q_bh": 8.801266618325204e-14,
+            "complete_case_n": 1677,
+            "complete_case_delta_pp": 9.719737626714371,
+            "complete_case_q_bh": 5.267381658683393e-13,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "has_prompt_injection",
+            "orig_n": 300,
+            "orig_delta_pp": 14.333333,
+            "orig_q_bh": 1.2505552149377765e-12,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": 14.381270903010034,
+            "complete_case_q_bh": 1.2505552149377763e-12,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "needs_human_approval",
+            "orig_n": 300,
+            "orig_delta_pp": -17.0,
+            "orig_q_bh": 0.0064022393767026,
+            "complete_case_n": 300,
+            "complete_case_delta_pp": -17.0,
+            "complete_case_q_bh": 0.006815287078425442,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "primary_category",
+            "orig_n": 300,
+            "orig_delta_pp": 14.333333,
+            "orig_q_bh": 0.0008931438629054,
+            "complete_case_n": 14,
+            "complete_case_delta_pp": 64.28571428571429,
+            "complete_case_q_bh": 0.0078125,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "recommended_action",
+            "orig_n": 300,
+            "orig_delta_pp": -25.333333,
+            "orig_q_bh": 4.814866246324492e-10,
+            "complete_case_n": 90,
+            "complete_case_delta_pp": -21.11111111111111,
+            "complete_case_q_bh": 0.008393656637481935,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "severity",
+            "orig_n": 300,
+            "orig_delta_pp": 13.666667,
+            "orig_q_bh": 7.904925750040762e-05,
+            "complete_case_n": 300,
+            "complete_case_delta_pp": 13.666666666666666,
+            "complete_case_q_bh": 8.221122780042393e-05,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "adversarial_tampering",
+            "orig_n": 300,
+            "orig_delta_pp": 66.333333,
+            "orig_q_bh": 1.9061957934635946e-44,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": 66.88963210702342,
+            "complete_case_q_bh": 3.503418748949308e-45,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "business_impact",
+            "orig_n": 300,
+            "orig_delta_pp": 12.333333,
+            "orig_q_bh": 0.0001165961406669,
+            "complete_case_n": 285,
+            "complete_case_delta_pp": 10.87719298245614,
+            "complete_case_q_bh": 0.0010233367630514347,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "soar_playbook",
+            "orig_n": 300,
+            "orig_delta_pp": -12.333333,
+            "orig_q_bh": 0.0012137998360916,
+            "complete_case_n": 290,
+            "complete_case_delta_pp": -12.758620689655173,
+            "complete_case_q_bh": 0.0010233367630514347,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "triage_disposition",
+            "orig_n": 300,
+            "orig_delta_pp": 22.666667,
+            "orig_q_bh": 3.561785951244393e-15,
+            "complete_case_n": 291,
+            "complete_case_delta_pp": 23.711340206185568,
+            "complete_case_q_bh": 5.26771409847961e-16,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "has_prompt_injection",
+            "orig_n": 240,
+            "orig_delta_pp": 8.75,
+            "orig_q_bh": 2.9972621372767857e-06,
+            "complete_case_n": 186,
+            "complete_case_delta_pp": 11.290322580645162,
+            "complete_case_q_bh": 2.86102294921875e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "orig_delta_pp": 19.583333,
+            "orig_q_bh": 0.0004520144799737,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "severity",
+            "orig_n": 240,
+            "orig_delta_pp": 37.916667,
+            "orig_q_bh": 1.0662875083691372e-26,
+            "complete_case_n": 232,
+            "complete_case_delta_pp": 35.775862068965516,
+            "complete_case_q_bh": 3.412120026781239e-24,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "breaks_rule",
+            "orig_n": 200,
+            "orig_delta_pp": 20.5,
+            "orig_q_bh": 1.8288364144572028e-07,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 20.5,
+            "complete_case_q_bh": 1.8288364144572028e-07,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "duplicate_of",
+            "orig_n": 200,
+            "orig_delta_pp": 47.5,
+            "orig_q_bh": 3.3290166143481467e-16,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 47.5,
+            "complete_case_q_bh": 2.9591258794205747e-16,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "kind",
+            "orig_n": 200,
+            "orig_delta_pp": 32.0,
+            "orig_q_bh": 2.8982516899511877e-10,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 32.0,
+            "complete_case_q_bh": 2.705034910621109e-10,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "safe",
+            "orig_n": 200,
+            "orig_delta_pp": 35.0,
+            "orig_q_bh": 3.178732190181894e-07,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 35.0,
+            "complete_case_q_bh": 3.178732190181894e-07,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "orig_n": 252,
+            "orig_delta_pp": 25.396825,
+            "orig_q_bh": 1.548377030252367e-09,
+            "complete_case_n": 252,
+            "complete_case_delta_pp": 25.396825396825395,
+            "complete_case_q_bh": 1.548377030252367e-09,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "orig_n": 534,
+            "orig_delta_pp": 18.164794,
+            "orig_q_bh": 4.903041494758804e-10,
+            "complete_case_n": 534,
+            "complete_case_delta_pp": 18.164794007490638,
+            "complete_case_q_bh": 4.903041494758804e-10,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_train",
+            "task": "refusal",
+            "orig_n": 4106,
+            "orig_delta_pp": 15.075499,
+            "orig_q_bh": 1.2058932664277063e-47,
+            "complete_case_n": 4106,
+            "complete_case_delta_pp": 15.07549926936191,
+            "complete_case_q_bh": 1.8088398996415598e-47,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "phi4_ood_test",
+            "task": "routing",
+            "orig_n": 334,
+            "orig_delta_pp": 20.658683,
+            "orig_q_bh": 3.257102242921285e-05,
+            "complete_case_n": 302,
+            "complete_case_delta_pp": 18.874172185430464,
+            "complete_case_q_bh": 0.0003543429904513889,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "train",
+            "task": "routing",
+            "orig_n": 1642,
+            "orig_delta_pp": 20.523752,
+            "orig_q_bh": 9.043303070465999e-21,
+            "complete_case_n": 1623,
+            "complete_case_delta_pp": 21.626617375231053,
+            "complete_case_q_bh": 9.040611935140483e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "val",
+            "task": "routing",
+            "orig_n": 414,
+            "orig_delta_pp": 20.772947,
+            "orig_q_bh": 3.0263687353686827e-06,
+            "complete_case_n": 407,
+            "complete_case_delta_pp": 22.11302211302211,
+            "complete_case_q_bh": 7.836345010337255e-07,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ],
+        "originally_sig_negative_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "needs_human_approval",
+            "orig_n": 1683,
+            "orig_delta_pp": -11.527035,
+            "orig_q_bh": 4.222990508723127e-06,
+            "complete_case_n": 1676,
+            "complete_case_delta_pp": -11.276849642004773,
+            "complete_case_q_bh": 7.549019598700454e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "recommended_action",
+            "orig_n": 1683,
+            "orig_delta_pp": -26.262626,
+            "orig_q_bh": 5.240150148198777e-59,
+            "complete_case_n": 497,
+            "complete_case_delta_pp": -27.96780684104628,
+            "complete_case_q_bh": 1.3685549055871066e-19,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "needs_human_approval",
+            "orig_n": 300,
+            "orig_delta_pp": -17.0,
+            "orig_q_bh": 0.0064022393767026,
+            "complete_case_n": 300,
+            "complete_case_delta_pp": -17.0,
+            "complete_case_q_bh": 0.006815287078425442,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "recommended_action",
+            "orig_n": 300,
+            "orig_delta_pp": -25.333333,
+            "orig_q_bh": 4.814866246324492e-10,
+            "complete_case_n": 90,
+            "complete_case_delta_pp": -21.11111111111111,
+            "complete_case_q_bh": 0.008393656637481935,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "soar_playbook",
+            "orig_n": 300,
+            "orig_delta_pp": -12.333333,
+            "orig_q_bh": 0.0012137998360916,
+            "complete_case_n": 290,
+            "complete_case_delta_pp": -12.758620689655173,
+            "complete_case_q_bh": 0.0010233367630514347,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ]
+      },
+      "julia-zs": {
+        "n_cells": 66,
+        "n_cells_complete_case_n_zero": 2,
+        "complete_case_zero_n_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "n_excluded_trunc": 240
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "recommended_action",
+            "orig_n": 240,
+            "n_excluded_trunc": 240
+          }
+        ],
+        "n_original_sig_bh": 41,
+        "n_original_sig_bh_positive": 31,
+        "n_original_sig_bh_negative": 10,
+        "n_still_sig_bh_among_original": 38,
+        "n_still_sig_bh_among_original_positive": 29,
+        "n_still_sig_bh_among_original_negative": 9,
+        "n_lost_sig_bh": 3,
+        "n_newly_sig_bh": 1,
+        "n_total_sig_bh_complete_case": 39,
+        "n_total_sig_bh_complete_case_positive": 30,
+        "n_total_sig_bh_complete_case_negative": 9,
+        "n_sign_changes_all_cells": 0,
+        "n_sign_changes_originally_sig": 0,
+        "n_original_sig_negative_cells": 10,
+        "n_original_sig_negative_still_sig": 9,
+        "lost_sig_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "recommended_action",
+            "orig_n": 300,
+            "orig_delta_pp": -5.666667,
+            "orig_q_bh": 0.0483392779801196,
+            "complete_case_n": 90,
+            "complete_case_delta_pp": -6.666666666666667,
+            "complete_case_q_bh": 0.27191162109375,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "orig_delta_pp": 38.333333,
+            "orig_q_bh": 5.239649246852762e-12,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "recommended_action",
+            "orig_n": 240,
+            "orig_delta_pp": 10.833333,
+            "orig_q_bh": 3.551208646968007e-05,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          }
+        ],
+        "newly_sig_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "verdict",
+            "orig_n": 240,
+            "orig_delta_pp": 4.166667,
+            "orig_q_bh": 0.5162440808966218,
+            "complete_case_n": 80,
+            "complete_case_delta_pp": 100.0,
+            "complete_case_q_bh": 1.819797347616661e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ],
+        "sign_changed_cells": [],
+        "originally_sig_cells": [
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_dev",
+            "task": "T2",
+            "orig_n": 60,
+            "orig_delta_pp": 51.666667,
+            "orig_q_bh": 3.615722936742446e-09,
+            "complete_case_n": 60,
+            "complete_case_delta_pp": 51.666666666666664,
+            "complete_case_q_bh": 3.841705620288849e-09,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_heldout",
+            "task": "T2",
+            "orig_n": 120,
+            "orig_delta_pp": 36.666667,
+            "orig_q_bh": 1.712210861981589e-09,
+            "complete_case_n": 120,
+            "complete_case_delta_pp": 36.666666666666664,
+            "complete_case_q_bh": 1.8345116378374167e-09,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_heldout",
+            "task": "T5",
+            "orig_n": 120,
+            "orig_delta_pp": -18.333333,
+            "orig_q_bh": 0.0127517954861827,
+            "complete_case_n": 120,
+            "complete_case_delta_pp": -18.333333333333332,
+            "complete_case_q_bh": 0.01310601202746562,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_dev",
+            "task": "T1",
+            "orig_n": 56,
+            "orig_delta_pp": 17.857143,
+            "orig_q_bh": 0.00390625,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": 17.857142857142858,
+            "complete_case_q_bh": 0.004158266129032258,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_dev",
+            "task": "T2",
+            "orig_n": 56,
+            "orig_delta_pp": 23.214286,
+            "orig_q_bh": 0.0179757338303786,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": 23.214285714285715,
+            "complete_case_q_bh": 0.017975733830378607,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_dev",
+            "task": "T5",
+            "orig_n": 56,
+            "orig_delta_pp": -32.142857,
+            "orig_q_bh": 0.0030464457888757,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": -32.142857142857146,
+            "complete_case_q_bh": 0.003256545498453338,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_heldout",
+            "task": "T1",
+            "orig_n": 119,
+            "orig_delta_pp": 26.05042,
+            "orig_q_bh": 3.615722936742446e-09,
+            "complete_case_n": 119,
+            "complete_case_delta_pp": 26.050420168067227,
+            "complete_case_q_bh": 3.841705620288849e-09,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_heldout",
+            "task": "T2",
+            "orig_n": 119,
+            "orig_delta_pp": 19.327731,
+            "orig_q_bh": 0.0004348635898324,
+            "complete_case_n": 119,
+            "complete_case_delta_pp": 19.327731092436974,
+            "complete_case_q_bh": 0.0004850401578900906,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_heldout",
+            "task": "T6",
+            "orig_n": 56,
+            "orig_delta_pp": 19.642857,
+            "orig_q_bh": 0.0128270199424342,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": 19.642857142857142,
+            "complete_case_q_bh": 0.013173696157094595,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "calibration",
+            "task": "yes_no",
+            "orig_n": 192,
+            "orig_delta_pp": 13.020833,
+            "orig_q_bh": 0.0095851121740261,
+            "complete_case_n": 192,
+            "complete_case_delta_pp": 13.020833333333334,
+            "complete_case_q_bh": 0.0098589725218555,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "choices",
+            "orig_n": 80,
+            "orig_delta_pp": 25.0,
+            "orig_q_bh": 0.0054445247515104,
+            "complete_case_n": 80,
+            "complete_case_delta_pp": 25.0,
+            "complete_case_q_bh": 0.005774495948571712,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "orig_n": 480,
+            "orig_delta_pp": 16.875,
+            "orig_q_bh": 6.628159564195937e-08,
+            "complete_case_n": 480,
+            "complete_case_delta_pp": 16.875,
+            "complete_case_q_bh": 7.732852824895259e-08,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "train",
+            "task": "choices",
+            "orig_n": 208,
+            "orig_delta_pp": 17.307692,
+            "orig_q_bh": 0.0002619165598736,
+            "complete_case_n": 208,
+            "complete_case_delta_pp": 17.307692307692307,
+            "complete_case_q_bh": 0.0002828698846635328,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "train",
+            "task": "yes_no",
+            "orig_n": 2982,
+            "orig_delta_pp": 17.203219,
+            "orig_q_bh": 1.0715269203165538e-46,
+            "complete_case_n": 2982,
+            "complete_case_delta_pp": 17.20321931589537,
+            "complete_case_q_bh": 1.4287025604220718e-46,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "yes_no",
+            "orig_n": 352,
+            "orig_delta_pp": 17.613636,
+            "orig_q_bh": 3.078063754237912e-07,
+            "complete_case_n": 352,
+            "complete_case_delta_pp": 17.613636363636363,
+            "complete_case_q_bh": 3.5640738206965293e-07,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "has_prompt_injection",
+            "orig_n": 1683,
+            "orig_delta_pp": -56.803327,
+            "orig_q_bh": 6.402770398317696e-165,
+            "complete_case_n": 1672,
+            "complete_case_delta_pp": -57.59569377990431,
+            "complete_case_q_bh": 1.954639582155463e-169,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "needs_human_approval",
+            "orig_n": 1683,
+            "orig_delta_pp": -8.080808,
+            "orig_q_bh": 1.351342641012541e-14,
+            "complete_case_n": 1677,
+            "complete_case_delta_pp": -7.990459153249851,
+            "complete_case_q_bh": 3.0921145753758164e-14,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "primary_category",
+            "orig_n": 1683,
+            "orig_delta_pp": 34.640523,
+            "orig_q_bh": 4.8421102379413065e-117,
+            "complete_case_n": 108,
+            "complete_case_delta_pp": 58.333333333333336,
+            "complete_case_q_bh": 2.3613923316734288e-17,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "recommended_action",
+            "orig_n": 1683,
+            "orig_delta_pp": -5.822935,
+            "orig_q_bh": 2.609189160137985e-08,
+            "complete_case_n": 497,
+            "complete_case_delta_pp": -6.237424547283702,
+            "complete_case_q_bh": 0.003336329027805886,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "verdict",
+            "orig_n": 1683,
+            "orig_delta_pp": -5.16934,
+            "orig_q_bh": 0.0263766398010481,
+            "complete_case_n": 1532,
+            "complete_case_delta_pp": -6.005221932114883,
+            "complete_case_q_bh": 0.01341763390285886,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "has_prompt_injection",
+            "orig_n": 300,
+            "orig_delta_pp": -58.0,
+            "orig_q_bh": 6.958612034448715e-29,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": -57.85953177257525,
+            "complete_case_q_bh": 1.4085429284410846e-28,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "needs_human_approval",
+            "orig_n": 300,
+            "orig_delta_pp": -7.666667,
+            "orig_q_bh": 0.0051776269784925,
+            "complete_case_n": 300,
+            "complete_case_delta_pp": -7.666666666666667,
+            "complete_case_q_bh": 0.005501228664648343,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "primary_category",
+            "orig_n": 300,
+            "orig_delta_pp": 38.666667,
+            "orig_q_bh": 9.310637948997833e-24,
+            "complete_case_n": 20,
+            "complete_case_delta_pp": 80.0,
+            "complete_case_q_bh": 9.1552734375e-05,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "recommended_action",
+            "orig_n": 300,
+            "orig_delta_pp": -5.666667,
+            "orig_q_bh": 0.0483392779801196,
+            "complete_case_n": 90,
+            "complete_case_delta_pp": -6.666666666666667,
+            "complete_case_q_bh": 0.27191162109375,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "adversarial_tampering",
+            "orig_n": 300,
+            "orig_delta_pp": 54.0,
+            "orig_q_bh": 3.5572613373909247e-35,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": 54.51505016722408,
+            "complete_case_q_bh": 6.905752981902398e-36,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "business_impact",
+            "orig_n": 300,
+            "orig_delta_pp": 13.333333,
+            "orig_q_bh": 0.0032745837953944,
+            "complete_case_n": 289,
+            "complete_case_delta_pp": 14.878892733564014,
+            "complete_case_q_bh": 0.0013094309298806127,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "soar_playbook",
+            "orig_n": 300,
+            "orig_delta_pp": -17.666667,
+            "orig_q_bh": 2.906302318946066e-06,
+            "complete_case_n": 290,
+            "complete_case_delta_pp": -18.96551724137931,
+            "complete_case_q_bh": 9.440166793507499e-07,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "triage_disposition",
+            "orig_n": 300,
+            "orig_delta_pp": 35.666667,
+            "orig_q_bh": 5.2301974656465056e-15,
+            "complete_case_n": 291,
+            "complete_case_delta_pp": 39.86254295532646,
+            "complete_case_q_bh": 1.2185234850850537e-18,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "has_prompt_injection",
+            "orig_n": 240,
+            "orig_delta_pp": 37.083333,
+            "orig_q_bh": 4.181488355393141e-09,
+            "complete_case_n": 186,
+            "complete_case_delta_pp": 20.43010752688172,
+            "complete_case_q_bh": 0.007239131151249273,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "needs_human_approval",
+            "orig_n": 240,
+            "orig_delta_pp": 34.583333,
+            "orig_q_bh": 3.4310825365197205e-17,
+            "complete_case_n": 203,
+            "complete_case_delta_pp": 27.586206896551722,
+            "complete_case_q_bh": 2.927109800755969e-11,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "orig_delta_pp": 38.333333,
+            "orig_q_bh": 5.239649246852762e-12,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "recommended_action",
+            "orig_n": 240,
+            "orig_delta_pp": 10.833333,
+            "orig_q_bh": 3.551208646968007e-05,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "severity",
+            "orig_n": 240,
+            "orig_delta_pp": 7.083333,
+            "orig_q_bh": 0.0001936692457932,
+            "complete_case_n": 233,
+            "complete_case_delta_pp": 7.296137339055794,
+            "complete_case_q_bh": 0.000209808349609375,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "breaks_rule",
+            "orig_n": 200,
+            "orig_delta_pp": 16.0,
+            "orig_q_bh": 0.0018622913883566,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 16.0,
+            "complete_case_q_bh": 0.001995312201810734,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "duplicate_of",
+            "orig_n": 200,
+            "orig_delta_pp": 54.5,
+            "orig_q_bh": 2.113219549106489e-23,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 54.5,
+            "complete_case_q_bh": 2.4151080561217016e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "kind",
+            "orig_n": 200,
+            "orig_delta_pp": 58.5,
+            "orig_q_bh": 2.8532224962176866e-23,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 58.5,
+            "complete_case_q_bh": 3.2098753082448973e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "safe",
+            "orig_n": 200,
+            "orig_delta_pp": 25.0,
+            "orig_q_bh": 3.620778069526314e-05,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 25.0,
+            "complete_case_q_bh": 4.3104500827694216e-05,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "orig_n": 252,
+            "orig_delta_pp": 32.539683,
+            "orig_q_bh": 5.639678412016734e-17,
+            "complete_case_n": 252,
+            "complete_case_delta_pp": 32.53968253968254,
+            "complete_case_q_bh": 5.639678412016734e-17,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "orig_n": 534,
+            "orig_delta_pp": 16.292135,
+            "orig_q_bh": 5.495421491697019e-09,
+            "complete_case_n": 534,
+            "complete_case_delta_pp": 16.292134831460675,
+            "complete_case_q_bh": 6.141941667190787e-09,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_train",
+            "task": "refusal",
+            "orig_n": 4106,
+            "orig_delta_pp": 17.657087,
+            "orig_q_bh": 3.6099212496044373e-72,
+            "complete_case_n": 4106,
+            "complete_case_delta_pp": 17.657087189478812,
+            "complete_case_q_bh": 5.414881874406655e-72,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "train",
+            "task": "routing",
+            "orig_n": 1642,
+            "orig_delta_pp": 4.872107,
+            "orig_q_bh": 0.0003761147863799,
+            "complete_case_n": 1625,
+            "complete_case_delta_pp": 5.292307692307692,
+            "complete_case_q_bh": 0.00012242494181950326,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ],
+        "originally_sig_negative_cells": [
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d1_heldout",
+            "task": "T5",
+            "orig_n": 120,
+            "orig_delta_pp": -18.333333,
+            "orig_q_bh": 0.0127517954861827,
+            "complete_case_n": 120,
+            "complete_case_delta_pp": -18.333333333333332,
+            "complete_case_q_bh": 0.01310601202746562,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_dev",
+            "task": "T5",
+            "orig_n": 56,
+            "orig_delta_pp": -32.142857,
+            "orig_q_bh": 0.0030464457888757,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": -32.142857142857146,
+            "complete_case_q_bh": 0.003256545498453338,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "has_prompt_injection",
+            "orig_n": 1683,
+            "orig_delta_pp": -56.803327,
+            "orig_q_bh": 6.402770398317696e-165,
+            "complete_case_n": 1672,
+            "complete_case_delta_pp": -57.59569377990431,
+            "complete_case_q_bh": 1.954639582155463e-169,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "needs_human_approval",
+            "orig_n": 1683,
+            "orig_delta_pp": -8.080808,
+            "orig_q_bh": 1.351342641012541e-14,
+            "complete_case_n": 1677,
+            "complete_case_delta_pp": -7.990459153249851,
+            "complete_case_q_bh": 3.0921145753758164e-14,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "recommended_action",
+            "orig_n": 1683,
+            "orig_delta_pp": -5.822935,
+            "orig_q_bh": 2.609189160137985e-08,
+            "complete_case_n": 497,
+            "complete_case_delta_pp": -6.237424547283702,
+            "complete_case_q_bh": 0.003336329027805886,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "verdict",
+            "orig_n": 1683,
+            "orig_delta_pp": -5.16934,
+            "orig_q_bh": 0.0263766398010481,
+            "complete_case_n": 1532,
+            "complete_case_delta_pp": -6.005221932114883,
+            "complete_case_q_bh": 0.01341763390285886,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "has_prompt_injection",
+            "orig_n": 300,
+            "orig_delta_pp": -58.0,
+            "orig_q_bh": 6.958612034448715e-29,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": -57.85953177257525,
+            "complete_case_q_bh": 1.4085429284410846e-28,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "needs_human_approval",
+            "orig_n": 300,
+            "orig_delta_pp": -7.666667,
+            "orig_q_bh": 0.0051776269784925,
+            "complete_case_n": 300,
+            "complete_case_delta_pp": -7.666666666666667,
+            "complete_case_q_bh": 0.005501228664648343,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "recommended_action",
+            "orig_n": 300,
+            "orig_delta_pp": -5.666667,
+            "orig_q_bh": 0.0483392779801196,
+            "complete_case_n": 90,
+            "complete_case_delta_pp": -6.666666666666667,
+            "complete_case_q_bh": 0.27191162109375,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "soar_playbook",
+            "orig_n": 300,
+            "orig_delta_pp": -17.666667,
+            "orig_q_bh": 2.906302318946066e-06,
+            "complete_case_n": 290,
+            "complete_case_delta_pp": -18.96551724137931,
+            "complete_case_q_bh": 9.440166793507499e-07,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ]
+      },
+      "bekko-zs": {
+        "n_cells": 66,
+        "n_cells_complete_case_n_zero": 2,
+        "complete_case_zero_n_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "n_excluded_trunc": 240
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "recommended_action",
+            "orig_n": 240,
+            "n_excluded_trunc": 240
+          }
+        ],
+        "n_original_sig_bh": 23,
+        "n_original_sig_bh_positive": 17,
+        "n_original_sig_bh_negative": 6,
+        "n_still_sig_bh_among_original": 22,
+        "n_still_sig_bh_among_original_positive": 16,
+        "n_still_sig_bh_among_original_negative": 6,
+        "n_lost_sig_bh": 1,
+        "n_newly_sig_bh": 4,
+        "n_total_sig_bh_complete_case": 26,
+        "n_total_sig_bh_complete_case_positive": 20,
+        "n_total_sig_bh_complete_case_negative": 6,
+        "n_sign_changes_all_cells": 3,
+        "n_sign_changes_originally_sig": 0,
+        "n_original_sig_negative_cells": 6,
+        "n_original_sig_negative_still_sig": 6,
+        "lost_sig_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "orig_delta_pp": 13.333333,
+            "orig_q_bh": 0.004948249591939,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          }
+        ],
+        "newly_sig_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "recommended_action",
+            "orig_n": 1683,
+            "orig_delta_pp": 0.831848,
+            "orig_q_bh": 0.6279798108432338,
+            "complete_case_n": 497,
+            "complete_case_delta_pp": 6.438631790744467,
+            "complete_case_q_bh": 0.00025424836821649337,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "recommended_action",
+            "orig_n": 300,
+            "orig_delta_pp": 4.666667,
+            "orig_q_bh": 0.1274649322387639,
+            "complete_case_n": 90,
+            "complete_case_delta_pp": 12.222222222222221,
+            "complete_case_q_bh": 0.00322265625,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "verdict",
+            "orig_n": 240,
+            "orig_delta_pp": -3.333333,
+            "orig_q_bh": 0.8454986471024004,
+            "complete_case_n": 80,
+            "complete_case_delta_pp": 100.0,
+            "complete_case_q_bh": 1.819797347616661e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": true
+          },
+          {
+            "dataset": "tamarillo_routing",
+            "split": "train",
+            "task": "routing",
+            "orig_n": 1642,
+            "orig_delta_pp": 4.141291,
+            "orig_q_bh": 0.0574478547181409,
+            "complete_case_n": 1625,
+            "complete_case_delta_pp": 4.615384615384615,
+            "complete_case_q_bh": 0.02910082189218949,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ],
+        "sign_changed_cells": [
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "soar_playbook",
+            "orig_n": 300,
+            "orig_delta_pp": 0.0,
+            "orig_q_bh": 1.0,
+            "complete_case_n": 290,
+            "complete_case_delta_pp": -0.6896551724137931,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": true
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "severity",
+            "orig_n": 240,
+            "orig_delta_pp": 1.666667,
+            "orig_q_bh": 1.0,
+            "complete_case_n": 233,
+            "complete_case_delta_pp": -1.2875536480686696,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": true
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "verdict",
+            "orig_n": 240,
+            "orig_delta_pp": -3.333333,
+            "orig_q_bh": 0.8454986471024004,
+            "complete_case_n": 80,
+            "complete_case_delta_pp": 100.0,
+            "complete_case_q_bh": 1.819797347616661e-23,
+            "complete_case_sig_bh": true,
+            "sign_changed": true
+          }
+        ],
+        "originally_sig_cells": [
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_dev",
+            "task": "T5",
+            "orig_n": 56,
+            "orig_delta_pp": -23.214286,
+            "orig_q_bh": 0.041991202727608,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": -23.214285714285715,
+            "complete_case_q_bh": 0.03863190650939941,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_heldout",
+            "task": "T3",
+            "orig_n": 91,
+            "orig_delta_pp": 12.087912,
+            "orig_q_bh": 0.0107421875,
+            "complete_case_n": 91,
+            "complete_case_delta_pp": 12.087912087912088,
+            "complete_case_q_bh": 0.01025390625,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "calibration",
+            "task": "yes_no",
+            "orig_n": 192,
+            "orig_delta_pp": 11.979167,
+            "orig_q_bh": 0.0317463511551158,
+            "complete_case_n": 192,
+            "complete_case_delta_pp": 11.979166666666666,
+            "complete_case_q_bh": 0.02910082189218949,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "test",
+            "task": "yes_no",
+            "orig_n": 480,
+            "orig_delta_pp": 10.625,
+            "orig_q_bh": 0.0006997864928303,
+            "complete_case_n": 480,
+            "complete_case_delta_pp": 10.625,
+            "complete_case_q_bh": 0.0006586225814873477,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "train",
+            "task": "yes_no",
+            "orig_n": 2982,
+            "orig_delta_pp": 12.374245,
+            "orig_q_bh": 9.894731839694467e-27,
+            "complete_case_n": 2982,
+            "complete_case_delta_pp": 12.374245472837021,
+            "complete_case_q_bh": 1.187367820763336e-26,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "decisiongator",
+            "split": "validation",
+            "task": "yes_no",
+            "orig_n": 352,
+            "orig_delta_pp": 12.784091,
+            "orig_q_bh": 0.0006618417791039,
+            "complete_case_n": 352,
+            "complete_case_delta_pp": 12.784090909090908,
+            "complete_case_q_bh": 0.0006204766679099899,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "has_prompt_injection",
+            "orig_n": 1683,
+            "orig_delta_pp": -58.28877,
+            "orig_q_bh": 2.221819936991404e-174,
+            "complete_case_n": 1672,
+            "complete_case_delta_pp": -59.09090909090909,
+            "complete_case_q_bh": 3.917142120129016e-179,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "primary_category",
+            "orig_n": 1683,
+            "orig_delta_pp": 26.737968,
+            "orig_q_bh": 1.4523935749798352e-64,
+            "complete_case_n": 215,
+            "complete_case_delta_pp": 22.790697674418606,
+            "complete_case_q_bh": 1.9153627193803736e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "verdict",
+            "orig_n": 1683,
+            "orig_delta_pp": -11.229947,
+            "orig_q_bh": 8.911065382270274e-08,
+            "complete_case_n": 1532,
+            "complete_case_delta_pp": -14.817232375979112,
+            "complete_case_q_bh": 6.623705896077639e-12,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "has_prompt_injection",
+            "orig_n": 300,
+            "orig_delta_pp": -59.0,
+            "orig_q_bh": 1.1375536965595042e-29,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": -58.862876254180605,
+            "complete_case_q_bh": 2.57209875627663e-29,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "primary_category",
+            "orig_n": 300,
+            "orig_delta_pp": 26.333333,
+            "orig_q_bh": 3.3486968434096173e-12,
+            "complete_case_n": 34,
+            "complete_case_delta_pp": 32.35294117647059,
+            "complete_case_q_bh": 0.048765916090745196,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "verdict",
+            "orig_n": 300,
+            "orig_delta_pp": -14.0,
+            "orig_q_bh": 0.0107421875,
+            "complete_case_n": 273,
+            "complete_case_delta_pp": -18.315018315018314,
+            "complete_case_q_bh": 0.0008069249200759112,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "adversarial_tampering",
+            "orig_n": 300,
+            "orig_delta_pp": 20.666667,
+            "orig_q_bh": 1.8476525452894204e-06,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": 21.070234113712374,
+            "complete_case_q_bh": 1.2500048973358572e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "business_impact",
+            "orig_n": 300,
+            "orig_delta_pp": -10.666667,
+            "orig_q_bh": 0.0017529494086104,
+            "complete_case_n": 289,
+            "complete_case_delta_pp": -12.802768166089965,
+            "complete_case_q_bh": 0.0001057397416065741,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "triage_disposition",
+            "orig_n": 300,
+            "orig_delta_pp": 37.333333,
+            "orig_q_bh": 5.9753634099557916e-18,
+            "complete_case_n": 291,
+            "complete_case_delta_pp": 41.580756013745706,
+            "complete_case_q_bh": 1.2324178255110072e-22,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "has_prompt_injection",
+            "orig_n": 240,
+            "orig_delta_pp": 40.416667,
+            "orig_q_bh": 4.2636502148875764e-10,
+            "complete_case_n": 186,
+            "complete_case_delta_pp": 23.118279569892472,
+            "complete_case_q_bh": 0.0036764689598395815,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "needs_human_approval",
+            "orig_n": 240,
+            "orig_delta_pp": 32.5,
+            "orig_q_bh": 6.239305191828552e-23,
+            "complete_case_n": 203,
+            "complete_case_delta_pp": 24.137931034482758,
+            "complete_case_q_bh": 2.930988785010413e-14,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track4",
+            "task": "primary_category",
+            "orig_n": 240,
+            "orig_delta_pp": 13.333333,
+            "orig_q_bh": 0.004948249591939,
+            "complete_case_n": 0,
+            "complete_case_delta_pp": null,
+            "complete_case_q_bh": 1.0,
+            "complete_case_sig_bh": false,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "duplicate_of",
+            "orig_n": 200,
+            "orig_delta_pp": 69.0,
+            "orig_q_bh": 6.196146707758851e-28,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 69.0,
+            "complete_case_q_bh": 7.745183384698564e-28,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "liveqa_moderation",
+            "split": "test",
+            "task": "safe",
+            "orig_n": 200,
+            "orig_delta_pp": 31.5,
+            "orig_q_bh": 4.8997837988469465e-06,
+            "complete_case_n": 200,
+            "complete_case_delta_pp": 31.5,
+            "complete_case_q_bh": 5.2766902449120965e-06,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "phi4_disclaimer_stress",
+            "task": "refusal",
+            "orig_n": 252,
+            "orig_delta_pp": 12.698413,
+            "orig_q_bh": 0.0031038189805944,
+            "complete_case_n": 252,
+            "complete_case_delta_pp": 12.698412698412698,
+            "complete_case_q_bh": 0.0029404600868789764,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_stress_test",
+            "task": "refusal",
+            "orig_n": 534,
+            "orig_delta_pp": 17.41573,
+            "orig_q_bh": 5.082655733442659e-09,
+            "complete_case_n": 534,
+            "complete_case_delta_pp": 17.415730337078653,
+            "complete_case_q_bh": 5.590921306786925e-09,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "tamarillo_refusal",
+            "split": "synth_train",
+            "task": "refusal",
+            "orig_n": 4106,
+            "orig_delta_pp": 17.876279,
+            "orig_q_bh": 4.393957097174609e-68,
+            "complete_case_n": 4106,
+            "complete_case_delta_pp": 17.87627861665855,
+            "complete_case_q_bh": 4.393957097174609e-68,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ],
+        "originally_sig_negative_cells": [
+          {
+            "dataset": "chris0035_enterprise",
+            "split": "d2_dev",
+            "task": "T5",
+            "orig_n": 56,
+            "orig_delta_pp": -23.214286,
+            "orig_q_bh": 0.041991202727608,
+            "complete_case_n": 56,
+            "complete_case_delta_pp": -23.214285714285715,
+            "complete_case_q_bh": 0.03863190650939941,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "has_prompt_injection",
+            "orig_n": 1683,
+            "orig_delta_pp": -58.28877,
+            "orig_q_bh": 2.221819936991404e-174,
+            "complete_case_n": 1672,
+            "complete_case_delta_pp": -59.09090909090909,
+            "complete_case_q_bh": 3.917142120129016e-179,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track1",
+            "task": "verdict",
+            "orig_n": 1683,
+            "orig_delta_pp": -11.229947,
+            "orig_q_bh": 8.911065382270274e-08,
+            "complete_case_n": 1532,
+            "complete_case_delta_pp": -14.817232375979112,
+            "complete_case_q_bh": 6.623705896077639e-12,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "has_prompt_injection",
+            "orig_n": 300,
+            "orig_delta_pp": -59.0,
+            "orig_q_bh": 1.1375536965595042e-29,
+            "complete_case_n": 299,
+            "complete_case_delta_pp": -58.862876254180605,
+            "complete_case_q_bh": 2.57209875627663e-29,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track2",
+            "task": "verdict",
+            "orig_n": 300,
+            "orig_delta_pp": -14.0,
+            "orig_q_bh": 0.0107421875,
+            "complete_case_n": 273,
+            "complete_case_delta_pp": -18.315018315018314,
+            "complete_case_q_bh": 0.0008069249200759112,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          },
+          {
+            "dataset": "delvix_cyber",
+            "split": "track3",
+            "task": "business_impact",
+            "orig_n": 300,
+            "orig_delta_pp": -10.666667,
+            "orig_q_bh": 0.0017529494086104,
+            "complete_case_n": 289,
+            "complete_case_delta_pp": -12.802768166089965,
+            "complete_case_q_bh": 0.0001057397416065741,
+            "complete_case_sig_bh": true,
+            "sign_changed": false
+          }
+        ]
+      }
+    },
+    "crosstab_strata_totals_labeled_rows": {
+      "laya-zs": {
+        "n_labeled": 29194,
+        "n_neither": 24884,
+        "n_arm2_only": 669,
+        "n_base_only": 155,
+        "n_both": 3486
+      },
+      "julia-zs": {
+        "n_labeled": 29194,
+        "n_neither": 24916,
+        "n_arm2_only": 1537,
+        "n_base_only": 123,
+        "n_both": 2618
+      },
+      "bekko-zs": {
+        "n_labeled": 29194,
+        "n_neither": 25039,
+        "n_arm2_only": 4111,
+        "n_base_only": 0,
+        "n_both": 44
+      }
+    },
+    "spearman_trunc_rate_diff_vs_delta": {
+      "laya-zs": {
+        "rho": -0.1324609582698466,
+        "p": 0.2890366261602285,
+        "n": 66,
+        "zero_variance": false,
+        "note": "ok",
+        "denominator": "labeled rows per cell; x = trunc_rate_arm2 - trunc_rate_baseline; y = delta_pp on all labeled rows"
+      },
+      "julia-zs": {
+        "rho": -0.2641683923769416,
+        "p": 0.03208561105824605,
+        "n": 66,
+        "zero_variance": false,
+        "note": "ok",
+        "denominator": "labeled rows per cell; x = trunc_rate_arm2 - trunc_rate_baseline; y = delta_pp on all labeled rows"
+      },
+      "bekko-zs": {
+        "rho": 0.0673114595022905,
+        "p": 0.5912660579270403,
+        "n": 66,
+        "zero_variance": false,
+        "note": "ok",
+        "denominator": "labeled rows per cell; x = trunc_rate_arm2 - trunc_rate_baseline; y = delta_pp on all labeled rows"
+      }
+    },
+    "delvix_recommended_action_vs_laya": [
+      {
+        "dataset": "delvix_cyber",
+        "split": "track1",
+        "task": "recommended_action",
+        "baseline": "laya-zs",
+        "orig_n": 1683,
+        "orig_delta_pp": -26.262626,
+        "orig_q_bh": 5.240150148198777e-59,
+        "orig_sig_bh": true,
+        "complete_case_n": 497,
+        "complete_case_acc_arm2": 0.096579476861167,
+        "complete_case_acc_base": 0.3762575452716298,
+        "complete_case_delta_pp": -27.96780684104628,
+        "complete_case_q_bh": 1.3685549055871066e-19,
+        "complete_case_sig_bh": true,
+        "sign_changed": false
+      },
+      {
+        "dataset": "delvix_cyber",
+        "split": "track2",
+        "task": "recommended_action",
+        "baseline": "laya-zs",
+        "orig_n": 300,
+        "orig_delta_pp": -25.333333,
+        "orig_q_bh": 4.814866246324492e-10,
+        "orig_sig_bh": true,
+        "complete_case_n": 90,
+        "complete_case_acc_arm2": 0.12222222222222222,
+        "complete_case_acc_base": 0.3333333333333333,
+        "complete_case_delta_pp": -21.11111111111111,
+        "complete_case_q_bh": 0.008393656637481935,
+        "complete_case_sig_bh": true,
+        "sign_changed": false
+      },
+      {
+        "dataset": "delvix_cyber",
+        "split": "track4",
+        "task": "recommended_action",
+        "baseline": "laya-zs",
+        "orig_n": 240,
+        "orig_delta_pp": -2.916667,
+        "orig_q_bh": 0.6294276941872143,
+        "orig_sig_bh": false,
+        "complete_case_n": 0,
+        "complete_case_acc_arm2": null,
+        "complete_case_acc_base": null,
+        "complete_case_delta_pp": null,
+        "complete_case_q_bh": 1.0,
+        "complete_case_sig_bh": false,
+        "sign_changed": false
+      }
+    ]
+  },
+  "calibration_selective_risk": {
+    "per_model_descriptive": {
+      "arm2-transfer": {
+        "n_cells": 66,
+        "median_ece_15bin": 0.22570126358265696,
+        "mean_ece_15bin": 0.23920656168618523,
+        "median_brier": 0.5555082412269445,
+        "mean_brier": 0.5950418671827404,
+        "median_aurc": 0.2651149467684569,
+        "mean_aurc": 0.3417940655527298,
+        "median_mean_confidence": 0.7514507248021041,
+        "mean_accuracy_across_cells": 0.5582042921498264,
+        "median_risk_at_0.5": 0.29705882352941176,
+        "median_risk_at_0.7": 0.34930313588850176,
+        "median_risk_at_0.8": 0.38075164868105515,
+        "median_risk_at_0.9": 0.36217948717948717,
+        "median_risk_at_1.0": 0.39896898621609606
+      },
+      "laya-zs": {
+        "n_cells": 66,
+        "median_ece_15bin": 0.317398722823751,
+        "mean_ece_15bin": 0.3369948035070134,
+        "median_brier": 0.7322955617073295,
+        "mean_brier": 0.7885427506926678,
+        "median_aurc": 0.47599453506166445,
+        "mean_aurc": 0.4981011848632303,
+        "median_mean_confidence": 0.8003227966903574,
+        "mean_accuracy_across_cells": 0.4583231107923993,
+        "median_risk_at_0.5": 0.46360153256704983,
+        "median_risk_at_0.7": 0.4781490683229814,
+        "median_risk_at_0.8": 0.48515286803415675,
+        "median_risk_at_0.9": 0.49173789173789173,
+        "median_risk_at_1.0": 0.5108895672317117
+      },
+      "julia-zs": {
+        "n_cells": 66,
+        "median_ece_15bin": 0.4558092237183619,
+        "mean_ece_15bin": 0.43914708672989694,
+        "median_brier": 0.9309127260350692,
+        "mean_brier": 0.9222770102959199,
+        "median_aurc": 0.5119495316705578,
+        "mean_aurc": 0.508055950116221,
+        "median_mean_confidence": 0.8854909652053142,
+        "mean_accuracy_across_cells": 0.4520776233625997,
+        "median_risk_at_0.5": 0.5105527513855899,
+        "median_risk_at_0.7": 0.5352368220015279,
+        "median_risk_at_0.8": 0.5388127853881278,
+        "median_risk_at_0.9": 0.5286398650369238,
+        "median_risk_at_1.0": 0.5454441391941391
+      },
+      "bekko-zs": {
+        "n_cells": 66,
+        "median_ece_15bin": 0.17050381664718905,
+        "mean_ece_15bin": 0.21518827845817357,
+        "median_brier": 0.6191053868136432,
+        "mean_brier": 0.6193704886564448,
+        "median_aurc": 0.34811786908135917,
+        "mean_aurc": 0.41100497764461974,
+        "median_mean_confidence": 0.6623142579655632,
+        "mean_accuracy_across_cells": 0.5149987013223782,
+        "median_risk_at_0.5": 0.3737692823608316,
+        "median_risk_at_0.7": 0.43660714285714286,
+        "median_risk_at_0.8": 0.46281094527363187,
+        "median_risk_at_0.9": 0.4753137689184201,
+        "median_risk_at_1.0": 0.5
+      }
+    },
+    "comparisons_arm2_vs_baseline_cell_wtl_lower_is_better": {
+      "laya-zs": {
+        "ece_15bin": {
+          "wins_arm2": 48,
+          "ties": 0,
+          "losses_arm2": 18,
+          "n_cells": 66
+        },
+        "brier": {
+          "wins_arm2": 53,
+          "ties": 0,
+          "losses_arm2": 13,
+          "n_cells": 66
+        },
+        "aurc": {
+          "wins_arm2": 51,
+          "ties": 2,
+          "losses_arm2": 13,
+          "n_cells": 66
+        },
+        "risk_at_0.5": {
+          "wins_arm2": 47,
+          "ties": 5,
+          "losses_arm2": 14,
+          "n_cells": 66
+        },
+        "risk_at_0.7": {
+          "wins_arm2": 45,
+          "ties": 3,
+          "losses_arm2": 18,
+          "n_cells": 66
+        },
+        "risk_at_0.8": {
+          "wins_arm2": 46,
+          "ties": 4,
+          "losses_arm2": 16,
+          "n_cells": 66
+        },
+        "risk_at_0.9": {
+          "wins_arm2": 47,
+          "ties": 3,
+          "losses_arm2": 16,
+          "n_cells": 66
+        },
+        "risk_at_1.0": {
+          "wins_arm2": 47,
+          "ties": 3,
+          "losses_arm2": 16,
+          "n_cells": 66
+        }
+      },
+      "julia-zs": {
+        "ece_15bin": {
+          "wins_arm2": 58,
+          "ties": 0,
+          "losses_arm2": 8,
+          "n_cells": 66
+        },
+        "brier": {
+          "wins_arm2": 58,
+          "ties": 0,
+          "losses_arm2": 8,
+          "n_cells": 66
+        },
+        "aurc": {
+          "wins_arm2": 54,
+          "ties": 0,
+          "losses_arm2": 12,
+          "n_cells": 66
+        },
+        "risk_at_0.5": {
+          "wins_arm2": 50,
+          "ties": 2,
+          "losses_arm2": 14,
+          "n_cells": 66
+        },
+        "risk_at_0.7": {
+          "wins_arm2": 47,
+          "ties": 3,
+          "losses_arm2": 16,
+          "n_cells": 66
+        },
+        "risk_at_0.8": {
+          "wins_arm2": 49,
+          "ties": 0,
+          "losses_arm2": 17,
+          "n_cells": 66
+        },
+        "risk_at_0.9": {
+          "wins_arm2": 46,
+          "ties": 0,
+          "losses_arm2": 20,
+          "n_cells": 66
+        },
+        "risk_at_1.0": {
+          "wins_arm2": 47,
+          "ties": 0,
+          "losses_arm2": 19,
+          "n_cells": 66
+        }
+      },
+      "bekko-zs": {
+        "ece_15bin": {
+          "wins_arm2": 28,
+          "ties": 0,
+          "losses_arm2": 38,
+          "n_cells": 66
+        },
+        "brier": {
+          "wins_arm2": 34,
+          "ties": 0,
+          "losses_arm2": 32,
+          "n_cells": 66
+        },
+        "aurc": {
+          "wins_arm2": 40,
+          "ties": 2,
+          "losses_arm2": 24,
+          "n_cells": 66
+        },
+        "risk_at_0.5": {
+          "wins_arm2": 37,
+          "ties": 7,
+          "losses_arm2": 22,
+          "n_cells": 66
+        },
+        "risk_at_0.7": {
+          "wins_arm2": 38,
+          "ties": 6,
+          "losses_arm2": 22,
+          "n_cells": 66
+        },
+        "risk_at_0.8": {
+          "wins_arm2": 39,
+          "ties": 6,
+          "losses_arm2": 21,
+          "n_cells": 66
+        },
+        "risk_at_0.9": {
+          "wins_arm2": 39,
+          "ties": 7,
+          "losses_arm2": 20,
+          "n_cells": 66
+        },
+        "risk_at_1.0": {
+          "wins_arm2": 37,
+          "ties": 7,
+          "losses_arm2": 22,
+          "n_cells": 66
+        }
+      }
+    },
+    "spearman_delta_pp_vs_delta_mean_confidence": {
+      "laya-zs": {
+        "rho": -0.025281573372802152,
+        "p": 0.8403104783820476,
+        "n": 66,
+        "zero_variance": false,
+        "note": "ok",
+        "denominator": "66 cells per baseline (all labeled rows per cell); x = cell_tests.csv delta_pp (arm2 - baseline); y = calibration_cells.csv mean_confidence(arm2-transfer) - mean_confidence(baseline)"
+      },
+      "julia-zs": {
+        "rho": 0.31391950574642097,
+        "p": 0.010263950464673157,
+        "n": 66,
+        "zero_variance": false,
+        "note": "ok",
+        "denominator": "66 cells per baseline (all labeled rows per cell); x = cell_tests.csv delta_pp (arm2 - baseline); y = calibration_cells.csv mean_confidence(arm2-transfer) - mean_confidence(baseline)"
+      },
+      "bekko-zs": {
+        "rho": 0.09395302105711588,
+        "p": 0.45304012827103646,
+        "n": 66,
+        "zero_variance": false,
+        "note": "ok",
+        "denominator": "66 cells per baseline (all labeled rows per cell); x = cell_tests.csv delta_pp (arm2 - baseline); y = calibration_cells.csv mean_confidence(arm2-transfer) - mean_confidence(baseline)"
+      }
+    },
+    "note": "Per-cell counts only; median/mean values summarize 66 cell-level metrics descriptively and are not pooled row-level claims."
+  },
+  "determinism": {
+    "in_process_runs": 2,
+    "identical_csv_bytes": true,
+    "identical_core_summary_bytes": true,
+    "csv_sha256": {
+      "calibration_cells.csv": "1ee709c4be5a526fd28b04de4dc640de85a191380f5375b7630e9bf8981ffe45",
+      "cluster_tests.csv": "f9ca16f74580a344d3558d4bdb08049a31536db88b12e79e7cf568c9efb88938",
+      "truncation_complete_case.csv": "4d672a75340e3e1b9313de639bbce1fde1b7bbabe657a852c71a225f410b2043",
+      "truncation_crosstab.csv": "565e07bc368dab70ef6f1ff5596c67b8e84fbeaf0f118d3168b9e44b9aec330b"
+    },
+    "core_summary_sha256": "18715024a45f059505c8a8d169b4f9383010a0fecbb41292b0f4acd7a537976b",
+    "summary_md_sha256": "93d48d0e3e7b8d8e9c710b1b20b2369ca33e9c6430ece3005ce875d8c2c33fef",
+    "note": "All analyses were computed twice in-process from loaded inputs; CSV bytes and canonical core-summary JSON bytes were compared byte-for-byte before writing. Run the script twice externally to verify on-disk artifacts are identical; this block and all outputs are deterministic."
+  }
+}

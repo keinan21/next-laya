@@ -1,0 +1,5 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+arm2-ft-decisiongator,ft,decisiongator,test,yes_no,480,480,0,480,0,0,0,0.743750,0.580427,0.109364,0.365920,0.182960,0.852272
+arm2-ft-decisiongator,ft,decisiongator,test,choices,80,80,0,80,0,0,0,0.725000,0.717963,0.152645,0.401570,0.191634,0.808183
+arm2-ft-decisiongator,ft,decisiongator,validation,yes_no,352,352,0,352,0,0,0,0.772727,0.449644,0.071338,0.294777,0.147389,0.844065
+arm2-ft-decisiongator,ft,decisiongator,validation,choices,34,34,0,34,0,0,0,0.617647,0.786819,0.214622,0.472154,0.214334,0.762833

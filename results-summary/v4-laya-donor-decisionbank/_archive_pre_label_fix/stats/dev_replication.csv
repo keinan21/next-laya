@@ -1,0 +1,2 @@
+status,n,acc_laya,arm2_published_dev_raw_json,descriptive_delta_pp,note
+unavailable_no_arm2_dev_per_row,15621,0.4714166826707637,"{""accuracy"": 0.6374, ""brier"": 0.3417, ""ece"": 0.0835, ""loss"": 0.831, ""n"": 15621}",16.598331732923626,no arm2 per-row dev artifact; McNemar dev replication not computable; no p-values emitted; missing arm2 dev per-row is not evidence of zero effect

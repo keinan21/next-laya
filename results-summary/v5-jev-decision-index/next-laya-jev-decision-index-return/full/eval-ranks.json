@@ -1,0 +1,118 @@
+{
+  "verified": true,
+  "verified_disjoint": true,
+  "verified_complete": true,
+  "world_size": 2,
+  "device_count": 2,
+  "ranks": [
+    0,
+    1
+  ],
+  "local_ranks": [
+    0,
+    1
+  ],
+  "device_indices": [
+    0,
+    1
+  ],
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "proofs": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "world_size": 2,
+      "device_count": 2,
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "counts": {
+        "ok": 43714,
+        "unsupported": 26596
+      },
+      "rows": 70310,
+      "peak_allocated_mb": 1091.8,
+      "peak_reserved_mb": 1700.79,
+      "seconds": 2042.803,
+      "results_file": "/tmp/jev-decision-index-work/runs/next-laya-0.3/rank0/results.jsonl",
+      "results_sha256": "43814cd02adc4bc769197e561db4c5c64321b66139ec7dbb9119df2203ee4fbb",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "engine_options": {
+        "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+        "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+        "batch_size": 16,
+        "amp": true,
+        "device": "cuda:0"
+      },
+      "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "world_size": 2,
+      "device_count": 2,
+      "device_index": 1,
+      "device_name": "Tesla T4",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "counts": {
+        "ok": 43941,
+        "unsupported": 26369
+      },
+      "rows": 70310,
+      "peak_allocated_mb": 1091.115,
+      "peak_reserved_mb": 1631.584,
+      "seconds": 2071.66,
+      "results_file": "/tmp/jev-decision-index-work/runs/next-laya-0.3/rank1/results.jsonl",
+      "results_sha256": "c0877f88a67368381f1043a3a1a5f862f4a4c6503b772591b84e12514e00c366",
+      "engine": "jev_next_laya_engine:NextLayaEngine",
+      "engine_options": {
+        "checkpoint": "/tmp/jev-decision-index-work/models/next-laya",
+        "revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+        "batch_size": 16,
+        "amp": true,
+        "device": "cuda:1"
+      },
+      "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec"
+    }
+  ],
+  "counts": {
+    "ok": 87655,
+    "unsupported": 52965
+  },
+  "per_rank_counts": {
+    "0": {
+      "ok": 43714,
+      "unsupported": 26596
+    },
+    "1": {
+      "ok": 43941,
+      "unsupported": 26369
+    }
+  },
+  "expected_counts": {
+    "total_rows": 140620,
+    "rank0_rows": 70310,
+    "rank1_rows": 70310
+  },
+  "rows": {
+    "expected": 140620,
+    "merged": 140620,
+    "per_rank": {
+      "0": 70310,
+      "1": 70310
+    }
+  },
+  "expected_rows": 140620,
+  "merged_rows": 140620,
+  "expected_per_rank": {
+    "rank0": 70310,
+    "rank1": 70310
+  },
+  "merged_sha256": "b6c37db699b139114f655027c3fe89a8bc53983ab3acf4c60321051c3c06b094",
+  "results_sha256": "b6c37db699b139114f655027c3fe89a8bc53983ab3acf4c60321051c3c06b094"
+}

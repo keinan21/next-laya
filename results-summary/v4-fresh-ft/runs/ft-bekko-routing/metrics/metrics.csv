@@ -1,0 +1,3 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+bekko-ft-routing,ft,tamarillo_routing,phi4_ood_test,routing,334,334,0,334,0,4,0,0.958084,0.451515,0.159517,0.045731,0.063821,0.800873
+bekko-ft-routing,ft,tamarillo_routing,val,routing,414,414,0,414,0,0,0,1.000000,0.396522,0.121896,0.002206,0.025155,0.878104

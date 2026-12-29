@@ -1,0 +1,258 @@
+{
+  "complete": true,
+  "world_size": 2,
+  "device_count": 2,
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "rank_devices": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "device_count": 2,
+      "world_size": 2,
+      "total_memory_mb": 15636.0,
+      "peak_allocated_mb": 7794.2,
+      "peak_reserved_mb": 8747.2
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "device_index": 1,
+      "device_name": "Tesla T4",
+      "device_count": 2,
+      "world_size": 2,
+      "total_memory_mb": 15636.0,
+      "peak_allocated_mb": 7790.7,
+      "peak_reserved_mb": 8747.2
+    }
+  ],
+  "n_train_items": 213777,
+  "n_trim": 213776,
+  "dropped": 1,
+  "dropped_tail_id": "j11g-usecase-8e93cda337",
+  "n_per_rank": 106888,
+  "steps_per_epoch": 13361,
+  "updates_per_epoch": 3341,
+  "total_updates": 6682,
+  "updates_done": 6682,
+  "epochs_completed": 2,
+  "smoke_ok": true,
+  "smoke_loss": 1.4637491703033447,
+  "smoke_encoder_grad_norm": 28.2188663482666,
+  "smoke_encoder_grad_count": 134,
+  "smoke_head_grad_count": 31,
+  "smoke_per_rank": [
+    {
+      "micro": 8,
+      "oom": false,
+      "error": null,
+      "loss": 1.4928297996520996,
+      "gnorm": 28.2188663482666,
+      "nenc": 134,
+      "nhead": 31,
+      "finite": true,
+      "valid": true
+    },
+    {
+      "micro": 8,
+      "oom": false,
+      "error": null,
+      "loss": 1.4346685409545898,
+      "gnorm": 28.2188663482666,
+      "nenc": 134,
+      "nhead": 31,
+      "finite": true,
+      "valid": true
+    }
+  ],
+  "smoke_allreduce_bad": 0,
+  "micro_batch": 8,
+  "grad_accum": 4,
+  "micro_fallback_used": false,
+  "micro_fallback_reason": null,
+  "scheduler": {
+    "name": "CosineAnnealingLR",
+    "warmup": false,
+    "T_max": 6682,
+    "eta_min": 1e-06,
+    "step": "scheduler.step() after each optimizer update",
+    "oracle_amendment": "2026-12-28 pre-run Oracle decision: no-warmup cosine matches arm2-FT notebook 02; docs/06 §4 literal 'warmup 3%' amended"
+  },
+  "lr_first_update": [
+    2.5e-05,
+    0.0001
+  ],
+  "lr_last_update": [
+    1.0000013262886255e-06,
+    1.0000054709405804e-06
+  ],
+  "lr_final_after_last_step": [
+    1e-06,
+    1e-06
+  ],
+  "gradient_checkpointing": {
+    "inner_available": false,
+    "encoder_enable_available": true,
+    "enabled": true,
+    "method": "encoder.gradient_checkpointing_enable(use_reentrant=False)",
+    "inner_note": null,
+    "head_checkpointing": true,
+    "inner_flag": null,
+    "encoder_flag": true
+  },
+  "config": {
+    "encoder": "convaiinnovations/laya-multilingual",
+    "encoder_revisi": "d271d5625fc09acfb6e28398584275fdbec9134f",
+    "head_layers": 2,
+    "data_scope": "full_train_pool_213777",
+    "train_rows_expected": 213777,
+    "max_len": 512,
+    "head_max_len": 256,
+    "epochs": 2,
+    "micro_batch": 8,
+    "grad_accum": 4,
+    "world_size": 2,
+    "effective_batch": 64,
+    "encoder_lr": 2.5e-05,
+    "head_lr": 0.0001,
+    "min_lr": 1e-06,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "seed": 20261224,
+    "amp": true,
+    "loss": "soft_ce",
+    "shuffle_options": [],
+    "optimizer": "AdamW",
+    "scheduler": {
+      "name": "CosineAnnealingLR",
+      "warmup": false,
+      "T_max": 6682,
+      "eta_min": 1e-06,
+      "step": "scheduler.step() after each optimizer update",
+      "oracle_amendment": "2026-12-28 pre-run Oracle decision: no-warmup cosine matches arm2-FT notebook 02; docs/06 §4 literal 'warmup 3%' amended"
+    },
+    "gradient_checkpointing": {
+      "inner_available": false,
+      "encoder_enable_available": true,
+      "enabled": true,
+      "method": "encoder.gradient_checkpointing_enable(use_reentrant=False)",
+      "inner_note": null,
+      "head_checkpointing": true,
+      "inner_flag": null,
+      "encoder_flag": true
+    },
+    "parallel": "DDP torchrun 2 GPU; find_unused_parameters=True",
+    "option_layout": "sequential",
+    "max_seconds": 36000,
+    "deadline_seconds": 36000.0,
+    "locked_recipe_source": "docs/02 + notebooks/02-decisionbank-nextera-full.ipynb cell 16 + Oracle amendment 2026-12-28",
+    "oracle_amendment": "no-warmup cosine (T_max=total_updates, eta_min=1e-6, step per update) matching arm2-FT; docs/06 §4 literal 'cosine warmup 3%' amended pre-run 2026-12-28",
+    "created": "2026-12-29 06:43:59",
+    "effective_batch_formula": "micro_batch 8/GPU x world_size 2 x grad_accum 4",
+    "micro_fallback_used": false,
+    "micro_fallback_reason": null,
+    "micro_probe_attempts": [
+      {
+        "micro": 8,
+        "accum": 4,
+        "ooms": [
+          false,
+          false
+        ],
+        "errors": [],
+        "losses": [
+          1.4589154720306396,
+          1.4902809858322144
+        ],
+        "gmin": [
+          43.804237365722656,
+          30.298458099365234
+        ]
+      }
+    ],
+    "find_unused_parameters": true,
+    "n_per_rank": 106888,
+    "dropped_tail": 1,
+    "dropped_tail_id": "j11g-usecase-8e93cda337",
+    "steps_per_epoch_per_rank": 13361,
+    "updates_per_epoch": 3341,
+    "total_updates": 6682,
+    "shuffle": "random.Random(seed + ep).shuffle(range(213776)) then order[rank::2]"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "mean_loss": 0.6658,
+      "seconds": 7700.7,
+      "steps": 13361,
+      "updates": 3341,
+      "world_size": 2,
+      "micro_batch": 8,
+      "grad_accum": 4,
+      "ckpt": null
+    },
+    {
+      "epoch": 2,
+      "mean_loss": 0.4309,
+      "seconds": 7708.9,
+      "steps": 13361,
+      "updates": 3341,
+      "world_size": 2,
+      "micro_batch": 8,
+      "grad_accum": 4,
+      "ckpt": "ckpt_final"
+    }
+  ],
+  "elapsed_seconds": 15433.6,
+  "elapsed_detik": 15433.6,
+  "deadline_seconds": 36000.0,
+  "final_dir": "/kaggle/working/laya-donor-a2/ckpt_final",
+  "epoch1_checkpoint_saved": false,
+  "model_info": {
+    "ckpt": "/kaggle/working/laya-donor-a2/models/laya",
+    "model_type": "DecisionModel",
+    "param_total": 321908995,
+    "param_encoder": 306939648,
+    "param_head": 14969347,
+    "param_expected_approx_321_9m": 321900000,
+    "param_total_matches_approx": true,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 256000,
+    "tokenizer_specials": {
+      "cls": 2,
+      "sep": 1,
+      "pad": 0,
+      "mask": 4
+    },
+    "tokenizer_probe_len": 8,
+    "cfg_max_len": 1024,
+    "cfg_head_max_len": 256,
+    "cfg_temperature": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cfg_temperature_expected_1_1_1": true,
+    "temperature_primary_metrics": "raw softmax, no temperature scaling",
+    "max_len_used": 512,
+    "head_max_len_used": 256,
+    "flex_disabled_mods": [],
+    "torch_dtype_after_load": "float32"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "laya": "0.7.0",
+    "safetensors": "0.8.0",
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.1.3",
+    "pyarrow": "23.0.1"
+  },
+  "torchrun": "torchrun --standalone --nproc_per_node=2",
+  "fail_loud_no_1gpu_fallback": true
+}

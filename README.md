@@ -12,8 +12,19 @@ sebagai klaim Next-Laya dan sebaliknya.
   `RikkaBotan/NexteraBERTv2-base` 128,75M + kepala Laya 2 layer = **143,72M** total.
 - **Lebih akurat:** target akhir adalah akurasi lebih tinggi daripada baseline Laya
   pada arena keputusan yang sama. Arm 1 adalah diagnostik before/after; arm 2
-  membandingkan **arm 1 → arm 2** (skala data). Baseline Laya donor pada split yang
-  sama **belum dijalankan**, jadi belum ada klaim "lebih akurat daripada Laya".
+  membandingkan **arm 1 → arm 2** (skala data). Baseline Laya donor sudah selesai
+  (A1 zero-shot deskriptif; A2 full FT): setelah koreksi label-order 2026-12-29
+  (`docs/06` §14), endpoint primer pra-registrasi `arm2-FT − Laya-FT` pada test
+  DecisionBank = **−3,79 pp** (CI95 [−4,33, −3,27], exact McNemar p=2,85e-45,
+  n=21.399) — **Laya-FT/A2 signifikan lebih akurat daripada arm2-FT secara
+  keseluruhan test**. arm2-FT tetap unggul signifikan pada qtype `score`
+  (+3,11 pp) dan family `imdb` (+2,05), `j11_llm_router` (+2,52),
+  `prosocial_safety` (+3,68); Laya-FT unggul pada qtype `choice` (−3,87 pp),
+  `noul` (−10,06 pp), dan family `boolq` (−28,46), `helpsteer3_pref` (−4,44),
+  `mnli` (−21,97); replikasi dev berpasangan tidak tersedia
+  (`unavailable_no_arm2_dev_per_row`).
+
+Tautan link Kaggle/dataset/HF: [`docs/kaggle-links.md`](docs/kaggle-links.md).
 
 ## Arena dan aturan
 
@@ -26,10 +37,17 @@ sebagai klaim Next-Laya dan sebaliknya.
   gagal loud bila GPU < 2. Effective batch 64 dipertahankan.
 - Setiap eksperimen mengubah satu variabel dibanding arm pembanding.
 - Bobot/PDF/zip tidak masuk git; artefak lokal ada di `results/`
-  (gitignored). Bobot belum boleh dirilis ke HF sebelum audit lisensi DecisionBank
-  (campuran lisensi termasuk unknown/non-komersial).
+  (gitignored). Bobot arm 2 dipublikasikan publik di Hugging Face
+  (`https://huggingface.co/keinan21/next-laya`) **atas arahan pengguna**;
+  lisensi/caveat DecisionBank (campuran, termasuk non-komersial dan unknown)
+  **belum selesai** — tidak untuk komersial; lihat `docs/07` §5 dan
+  `huggingface/README.md` bagian License.
+- JEV Decision Index: **zero-shot evaluation only** bobot beku pada public suite
+  0.3 (tanpa training/gradien/optimizer); tanpa generasi teks; adapter tidak
+  memotong/menyaring opsi; tanpa `--upload`/leaderboard/private suite/`--fresh`;
+  hanya dilaporkan as-scored pada suite beku, bukan Full score.
 
-## Status: arm 1 & arm 2 selesai (2×T4); baseline Laya donor belum
+## Status: Phase 2 selesai (FT v3, Laya donor A1/A2, JEV v4); semua angka dari run COMPLETE tervalidasi
 
 ### Arm 1 — diagnostik awal, sampel 24.000 baris
 
@@ -83,6 +101,125 @@ memburuk (0,0397 → 0,0399) dan per family/qtype tidak konsisten (`score` 0,052
 0,0704; `j11_llm_router` 0,0104 → 0,0739). Rincian lengkap:
 [`docs/02-arm-decisionbank-nextera-full.md`](docs/02-arm-decisionbank-nextera-full.md).
 
+
+### Laya donor DecisionBank — A1 zero-shot (deskriptif) & A2 full fine-tune (endpoint primer)
+
+Kernel A1: `muhammadyusufsintara/next-laya-laya-donor-a1` (COMPLETE; 2×T4 proof
+rank 0/1 device 0/1, peak 1786,6/1783,1 MB; `verify-eval` PASS). Model
+`convaiinnovations/laya-multilingual` @
+`d271d5625fc09acfb6e28398584275fdbec9134f`, laya `0.7.0`; split DecisionBank
+English yang sama (dev 15.621 / test 21.399); tanpa temperature scaling.
+
+| Split | A1 zero-shot acc | A1 trunc | A2 (Laya-FT) acc | A2 trunc | arm2-FT acc |
+|---|---:|---:|---:|---:|---:|
+| dev (15.621) | 0.4987 | 19,60% | 0.6723 | 19,60% | 0.6374 (scalar terpublikasi) |
+| test (21.399) | 0.4906 | 33,83% | 0.8026 | 33,83% | 0.7646 |
+
+**Koreksi label-order A1/A2 (2026-12-29, erratum `docs/06` §14).** Review Oracle
+Gate 2 memblokir A1/A2 karena `_eval_record` memakai indeks `label` opsi
+dataset; untuk `noul`, target internal Laya berurutan `false/true` sedangkan
+opsi dataset `true/false`, sehingga `correct`/`p_gold`/`accuracy`/`ECE`/
+`brier_top1` salah. Metrik dihitung ulang deterministik di CPU dari
+probabilitas tersimpan + baris dataset terverifikasi SHA256 (37.020 baris;
+seluruh `loss` cocok 0.0; 12.311 baris `noul` `gold=1-label`; 21.399/21.399
+test cocok `correct_after_raw` arm2-FT; tanpa run GPU ulang). Artefak
+pra-koreksi diarsipkan di `_archive_pre_label_fix/` (53 file); log mentah
+tetap berisi metrik pra-koreksi sebagai jejak audit.
+
+A2 v3 (`muhammadyusufsintara/next-laya-laya-donor-a2`, COMPLETE 2026-12-29
+11:06:37 UTC; A2 v1 ERROR di reload-gate dan v2 ERROR di instalasi sebelum
+training — keduanya bukan hasil) dilatih 2 epoch / 6.682 update / 15.433,6 dtk,
+seed `20261224`, tanpa fallback; 2×T4 proof `device_count=2`, `world_size=2`,
+rank 0/1 device 0/1 Tesla T4, peak training 7.794,2/7.790,7 MB, peak eval
+1.786,6/1.783,1 MB; `verify-eval` PASS; `claim_allowed=true`.
+
+**Endpoint primer (pra-registrasi, exact two-sided paired McNemar, test
+n=21.399):** arm2-FT benar 16.362 vs Laya-FT 17.174; **Δ −3,7946 pp**; CI95
+paired bootstrap 4.000 resampel seed `20261228` **[−4,3274, −3,2711] pp**;
+`b_arm2_only=1.260`, `c_laya_only=2.072`; `p_exact=2,8491e-45`. **Arah
+berbalik: Laya-FT/A2 signifikan lebih akurat daripada arm2-FT secara
+keseluruhan test.** **Hasil jujur per slice (BH dan Holm dalam famili
+masing-masing):** arm2-FT unggul signifikan pada qtype `score` (+3,1058 pp)
+dan family `imdb` (+2,0535), `j11_llm_router` (+2,5241), `prosocial_safety`
+(+3,6772); Laya-FT unggul signifikan pada qtype `choice` (−3,8704 pp), `noul`
+(−10,0615 pp), dan family `boolq` (−28,4623), `helpsteer3_pref` (−4,4413),
+`mnli` (−21,9675); `rules_boolean` −0,2865 pp tidak signifikan (p=0,263).
+Replikasi dev: `unavailable_no_arm2_dev_per_row` (tidak ada p-value dev;
+deskriptif A2 dev 0.6723 vs arm2-FT scalar 0.6374, A2 +3,49 pp tidak
+berpasangan). Sensitivitas: complete-case truncation (keduanya tidak
+terpotong) n=14.099, Δ −5,9153 pp (p=4,05e−65); cluster sign-flip `group_id`
+19.176 klaster, Δ −3,7946 pp, CI [−4,3542, −3,2495], `p_perm=4,99975e-05`
+(lantai MC). A1 vs arm2-FT **deskriptif saja** (beda rezim): test +27,40 pp
+(arm2 16.362 vs A1 10.499), dev +13,87 pp; A1 vs A2 deskriptif: test +31,19 pp,
+dev +17,36 pp; tanpa p-value.
+Rincian: [`docs/07-phase2-results.md`](docs/07-phase2-results.md) §3,
+`results-summary/v4-laya-donor-decisionbank/stats/summary.md`.
+
+### RUN_FT v3 — 12/12 complete (seed `20261224`, 2×T4)
+
+Kernel `muhammadyusufsintara/next-laya-fresh-ft` v3: 12 run
+`{decisiongator, routing, refusal} × {arm2, laya, julia, bekko}`, 2.653 baris
+eval/model (10.612 total), 27 uji primer dalam 9 famili terkunci (ukuran
+4/2/3 per dataset×baseline; tanpa pooling), 0 skip / 0 error, bukti 2-GPU tiap
+run (`world_size=2`, `device_count=2`, rank 0/1 device 0/1, peak 1.830–9.695
+MB). v2 (arsip) 9/12 complete; 3 sel Laya `eval_failed` karena bug `act_costs`
+yang sudah diperbaiki; statistik resmi memakai v3.
+
+- decisiongator vs laya: 2/4 BH (test/yes_no +7,292 pp q=0,0302; val/yes_no
+  +6,818 pp q=0,0473); vs julia 4/4; vs bekko 0/4.
+- routing vs laya: phi4_ood_test +3,293 pp q=0,0148; val tie; vs julia/bekko 0/2.
+- refusal vs laya: **regresi** phi4_disclaimer_stress **−24,603 pp**
+  q=1,8e−16; vs julia phi4 +8,730 pp q=0,0078; vs bekko 0/3.
+- Adaptasi deskriptif vs `arm2-transfer`: routing +48,8 pp; refusal
+  `phi4_disclaimer_stress` −10,317 pp. Truncation routing: arm2 37/748, laya 33,
+  julia 29, bekko 4; dataset lain 0.
+
+Rincian tabel lengkap: [`docs/07-phase2-results.md`](docs/07-phase2-results.md) §2,
+`results-summary/v4-fresh-ft/stats/summary.md`.
+
+### JEV Decision Index public suite 0.3 — v4 COMPLETE (as-scored suite beku; bukan Full score)
+
+Kernel `muhammadyusufsintara/next-laya-jev-decision-index` v4, COMPLETE 2026-12-29
+12:52:14 UTC; hanya **zero-shot evaluation** bobot beku `keinan21/next-laya`
+@ `11c55a83a8f7c8552911e27071a0be7d75eac527` (weights sha256 `85f24b4c…`) pada
+public suite 0.3 saja; tanpa training/gradien/optimizer, tanpa generasi teks,
+tanpa `--upload`/leaderboard/suite privat/`--fresh`. Kit Decision Index dipin
+`9eb2dbe2a358004c8782c66e40a83ac07b953fec` (v0.3 pre-fix); rebuild suite
+byte-identik. 2×T4 proof: `world_size=2`, `device_count=2`, rank 0/1 device 0/1
+Tesla T4, 70.310 baris/rank, peak 1.091,8/1.091,1 MB, `verified_disjoint=true`,
+merged 140.620 baris terverifikasi, tanpa fallback 1-GPU. v1–v3 ERROR
+seluruhnya kegagalan infrastruktur (bukan hasil); v4 run valid pertama.
+
+| Metrik | Nilai |
+|---|---:|
+| Public decision_index 0.3 (`balanced_skill`) | **1.61** |
+| Raw index (`balanced_raw`) | 18.31 |
+| Breadth skill | 1.56 |
+| Coverage | 0.5078 |
+| Completed / complete | 140.178 / true |
+| Counts (scoring) | ok 87.640; unsupported 52.538 |
+| Benchmark | 43 (37 di indeks + 6 shown) |
+
+**Pengungkapan wajib cacat suite beku (`docs/06` §13) — dibaca bersama hasil di
+atas.** Suite Decision Index 0.3 beku mengandung cacat builder SGD yang
+diketahui (isu upstream #274; diperbaiki setelah freeze di commit `2d7791c`):
+pada `SGD-service-given-intent`, `state.history` ter-aliasing dan terserialisasi
+dengan turn masa depan, bertentangan dengan prompt baris dan membocorkan
+informasi setelah turn target. Kami melaporkan suite beku yang tidak diubah,
+direbuild byte-identik dari commit pre-fix `9eb2dbe…` (artefak suite resmi di HF
+tidak dapat diakses publik). Subset SGD bukan ukuran bebas leakage dan dapat
+melebih-lebihkan performa pada famili tersebut. Pada run ini 2.500 request
+`SGD/SGD-X†` semuanya `unsupported` (0 dijawab) dan benchmark ditampilkan tetapi
+tidak dihitung dalam indeks 37 benchmark. Skor agregat **as-scored pada suite
+beku**, bukan estimasi clean-suite, tidak boleh dipakai untuk klaim SOTA/
+keunggulan suite bersih; hanya sebanding dengan run lain pada suite beku yang
+sama. **Bukan Full score** (public index = 20% Full score; 80% tes privat
+tidak dijalankan). `unsupported` dihitung salah; 37,48% baris ter-scoring
+`unsupported`; 0 answered pada 9 benchmark (7 di indeks + 2 shown). Evaluasi
+eksternal eksploratif/post-hoc (`docs/06` §9), bukan endpoint primer. Tabel
+lengkap 43 benchmark (dengan `†` pada SGD/SGD-X) ada di
+`results-summary/v5-jev-decision-index/jev-summary.md`.
+
 ## Isi folder
 
 | Path | Isi |
@@ -97,38 +234,161 @@ memburuk (0,0397 → 0,0399) dan per family/qtype tidak konsisten (`score` 0,052
 | `scripts/build_manifests.py` | Builder manifest kanonik fresh (66 file, 29.284 baris) dari dataset HF terpin |
 | `scripts/fresh_compare.py` | Harness eval/FT 2×T4 (arm2/laya/julia/bekko), metrik raw per sel |
 | `notebooks/03-fresh-compare.ipynb` | Kernel sweep fresh (dataset privat `next-laya-fresh-compare`) |
+| `notebooks/04-fresh-ft.ipynb` | Notebook RUN_FT 12-run (2×T4) |
+| `notebooks/05-laya-donor-a1.ipynb`, `notebooks/06-laya-donor-a2.ipynb` | Notebook Laya donor A1 zero-shot & A2 full FT (2×T4) |
+| `notebooks/08-jev-decision-index-kaggle.ipynb` | Notebook JEV Decision Index public 0.3 zero-shot (2×T4, tanpa upload/privat) |
+| `docs/06-sota-hardening-protocol.md` | Protokol beku + amendemen append-only (§9–§16) |
+| `docs/05-statistical-analysis.md` | Analisis statistik fresh v3 (per sel, sensitivitas, kalibrasi) |
+| `docs/figures/` | Gambar Pareto/heatmap (PNG+PDF) dari `stat_fresh_compare.py` |
+| `docs/kaggle-links.md` | Daftar link kernel/dataset/HF + status + kuota GPU |
+| `huggingface/README.md` | Sumber model card HF (`keinan21/next-laya`; diunggah ke HF) |
+| `results-summary/v3-fresh-compare/stats/` | Statistik fresh v3 + `robustness/` (sensitivitas) |
+| `docs/07-phase2-results.md` | Hasil Phase 2 tervalidasi (FT v3, A1/A2, JEV v4) + batas klaim |
+| `notebooks/07-jev-decision-index-colab.ipynb` | Notebook Colab historis/superseded (tidak dipakai; aktif: notebook 08) |
+| `results-summary/v4-fresh-ft/` | RUN_FT v3 (12/12) + stats/runs kecil committed; zip `v3/`/`v2/` lokal/gitignored (bukan ledger) |
+| `results-summary/v4-laya-donor-decisionbank/` | Metrics/stats/manifest kecil A1/A2 committed; `pred_rows*.jsonl.gz` lokal/gitignored (bukan ledger) |
+| `results-summary/v5-jev-decision-index/` | Ringkasan/metadata kecil committed; tarball, `.sha256`, `full/results.jsonl.gz`, sample20/smoke jsonl lokal/gitignored (bukan ledger; bukan Full score) |
+| `scripts/stat_fresh_compare.py` | Statistik utama fresh v3 + 4 gambar |
+| `scripts/stat_robustness.py` | Sensitivitas cluster/truncation/kalibrasi fresh v3 |
+| `scripts/stat_phase2_fresh_ft.py` | Statistik RUN_FT v3 (27 uji primer) |
+| `scripts/laya_decisionbank_donor.py` | Harness Laya donor A1/A2 (`prepare`/`eval-worker`/`ft-worker`/`analyze`/`selftest`) |
+| `scripts/recompute_laya_decisionbank_eval.py` | Koreksi CPU deterministik metrik A1/A2 (label-order) |
+| `scripts/jev_next_laya_engine.py`, `scripts/jev_kaggle_two_gpu.py` | Adapter Decision Index + helper 2-rank/merge |
+| `scripts/test_jev_*.py` | Test CPU adapter & helper JEV |
+| `scripts/build_*notebook*.py` | Builder notebook deterministik (hash disematkan) |
+| `scripts/upload_next_laya_hf.py` | Uploader HF repo/card (guard `--public` + `--i-have-license-clearance`; token tidak dicetak) |
+| `requirements-kaggle.txt`, `requirements-analysis.txt` | Pin lingkungan Kaggle T4×2 dan analisis CPU |
+| `environments/kaggle-run-versions.json` | Ekstraksi versi paket dari manifest/run Kaggle |
+| `scripts/build_manifest_sha256.py`, `scripts/check_release.sh` | Generator/verifikasi `MANIFEST` + cek rilis lokal |
+| `tests/`, `Makefile`, `.github/workflows/checks.yml` | Unit test CPU, target lokal, CI |
+| `MANIFEST.sha256`, `MANIFEST.json` | Ledger SHA-256 artefak rilis + provenance (scope/eksklusi di README) |
+| `NOTICE.md` | Notice lisensi/provenance (bukan lisensi; tanpa clearance) |
 | `results/arm1-decisionbank-nextera-hasil.zip` | Zip lokal 255 MB termasuk bobot + prediksi per baris (tidak di-commit) |
 | `results/arm2-decisionbank-nextera-hasil.zip` | Zip lokal 255 MB termasuk bobot + prediksi per baris (tidak di-commit) |
 
+## Reproduksi
+
+### Analisis CPU (statistik & gambar)
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements-analysis.txt
+python3 scripts/stat_fresh_compare.py
+python3 scripts/stat_robustness.py
+python3 scripts/stat_phase2_fresh_ft.py
+python3 scripts/laya_decisionbank_donor.py analyze \
+  --a2-dir results-summary/v4-laya-donor-decisionbank/a2-ft \
+  --a1-dir results-summary/v4-laya-donor-decisionbank/a1-zs \
+  --ref-dir results/arm2-decisionbank-nextera-full/out \
+  --out results-summary/v4-laya-donor-decisionbank/stats
+```
+
+- Default `--pred-dir`/`--zip` di `stat_fresh_compare.py`, `stat_robustness.py`,
+  dan `stat_phase2_fresh_ft.py` menunjuk ke `/tmp/opencode/...` (lokal, tidak
+  ada di repo); prediksi mentah per baris tidak di-commit/gitignored. Arahkan
+  `--pred-dir`/`--zip` ke hasil kernel yang diunduh (ekstrak
+  `next-laya-fresh-results.zip` / `next-laya-fresh-ft-results.zip`) atau lihat
+  `--help` tiap skrip.
+- `laya_decisionbank_donor.py analyze` memerlukan referensi arm2 lokal
+  `results/arm2-decisionbank-nextera-full/out` (dari zip arm2 lokal,
+  gitignored) atau `--ref-test-csv`; lihat `analyze --help`.
+- Ringkasan yang committed (masuk ledger): CSV metrik v3 +
+  `results-summary/v3-fresh-compare/stats/` (termasuk `robustness/`); artefak kecil
+  RUN_FT v3 (`v3/` manifest/log, `runs/`) + `results-summary/v4-fresh-ft/stats/`;
+  metrics + `stats/` terkoreksi + manifest/verify kecil di
+  `results-summary/v4-laya-donor-decisionbank/`; ringkasan (`jev-summary.md/json`),
+  log, dan metadata kecil di `results-summary/v5-jev-decision-index/`.
+- Lokal/gitignored, bukan ledger: `results-summary/v4-fresh-ft/v3/next-laya-fresh-ft-results.zip`
+  (dan `v2/` zip); `pred_rows_{dev,test}.jsonl.gz` di
+  `results-summary/v4-laya-donor-decisionbank/` (termasuk `_archive_pre_label_fix/`);
+  `next-laya-jev-decision-index-return.tar.gz` + `.sha256`, `full/results.jsonl.gz`,
+  serta `sample20/results.jsonl`, `smoke/results.jsonl`, `smoke/smoke.jsonl` di
+  `results-summary/v5-jev-decision-index/`. Semua pola `results-summary/**/*.jsonl`,
+  `*.jsonl.gz`, `*.tar.gz`, `*.tar.gz.sha256`, `*.tgz` (plus `*.zip`) gitignored dan
+  dikecualikan dari `MANIFEST`. Menjalankan ulang statistik fresh v3 / FT v3 dari nol
+  memerlukan prediksi mentah lokal di luar repo (unduhan kernel).
+
+### Kernel Kaggle (2×T4)
+
+```bash
+pip install -r requirements-kaggle.txt
+```
+
+- Jangan `pip install torch` di Kaggle: torch/CUDA berasal dari image Kaggle;
+  notebook 04–06 dan 08 memeriksa ketat `torch == 2.11.0+cu130`,
+  `transformers==5.20.2`, `laya==0.7.0`. `laya 0.7.0` dipasang dari wheel resmi
+  `laya-0.7.0-py3-none-any.whl` (sha256
+  `628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7`, dataset
+  privat `next-laya-laya-wheel`) karena `0.7.0` dihapus dari PyPI.
+- Latih/eval paralel wajib 2×T4: `torchrun --standalone --nproc_per_node=2`,
+  tanpa fallback 1 GPU (gagal loud bila GPU < 2 atau `world_size != 2`).
+- Notebook 01–02 memakai pin historis `transformers>=5` (teks beku; tidak
+  diubah). Kernel ID, dataset input, dan riwayat kuota di `docs/kaggle-links.md`.
+
+## Verifikasi artefak
+
+```bash
+python3 scripts/build_manifest_sha256.py --check
+sha256sum -c MANIFEST.sha256
+bash scripts/check_release.sh
+python3 -m unittest discover -s tests -v
+```
+
+- Scope `MANIFEST.sha256`/`MANIFEST.json`: `README.md`, `NOTICE.md`, `.gitignore`,
+  docs, figures, `data/manifests/audit.json`, `results-summary/**` dikurangi pola
+  mentah `*.jsonl`, `*.jsonl.gz`, `*.tar.gz`, `*.tgz`, `*.tar.gz.sha256`, `*.zip`,
+  `scripts/*.py` + `scripts/check_release.sh`, notebooks, `huggingface/README.md`,
+  requirements, `environments/`, `Makefile`, CI, tests (lihat header
+  `MANIFEST.json`). `MANIFEST.sha256`, `MANIFEST.json`, dan
+  `scripts/build_manifest_sha256.py` dikecualikan dari ledger sendiri
+  (menghindari chicken-and-egg saat regenerate).
+- Eksklusi: `results/**`, `raw/**`, bobot (`*.safetensors`, `*.pt`), `*.zip`,
+  dan di bawah `results-summary/` hanya file mentah/arsip duplikat (`*.jsonl`,
+  `*.jsonl.gz`, `*.tar.gz`, `*.tgz`, `*.tar.gz.sha256`); plain `*.gz` lain tidak
+  dikecualikan. Juga `.slim/`, `__pycache__/`, file gitignored lain, serta
+  `data/manifests/*.jsonl` (gitignored; dibangun ulang dari raw terpin +
+  `data/manifests/audit.json` via `scripts/build_manifests.py`, perintah:
+  `python3 scripts/build_manifests.py --raw <pinned-raw-dir> --out data/manifests`).
+- Hash mengesahkan byte saat generasi; regenerate `MANIFEST` setelah setiap
+  edit; `MANIFEST.json` mencatat git HEAD dan status dirty.
+- Verifikasi manual HF (butuh network/token, tidak di CI): bandingkan sha256
+  README remote dengan `sha256sum huggingface/README.md`, mis.:
+  `python3 -c 'import hashlib,pathlib; from huggingface_hub import hf_hub_download; p=hf_hub_download("keinan21/next-laya","README.md",repo_type="model"); print(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest())'`.
+
+## Provenance data dan lisensi
+
+- **DecisionBank** (`jgeuter/DecisionBank`) berlisensi campuran (`license: other`):
+  subset `unknown`, `non-komersial`, `research-only`, `cc-by-nc`; dataset card:
+  **"Do not use this data commercially."** Tidak ada izin eksplisit untuk
+  redistribusi bobot turunan (derived weights); clearance belum ada.
+- **Upload publik HF** (`keinan21/next-laya`) dilakukan **atas arahan pengguna**
+  (2026-12-28) meskipun audit lisensi belum selesai; risiko dicatat di model
+  card, `docs/06` §7, dan [`NOTICE.md`](NOTICE.md). Bukan clearance; tidak
+  untuk komersial.
+- **Dataset fresh v3** (arena perbandingan, tidak dipakai melatih arm 2):
+  Delvix non-komersial riset, Chris0035 CC-BY-4.0, Tamarillo Apache-2.0,
+  DecisionGator CC0, LiveQA CC0 (lihat tabel `docs/03`); lisensi dataset ini
+  tidak tercakup lisensi bobot HF.
+- **Upstream**: `RikkaBotan/NexteraBERTv2-base` MIT; model Laya dan paket
+  `laya` Apache-2.0.
+- Tidak ada file `LICENSE` root; kode asli repo belum dilisensikan ulang.
+  Lihat [`NOTICE.md`](NOTICE.md), `docs/06` §7, dan bagian License pada
+  [`huggingface/README.md`](huggingface/README.md).
+
 ## Langkah berikutnya
 
-0. **Arena fresh (docs/03–04):** kernel v2 **COMPLETE** — sweep zero-shot/transfer
-   selesai, 0 skip/error, hasil terverifikasi merge-ulang. Akurasi per sel
-   (66 sel): arm2-transfer mengungguli laya-zs di 47 sel (kalah 16, seri 3),
-   julia-zs 47 sel, bekko-zs 37 sel; regresi terdalam di Delvix
-   `recommended_action` (−26 pp). FT target **belum** dijalankan. Rincian:
-   [`docs/04-fresh-comparison-results.md`](docs/04-fresh-comparison-results.md),
-   ringkasan di `results-summary/v3-fresh-compare/`.
-0b. **Arena fresh (docs/03):** sweep zero-shot/transfer arm 2 vs Laya/Julia-1/Bekko-68M
-   pada 6 dataset HF terpin (DecisionGator, Tamarillo routing+refusal, Chris0035,
-   Delvix, LiveQA) — kernel `muhammadyusufsintara/next-laya-fresh-compare-zs`
-   v1 ter-push (QUEUED 2026-12-27; dataset privat `next-laya-fresh-compare` v2
-   berisi manifests + harness + checkpoint arm 2). Hasil belum ada; tidak ada
-   klaim sebelum sweep selesai dan diperiksa. FT target per dataset menyusul
-   sebagai run terpisah (`RUN_FT`) sesuai kuota.
-   - **v1 ERROR (2026-12-28), bukan hasil:** notebook mencari folder
-     `manifests/`+`arm2_model/`, padahal dataset v2 berisi `manifests.zip`+
-     `arm2_model.zip` di root (upload `--dir-mode zip` tidak otomatis diekstrak
-     Kaggle). Perbaikan: cell 1 kini mengekstrak zip bila folder absen +
-     diagnostik `/kaggle/input`; dataset baru
-     `muhammadyusufsintara/next-laya-fresh-compare-v3` (`--dir-mode tar`,
-     terverifikasi via download) dan kernel **v2 QUEUED**. v1 tidak menghasilkan
-     metrik apa pun.
-1. **Baseline Laya donor** pada DecisionBank English split yang sama (dev/test sama,
-   protokol before/after dan truncation sama) — syarat klaim "lebih ringan dan lebih
-   akurat daripada Laya".
-2. **Kalibrasi** protokol terpisah / per family; suhu fit dev belum bersih transfer
-   ke test.
-3. **Truncation/panjang** — tangani test 33,21% dan `score` 51,96% dalam batas posisi
-   encoder; juga selidiki regresi `commands` dan `helpsteer3_pref`.
-4. **Eksperimen lanjutan** satu variabel per run; jangan pakai test untuk seleksi.
+- **Multi-seed** (allowlist `{20261224, 20261225, 20261226}`; seed default
+  `20261224`): varians hanya dilaporkan setelah ≥3 seed selesai; belum ada.
+- **Truncation/panjang** — test 33,83% (Laya-A1/A2) dan 33,21% (arm2) terpotong;
+  `score` tetap qtype terlemah; complete-case sensitivity mempertahankan arah.
+- **Lisensi** DecisionBank campuran/unknown/non-komersial belum selesai; bobot
+  publik HF atas arahan pengguna dengan caveat, bukan clearance.
+- **Release hygiene Phase 3** (2026-12-29): tersedia requirements lock
+  (`requirements-kaggle.txt`, `requirements-analysis.txt`), ledger
+  `MANIFEST.sha256`/`MANIFEST.json` + `scripts/build_manifest_sha256.py`,
+  test CPU `tests/` + `scripts/check_release.sh` + CI
+  `.github/workflows/checks.yml`, `environments/kaggle-run-versions.json`, dan
+  `NOTICE.md`; verifikasi di bagian "Verifikasi artefak".
+- Jangan pakai test untuk seleksi ambang; JEV tetap eksploratif as-scored suite
+  beku, tanpa rescoring ad hoc sebagai hasil primer.

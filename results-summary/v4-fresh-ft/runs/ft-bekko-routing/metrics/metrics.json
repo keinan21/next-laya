@@ -1,0 +1,49 @@
+{
+  "model": "bekko-ft-routing",
+  "mode": "ft",
+  "temperature_secondary": false,
+  "rows": [
+    {
+      "model": "bekko-ft-routing",
+      "mode": "ft",
+      "dataset": "tamarillo_routing",
+      "split": "phi4_ood_test",
+      "task": "routing",
+      "n_rows": 334,
+      "n_labeled": 334,
+      "n_unlabeled_excluded": 0,
+      "n_scored": 334,
+      "n_skipped": 0,
+      "n_truncated": 4,
+      "n_errors": 0,
+      "n": 334,
+      "accuracy": 0.9580838323353293,
+      "loss": 0.45151511854112936,
+      "ece": 0.15951729882620055,
+      "brier": 0.04573143370129086,
+      "brier_top1": 0.06382069315024418,
+      "mean_confidence": 0.800873228978968
+    },
+    {
+      "model": "bekko-ft-routing",
+      "mode": "ft",
+      "dataset": "tamarillo_routing",
+      "split": "val",
+      "task": "routing",
+      "n_rows": 414,
+      "n_labeled": 414,
+      "n_unlabeled_excluded": 0,
+      "n_scored": 414,
+      "n_skipped": 0,
+      "n_truncated": 0,
+      "n_errors": 0,
+      "n": 414,
+      "accuracy": 1.0,
+      "loss": 0.39652155667588973,
+      "ece": 0.12189559264171528,
+      "brier": 0.0022061734849477314,
+      "brier_top1": 0.025154671270701572,
+      "mean_confidence": 0.8781044073582848
+    }
+  ]
+}

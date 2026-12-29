@@ -1,0 +1,44 @@
+{
+  "rank": 0,
+  "local_rank": 0,
+  "device_index": 0,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 4062.2,
+  "peak_reserved_mb": 4624.2,
+  "model": "julia",
+  "ft": {
+    "model": "julia",
+    "seed": 20261224,
+    "train_rows": 4106,
+    "skipped_rows": 0,
+    "per_rank": 2053,
+    "dropped_tail": 0,
+    "epochs": 2,
+    "effective_batch": 64,
+    "micro": 8,
+    "accum": 4,
+    "enc_lr": 1e-05,
+    "head_lr": 0.0001,
+    "history": [
+      {
+        "epoch": 1,
+        "mean_loss": 0.9607,
+        "seconds": 33.6,
+        "steps_per_rank": 257
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.0,
+        "seconds": 33.1,
+        "steps_per_rank": 257
+      }
+    ]
+  },
+  "seed": 20261224,
+  "wall_seconds": 78.8,
+  "train_files": [
+    "tamarillo_refusal__synth_train__refusal.jsonl"
+  ]
+}

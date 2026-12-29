@@ -1,0 +1,5 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+julia-ft-decisiongator,ft,decisiongator,test,yes_no,480,480,0,480,0,0,0,0.564583,0.702953,0.057210,0.502392,0.251196,0.617424
+julia-ft-decisiongator,ft,decisiongator,test,choices,80,80,0,80,0,0,0,0.475000,1.171376,0.205451,0.655094,0.261423,0.668995
+julia-ft-decisiongator,ft,decisiongator,validation,yes_no,352,352,0,352,0,0,0,0.579545,0.675736,0.045387,0.481026,0.240513,0.624166
+julia-ft-decisiongator,ft,decisiongator,validation,choices,34,34,0,34,0,0,0,0.382353,1.237569,0.242421,0.679141,0.223892,0.537235

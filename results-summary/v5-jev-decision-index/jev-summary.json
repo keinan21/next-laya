@@ -1,0 +1,241 @@
+{
+  "run": {
+    "experiment": "JEV Decision Index public suite 0.3 — JEV v4",
+    "kernel": "muhammadyusufsintara/next-laya-jev-decision-index",
+    "kernel_version": 4,
+    "pushed_utc": "2026-12-29T10:18:32Z",
+    "completed_utc": "2026-12-29T12:52:14Z",
+    "status": "COMPLETE",
+    "kit_commit": "9eb2dbe2a358004c8782c66e40a83ac07b953fec",
+    "model": "keinan21/next-laya",
+    "model_revision": "11c55a83a8f7c8552911e27071a0be7d75eac527",
+    "weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f",
+    "adapter_sha256": "f5efc6aa6a473362c15266dd67174a5eed9ee2ba17794daf0a57fa60a4548237",
+    "helper_sha256": "d8752cadb40b2fdae540db64056a712b27f7c64c506de9d7725e889c520406b8",
+    "suite_edition": "0.3"
+  },
+  "validation": {
+    "tar_sha256": "443397b166a7e770a5c07b379a5e9a64d8e386b875de4c3d00fef1301cb92968",
+    "tar_sha256_matches_sidecar": true,
+    "suite_rebuild_verified": true,
+    "two_gpu": {
+      "verified": true,
+      "verified_disjoint": true,
+      "verified_complete": true,
+      "world_size": 2,
+      "device_count": 2,
+      "device_indices": [
+        0,
+        1
+      ],
+      "device_names": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "per_rank_rows": {
+        "0": 70310,
+        "1": 70310
+      },
+      "peak_allocated_mb": {
+        "0": 1091.8,
+        "1": 1091.115
+      },
+      "peak_reserved_mb": {
+        "0": 1700.79,
+        "1": 1631.584
+      },
+      "seconds": {
+        "0": 2042.803,
+        "1": 2071.66
+      }
+    },
+    "merged": {
+      "rows": 140620,
+      "unique_run_id": 140620,
+      "expected_rows": 140620,
+      "merged_rows": 140620,
+      "merged_verified": true,
+      "counts": {
+        "ok": 87655,
+        "unsupported": 52965
+      },
+      "merged_sha256": "b6c37db699b139114f655027c3fe89a8bc53983ab3acf4c60321051c3c06b094"
+    },
+    "scoring": {
+      "completed": 140178,
+      "complete": true,
+      "counts": {
+        "ok": 87640,
+        "unsupported": 52538
+      },
+      "suite_excluded": 442,
+      "benchmark_count": 43,
+      "errors": 0,
+      "abstained": 0,
+      "pending": 0,
+      "scored_requests": 86958
+    },
+    "smoke": {
+      "rows": 3,
+      "ok": 2,
+      "unsupported": 1,
+      "unsupported_reason": "q1: state_truncated: state tokens=700, used=492, dropped=208, truncated=True, expected=700",
+      "resume_idempotent": true,
+      "validate_ok": true,
+      "raw_json_safe": true,
+      "two_rank_verified": true,
+      "device_indices": [
+        0,
+        1
+      ],
+      "device_names": [
+        "Tesla T4",
+        "Tesla T4"
+      ]
+    },
+    "suite_verify": {
+      "edition": "0.3",
+      "rows_file": "/tmp/jev-decision-index-work/suite-0.3/selected-rows.jsonl.gz",
+      "sha256": "81c978021961f2b85dd3e1bdeb9fe230ce878e50f8b0b213a934213579bc5b4f",
+      "expected_sha256": "25aac5e890a54a3172c7a0c184b4cc8b9a43f10b6ee89bbad8da923be423c656",
+      "match": true,
+      "uncompressed_sha256": "b2b56d6fb636837ca469e689087bdbf373dda8de7638aa2da6793e6eda0792d5",
+      "uncompressed_match": true,
+      "added_file": "/tmp/jev-decision-index-work/suite-0.3/added-rows.jsonl.gz",
+      "added_sha256": "7429f3c9cdddb772c1cfc42bb2a45e8516b0032152b746e6929f1c8b52f4ce89",
+      "added_match": true,
+      "gsm8k_file": "/tmp/jev-decision-index-work/suite-0.3/gsm8k-rows.jsonl.gz",
+      "gsm8k_sha256": "759334894858a37d6bd7bd07298eac8e55da236e31dad327ccd06a9979f4738a",
+      "gsm8k_match": true,
+      "exclusions_sha256": "331df32d4b719c7db43214d0e5d85859d39c3b2eb7d0b3812214cce150155e81",
+      "exclusions_match": true,
+      "subsets_match": true
+    },
+    "artifact_sha256": {
+      "full/scores.json": "49da2731e3e3e4078c7ec39a3957b15d6aa92243447005ae10b0779ca264000c",
+      "full/index.json": "0968f2487f2b1d2505c0aa6f6188ed76b07c4d8525806407ec7d5af6d66f120d",
+      "full/eval-ranks.json": "9802acc3ce78f28cf031a15c7d769fd69177f75d2cdcfa42614cffead2e7669b",
+      "full/results.jsonl.gz": "3b1ac5f0b3f60d496e4f44f57b2204889aea9134e3a60e06989e851ef3fff82f",
+      "full/benchmark-summary.json": "3823d737c7c34177d1019d5c51d6b4557f06b06db444f55c659d168947b42d6f"
+    }
+  },
+  "results": {
+    "completed": 140178,
+    "complete": true,
+    "counts": {
+      "ok": 87640,
+      "unsupported": 52538
+    },
+    "decision_index": 1.61,
+    "raw_index": 18.31,
+    "scores": {
+      "balanced_skill": 1.61,
+      "balanced_raw": 18.31,
+      "breadth_skill": 1.56
+    },
+    "coverage": 0.5078,
+    "latency_ms": {
+      "median": 36.2,
+      "p95": 62.8,
+      "mean": 43.3
+    },
+    "areas": [
+      {
+        "id": "knowledge",
+        "label": "Knowledge & Reasoning",
+        "raw": 0.2282,
+        "skill": 0.021,
+        "coverage": 0.7365,
+        "n": 11,
+        "benchmarks": [
+          25,
+          30,
+          31,
+          32,
+          33,
+          43,
+          44,
+          45,
+          57,
+          58,
+          28
+        ]
+      },
+      {
+        "id": "language",
+        "label": "Language Understanding",
+        "raw": 0.192,
+        "skill": 0.0087,
+        "coverage": 0.6955,
+        "n": 9,
+        "benchmarks": [
+          11,
+          12,
+          29,
+          38,
+          39,
+          40,
+          41,
+          42,
+          59
+        ]
+      },
+      {
+        "id": "retrieval",
+        "label": "Retrieval & Classification",
+        "raw": 0.1612,
+        "skill": 0.0002,
+        "coverage": 0.3724,
+        "n": 6,
+        "benchmarks": [
+          4,
+          5,
+          36,
+          37,
+          56,
+          61
+        ]
+      },
+      {
+        "id": "tools",
+        "label": "Tools & Automation",
+        "raw": 0.0942,
+        "skill": 0.0342,
+        "coverage": 0.1439,
+        "n": 5,
+        "benchmarks": [
+          1,
+          2,
+          3,
+          9,
+          62
+        ]
+      },
+      {
+        "id": "arts",
+        "label": "Arts & Human Taste",
+        "raw": 0.2498,
+        "skill": 0.0217,
+        "coverage": 0.5906,
+        "n": 6,
+        "benchmarks": [
+          20,
+          21,
+          22,
+          23,
+          50,
+          64
+        ]
+      }
+    ],
+    "benchmarks_total": 43,
+    "benchmarks_in_index": 37,
+    "benchmarks_shown_not_counted": 6
+  },
+  "notes": [
+    "public suite 0.3 only; not Full score; no leaderboard/upload/private suite/--fresh",
+    "mandatory frozen-SGD-defect disclosure applies; SGD/SGD-X† answered 0 of 2500 (unsupported) and is shown not counted",
+    "unsupported counts wrong via coverage-adjusted scoring; adapter does not truncate/filter options (raises Unsupported when caps insufficient)",
+    "JEV is zero-shot evaluation only of frozen weights; no training/gradients/optimizer on JEV"
+  ]
+}

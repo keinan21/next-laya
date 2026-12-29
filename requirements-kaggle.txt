@@ -1,0 +1,36 @@
+# Next-Laya — Kaggle T4 x2 kernel environment
+#
+# Torch/CUDA are PREINSTALLED in the Kaggle image. Do NOT `pip install torch`
+# (the pinned torch 2.11.0+cu130 / CUDA 13.0 comes from the Kaggle image).
+# Python 3.13.16 is the Kaggle image Python.
+#
+# Every `==` pin below traces to a committed run log/manifest (no guessed pins):
+#   torch 2.11.0+cu130, transformers 5.20.2, laya 0.7.0, tokenizers 0.23.3,
+#   safetensors 0.8.0, huggingface_hub 1.33.0, pyarrow 23.0.1, pandas 2.3.3,
+#   numpy 2.1.3, python 3.13.16
+# Evidence:
+#   results-summary/v4-laya-donor-decisionbank/a2-ft/kernel.log (lines 14-27)
+#   results-summary/v4-laya-donor-decisionbank/a1-zs/manifest.json (packages)
+#   results-summary/v5-jev-decision-index/next-laya-jev-decision-index-return/versions.json
+#   results-summary/v3-fresh-compare/kernel.log:16-17
+# Machine-readable provenance: environments/kaggle-run-versions.json
+#
+# Official laya 0.7.0 wheel sha256:
+#   628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7
+
+laya==0.7.0
+transformers==5.20.2
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==1.33.0
+pyarrow==23.0.1
+pandas==2.3.3
+numpy==2.1.3
+
+# Not pinned — versions were not recorded in any committed log/manifest.
+# Listed in v3 pip line (results-summary/v3-fresh-compare/kernel.log:16), but
+# no version was printed; do not invent a pin. Re-extract from a future kernel
+# log before locking.
+# scikit-learn  # VERSION NOT CAPTURED (a2/a1 manifest packages.sklearn = null)
+# tqdm          # VERSION NOT CAPTURED (pip line only, no version printed)
+# sentence-transformers  # VERSION NOT CAPTURED (v3 pip line only)

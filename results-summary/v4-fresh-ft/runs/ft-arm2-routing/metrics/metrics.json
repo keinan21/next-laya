@@ -1,0 +1,49 @@
+{
+  "model": "arm2-ft-routing",
+  "mode": "ft",
+  "temperature_secondary": false,
+  "rows": [
+    {
+      "model": "arm2-ft-routing",
+      "mode": "ft",
+      "dataset": "tamarillo_routing",
+      "split": "phi4_ood_test",
+      "task": "routing",
+      "n_rows": 334,
+      "n_labeled": 334,
+      "n_unlabeled_excluded": 0,
+      "n_scored": 334,
+      "n_skipped": 0,
+      "n_truncated": 30,
+      "n_errors": 0,
+      "n": 334,
+      "accuracy": 0.9820359281437125,
+      "loss": 0.40194228987434,
+      "ece": 0.12726003364489583,
+      "brier": 0.018103139996610562,
+      "brier_top1": 0.03715111296868496,
+      "mean_confidence": 0.854775894498817
+    },
+    {
+      "model": "arm2-ft-routing",
+      "mode": "ft",
+      "dataset": "tamarillo_routing",
+      "split": "val",
+      "task": "routing",
+      "n_rows": 414,
+      "n_labeled": 414,
+      "n_unlabeled_excluded": 0,
+      "n_scored": 414,
+      "n_skipped": 0,
+      "n_truncated": 7,
+      "n_errors": 0,
+      "n": 414,
+      "accuracy": 1.0,
+      "loss": 0.39062708080851427,
+      "ece": 0.11733364096411797,
+      "brier": 0.000327339802544801,
+      "brier_top1": 0.022493222769611916,
+      "mean_confidence": 0.8826663590358818
+    }
+  ]
+}

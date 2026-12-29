@@ -1,0 +1,44 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "device_index": 1,
+  "device_name": "Tesla T4",
+  "world_size": 2,
+  "device_count": 2,
+  "peak_allocated_mb": 7999.9,
+  "peak_reserved_mb": 8686.4,
+  "model": "laya",
+  "ft": {
+    "model": "laya",
+    "seed": 20261224,
+    "train_items": 4106,
+    "skipped_items": 0,
+    "per_rank": 2053,
+    "dropped_tail": 0,
+    "epochs": 2,
+    "effective_batch": 64,
+    "micro": 8,
+    "accum": 4,
+    "enc_lr": 2.5e-05,
+    "head_lr": 0.0001,
+    "history": [
+      {
+        "epoch": 1,
+        "mean_loss": 0.1507,
+        "seconds": 61.2,
+        "steps_per_rank": 257
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 0.0023,
+        "seconds": 60.8,
+        "steps_per_rank": 257
+      }
+    ]
+  },
+  "seed": 20261224,
+  "wall_seconds": 143.1,
+  "train_files": [
+    "tamarillo_refusal__synth_train__refusal.jsonl"
+  ]
+}

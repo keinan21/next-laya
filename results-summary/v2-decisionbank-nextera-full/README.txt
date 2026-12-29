@@ -11,7 +11,7 @@ data eksekusi: 213.776 dipakai DDP (1 ekor ganjil dibuang; 106.888/rank); 13.361
 catatan batch: 3.340 update penuh 64 sampel + 1 update parsial 16 sampel per epoch (ekor 213.776 tidak habis dibagi 64)
 waktu: training internal 13.915,1 dtk / parent 13.942,1 dtk (3 jam 52 menit); throughput 30,6-30,8 sampel/s global
 epoch: mean loss 0,7304 -> 0,4417; kernel v2 COMPLETE (T4x2); percobaan 1 ERROR sebelum training (bug alias _sp)
-catatan lisensi: campuran lisensi termasuk unknown/non-komersial; bobot di zip lokal, BELUM diunggah ke HF.
+catatan lisensi: campuran lisensi termasuk unknown/non-komersial; bobot arm 2 diunggah publik ke HF (https://huggingface.co/keinan21/next-laya) atas arahan pengguna, bukan clearance; lihat catatan pasca-audit di bawah + NOTICE.md.
 kalibrasi: temperature per qtype fit di dev -> kalibrasi.json
 
 Ringkas metrik overall (n, loss, akurasi, conf, ECE, Brier, Brier top1):
@@ -63,5 +63,12 @@ data-siap.csv, sampling-plan.csv, split-families.json, rl_agent_config-final.jso
 Artefak lengkap (termasuk test-per-baris.csv dan bobot model/) ada di zip lokal
 results/arm2-decisionbank-nextera-hasil.zip (tidak di-commit) dan folder
 results/arm2-decisionbank-nextera-full/.
-Catatan: baseline Laya donor pada split yang sama BELUM dijalankan; jangan klaim
-"lebih akurat daripada Laya" sebelum itu selesai.
+Catatan (historis, saat README ditulis): baseline Laya donor pada split yang sama
+BELUM dijalankan; jangan klaim "lebih akurat daripada Laya" sebelum itu selesai.
+
+Catatan pasca-audit (2026-12-29): baseline Laya donor A1/A2 sudah dijalankan; setelah
+koreksi label-order 2026-12-29 (docs/06 §14), test A2/Laya-FT 0.8026 > arm2-FT 0.7646
+(arm2-FT − Laya-FT −3,79 pp, CI95 [−4,33, −3,27]); lihat docs/07 §3. Lisensi
+DecisionBank campuran/unknown/non-komersial belum terselesaikan ("Do not use this data
+commercially"); bobot arm 2 publik HF atas arahan pengguna, bukan clearance; lihat
+NOTICE.md dan docs/06 §7. Metrik historis di atas tidak diubah.

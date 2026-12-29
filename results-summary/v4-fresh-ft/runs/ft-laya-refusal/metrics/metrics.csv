@@ -1,0 +1,4 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+laya-ft-refusal,ft,tamarillo_refusal,synth_stress_test,refusal,534,534,0,534,0,0,0,1.000000,0.000027,0.000027,0.000000,0.000000,0.999973
+laya-ft-refusal,ft,tamarillo_refusal,phi4_disclaimer_stress,refusal,252,252,0,252,0,0,0,0.988095,0.060412,0.012848,0.024511,0.012255,0.995839
+laya-ft-refusal,ft,tamarillo_refusal,synth_val,refusal,173,173,0,173,0,0,0,1.000000,0.000023,0.000023,0.000000,0.000000,0.999977

@@ -1,0 +1,4 @@
+model,mode,dataset,split,task,n_rows,n_labeled,n_unlabeled_excluded,n_scored,n_skipped,n_truncated,n_errors,accuracy,loss,ece,brier,brier_top1,mean_confidence
+julia-ft-refusal,ft,tamarillo_refusal,synth_stress_test,refusal,534,534,0,534,0,0,0,1.000000,0.000004,0.000004,0.000000,0.000000,0.999996
+julia-ft-refusal,ft,tamarillo_refusal,phi4_disclaimer_stress,refusal,252,252,0,252,0,0,0,0.654762,2.235261,0.321036,0.647972,0.323986,0.975103
+julia-ft-refusal,ft,tamarillo_refusal,synth_val,refusal,173,173,0,173,0,0,0,1.000000,0.000003,0.000003,0.000000,0.000000,0.999997

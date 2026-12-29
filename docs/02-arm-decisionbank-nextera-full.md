@@ -29,8 +29,16 @@ Laporan ini tidak memakai arena atau champion Saya/judol.
 - Artefak lokal lengkap (tidak di-commit): `results/arm2-decisionbank-nextera-full/`
   dan `results/arm2-decisionbank-nextera-hasil.zip` (255 MB; termasuk bobot final,
   `test-per-baris.csv` 21.399 baris, dan seluruh log/konfigurasi).
-- Bobot **belum diunggah ke HF**; lisensi DecisionBank campuran termasuk
-  unknown/non-komersial.
+- Catatan historis saat run dibuat: bobot belum diunggah ke HF. Lisensi
+  DecisionBank campuran termasuk unknown/non-komersial.
+- **Catatan pasca-audit (2026-12-28):** bobot arm 2 sekarang diunggah **publik**
+  di https://huggingface.co/keinan21/next-laya atas arahan eksplisit pengguna
+  meskipun lisensi DecisionBank campuran (`license: other (mixed)`) belum
+  terselesaikan; tidak ada izin komersial/redistribusi yang jelas. Model card
+  mencantumkan risiko ini; lihat `docs/06` §7. Salinan lokal `model.safetensors`
+  telah dihapus setelah verifikasi SHA-256
+  `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+  (287.471.824 byte).
 
 ## Protokol (identik arm 1 kecuali skala data)
 
@@ -249,8 +257,14 @@ bawah protokol terpotong ini. Arm 1 train 9,90% (choice 7,65%, score 30,54%, nou
 - Arm 2 lebih akurat daripada arm 1, tetapi tetap belum dibandingkan dengan baseline
   Laya donor. Jangan mengklaim "lebih akurat daripada Laya" sebelum baseline itu
   dijalankan pada split DecisionBank English yang sama.
-- Bobot/zip hanya lokal; audit lisensi campuran DecisionBank tetap syarat sebelum
-  rilis bobot ke HF.
+- **Status rilis (pasca-audit 2026-12-28):** bobot arm 2 sudah diunggah
+  **publik** di https://huggingface.co/keinan21/next-laya atas arahan eksplisit
+  pengguna meskipun audit lisensi DecisionBank campuran belum selesai; tidak ada
+  izin komersial/redistribusi yang jelas dan risiko lisensi tetap belum
+  terselesaikan. Model card mencantumkan risiko ini; lihat `docs/06` §7.
+  Salinan lokal `model.safetensors` telah dihapus setelah verifikasi SHA-256
+  `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+  (287.471.824 byte). Zip lokal tetap gitignored.
 
 ## Langkah berikutnya
 
@@ -261,3 +275,28 @@ bawah protokol terpotong ini. Arm 1 train 9,90% (choice 7,65%, score 30,54%, nou
 3. Tangani truncation test 33,21% / score 51,96% (dalam batas posisi encoder) dan
   regresi `commands` / `helpsteer3_pref`.
 4. Eksperimen lanjutan satu variabel per run; jangan ubah split test untuk seleksi.
+
+## Addendum pasca-audit (2026-12-29)
+
+- **Koreksi arah endpoint primer.** Baseline Laya donor sudah dijalankan
+  (A1/A2, `docs/06` §4); metrik A1/A2 dikoreksi 2026-12-29 atas bug
+  label-order `noul` (`docs/06` §14, erratum). Test (n=21.399): A2/Laya-FT
+  **0.8026** > arm2-FT **0.7646**; `arm2-FT − Laya-FT` = **−3,79 pp**
+  (CI95 [−4,33, −3,27], exact McNemar p=2,85e−45). **Klaim "arm2-FT lebih
+  akurat daripada Laya-FT" tidak sah dan dibatalkan**; secara keseluruhan
+  test Laya-FT lebih akurat.
+- **Slice yang tetap unggul untuk arm2-FT (BH dan Holm dalam famili):** qtype
+  `score` (+3,11 pp), family `imdb` (+2,05), `j11_llm_router` (+2,52),
+  `prosocial_safety` (+3,68). **Laya-FT unggul:** qtype `choice` (−3,87 pp),
+  `noul` (−10,06 pp); family `boolq` (−28,46), `helpsteer3_pref` (−4,44),
+  `mnli` (−21,97). `rules_boolean` −0,29 pp tidak signifikan (p=0,263).
+- **Batasan:** replikasi dev berpasangan tidak tersedia
+  (`unavailable_no_arm2_dev_per_row`; deskriptif A2 dev 0.6723 vs arm2-FT
+  skalar 0.6374); hanya satu seed; truncation dan kalibrasi tetap seperti di
+  atas. Rincian: `docs/07-phase2-results.md` §3,
+  `results-summary/v4-laya-donor-decisionbank/stats/summary.md`.
+- **Lisensi:** lihat [`NOTICE.md`](../NOTICE.md) dan `docs/06` §7. Bobot arm 2
+  publik HF atas arahan pengguna (bukan clearance; "Do not use this data
+  commercially"); SHA-256 `model.safetensors`
+  `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`
+  (287.471.824 byte) sesuai model card.

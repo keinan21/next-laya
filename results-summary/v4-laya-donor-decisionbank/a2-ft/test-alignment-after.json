@@ -1,0 +1,13 @@
+{
+  "rows": 21399,
+  "ids_match_arm2_ref_order": true,
+  "alignment_fields_match": [
+    "id",
+    "family",
+    "part",
+    "qtype",
+    "soft_target",
+    "k",
+    "gold_label"
+  ]
+}
