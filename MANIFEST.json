@@ -57,9 +57,9 @@
       "sha256": "861a431c704d9266d155b42aed73b16ffe237a392d4b798f9285dc42ba3805ea"
     },
     {
-      "bytes": 24942,
+      "bytes": 29803,
       "path": "README.md",
-      "sha256": "61b8661fbf459a86fd1136197fa9a5a7cabfa390c052ee594c01b7e0ed52db38"
+      "sha256": "f7131b4bd7ef9a33dcbcac2a1b493b815fbbfcc598539aad1819eb0aa8c4760c"
     },
     {
       "bytes": 50289,
@@ -92,9 +92,9 @@
       "sha256": "0ae9114b5b4960c7faf2866c6b4db2aac8d45a386899124b395ee11269df47a3"
     },
     {
-      "bytes": 47190,
+      "bytes": 48905,
       "path": "docs/06-sota-hardening-protocol.md",
-      "sha256": "42b1fa071e089baaa8590a1aeb35dfdaee2de93bd34426fd38ba5bcec3cd81b0"
+      "sha256": "50f9b9284e68170d54122c62ae88cf21510022caa2199733c10aadc695fffc39"
     },
     {
       "bytes": 44557,
@@ -152,9 +152,9 @@
       "sha256": "6a3b6f6b4c3aa59a583266aa5e417a4e688fd40a47914cfd0b5938c15b7ea23d"
     },
     {
-      "bytes": 28893,
+      "bytes": 33838,
       "path": "huggingface/README.md",
-      "sha256": "41619d93045649c8eb43ded22035a93a0c9e956d797834f8fe3f461c0c8563c3"
+      "sha256": "2e7c2caaaace72cefe3f3f129584363f8c0e1c6f279d6b3dbd46c19d00924b95"
     },
     {
       "bytes": 102203,
@@ -1802,10 +1802,10 @@
       "sha256": "3379a77790b963592a42d0e863c689b44eb0d4679105dde8a4177fed3a84a88f"
     }
   ],
-  "generated_at": "2026-12-29T15:45:34Z",
+  "generated_at": "2026-12-29T16:33:08Z",
   "git_branch": "master",
   "git_dirty": false,
-  "git_head": "2894649ba4a81068b6e598ae4f3558ed2c5bcffb",
+  "git_head": "ea212861c6818d294a1b001797649fd86fae0cf3",
   "manifest_sha256": "MANIFEST.sha256",
   "required_paths": [
     "README.md",
@@ -1817,5 +1817,5 @@
   ],
   "root": ".",
   "schema": "next-laya-release-manifest/1",
-  "total_bytes": 13782404
+  "total_bytes": 13793925
 }
