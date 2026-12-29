@@ -34,7 +34,7 @@
     "MANIFEST.json",
     "scripts/build_manifest_sha256.py"
   ],
-  "file_count": 353,
+  "file_count": 355,
   "files": [
     {
       "bytes": 870,
@@ -57,9 +57,9 @@
       "sha256": "861a431c704d9266d155b42aed73b16ffe237a392d4b798f9285dc42ba3805ea"
     },
     {
-      "bytes": 29803,
+      "bytes": 29853,
       "path": "README.md",
-      "sha256": "f7131b4bd7ef9a33dcbcac2a1b493b815fbbfcc598539aad1819eb0aa8c4760c"
+      "sha256": "9cf162d9f77848525c7762ec5c80709554a53289c4593a5f49f0bb6b53e84110"
     },
     {
       "bytes": 50289,
@@ -92,14 +92,19 @@
       "sha256": "0ae9114b5b4960c7faf2866c6b4db2aac8d45a386899124b395ee11269df47a3"
     },
     {
-      "bytes": 48905,
+      "bytes": 50547,
       "path": "docs/06-sota-hardening-protocol.md",
-      "sha256": "50f9b9284e68170d54122c62ae88cf21510022caa2199733c10aadc695fffc39"
+      "sha256": "87a3032f26a2d0b979966f88209136252ed8c86bb2ee24921ff35c5ffe3b0137"
     },
     {
       "bytes": 44557,
       "path": "docs/07-phase2-results.md",
       "sha256": "23f13a256b4ff41c22a0adc4f53f7477b2448b3f73378b00ddb8f898c3c7267c"
+    },
+    {
+      "bytes": 367330,
+      "path": "docs/figures/gh_banner.jpeg",
+      "sha256": "e6612350438a4438d98c21cafcb0a36307d3956bab5e65fa9254391984fb034b"
     },
     {
       "bytes": 56082,
@@ -120,6 +125,11 @@
       "bytes": 948818,
       "path": "docs/figures/heatmap_model_accuracy.png",
       "sha256": "e16ac934a7d7b2fd5c05dca4ab6069886466f24e2e4b262aae746da8ae4f229f"
+    },
+    {
+      "bytes": 374223,
+      "path": "docs/figures/hf_banner.jpeg",
+      "sha256": "8fadf5ce56eba517b3ea515981ee55a63a94a89e52465e0cfdd91ffadb513a79"
     },
     {
       "bytes": 32826,
@@ -152,9 +162,9 @@
       "sha256": "6a3b6f6b4c3aa59a583266aa5e417a4e688fd40a47914cfd0b5938c15b7ea23d"
     },
     {
-      "bytes": 33838,
+      "bytes": 33888,
       "path": "huggingface/README.md",
-      "sha256": "2e7c2caaaace72cefe3f3f129584363f8c0e1c6f279d6b3dbd46c19d00924b95"
+      "sha256": "864a76a224210b98ed571b774c4d0f98fff9a5ea3410aaed32270f21e82637d8"
     },
     {
       "bytes": 102203,
@@ -1802,10 +1812,10 @@
       "sha256": "3379a77790b963592a42d0e863c689b44eb0d4679105dde8a4177fed3a84a88f"
     }
   ],
-  "generated_at": "2026-12-29T16:33:08Z",
+  "generated_at": "2026-12-29T16:47:03Z",
   "git_branch": "master",
   "git_dirty": false,
-  "git_head": "ea212861c6818d294a1b001797649fd86fae0cf3",
+  "git_head": "4c1f32044aa929677050584f67c0a8fb12ab71e6",
   "manifest_sha256": "MANIFEST.sha256",
   "required_paths": [
     "README.md",
@@ -1817,5 +1827,5 @@
   ],
   "root": ".",
   "schema": "next-laya-release-manifest/1",
-  "total_bytes": 13793925
+  "total_bytes": 14537220
 }
