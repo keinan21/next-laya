@@ -773,3 +773,32 @@ diverifikasi byte-wise).
   `huggingface/README.md`, `docs/06`, ledger, dan commit dilaporkan di
   ringkasan/commit log. Tidak ada perubahan pada angka Phase 2, klaim, lisensi,
   atau kebijakan raw/weights.
+
+
+## 19. Banner GitHub dan kartu HF (aset visual)
+
+Tanggal: 2026-12-29. Status: **catatan rilis** (append-only); seluruh byte §1–§18
+utuh (prefix sha256 `50f9b9284e68170d54122c62ae88cf21510022caa2199733c10aadc695fffc39`
+diverifikasi byte-wise).
+
+- **Permintaan pengguna:** banner `gh_banner.jpeg` (1280×640, 2:1) dan
+  `hf_banner.jpeg` (1500×500, 3:1) diletakkan di root lalu dipasang di GitHub
+  README dan kartu HF.
+- **Aset committed:** dipindah ke `docs/figures/gh_banner.jpeg` (sha256
+  `e6612350438a4438d98c21cafcb0a36307d3956bab5e65fa9254391984fb034b`,
+  359 KB) dan `docs/figures/hf_banner.jpeg` (sha256
+  `8fadf5ce56eba517b3ea515981ee55a63a94a89e52465e0cfdd91ffadb513a79`,
+  366 KB); keduanya masuk ledger. `README.md` menampilkan banner GitHub di bawah
+  H1; `huggingface/README.md` menampilkan banner HF di bawah H1 dan file yang
+  sama diunggah ke repo HF di path `docs/figures/hf_banner.jpeg`.
+- **Review visual:** tidak ada typo/glif rusak; tidak ada klaim SOTA/akurasi/angka
+  benchmark; `143.72M`, `DecisionBank English`, `Laya-style` sesuai repo.
+  Catatan: baris metadata kecil tidak terbaca di thumbnail; `DecisionBank
+  English` adalah subset internal (`jgeuter/DecisionBank` filter English) dan
+  caveat lisensi tetap di teks README/kartu; frasa GitHub `Reproducible
+  evaluation` dicatat sebagai ringkasan pipeline evaluasi, bukan klaim replikasi
+  multi-seed.
+- **Tidak berubah:** angka/klaim Phase 2, `docs/07-phase2-results.md` (sha
+  `23f13a25…`), bobot HF (`85f24b4c…`), kebijakan lisensi/raw. Ledger
+  diregenerasi (353 → 355 entri) pada pohon commit baru; hash/commit final
+  dilaporkan di ringkasan.

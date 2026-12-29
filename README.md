@@ -1,5 +1,7 @@
 # Next-Laya
 
+![Next-Laya banner](docs/figures/gh_banner.jpeg)
+
 Proyek mandiri: membuat **Laya yang lebih ringan dan lebih akurat**.
 
 Next-Laya terpisah dari proyek **Saya** (judol Bahasa Indonesia). Notebook, data,

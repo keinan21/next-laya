@@ -14,6 +14,8 @@ tags:
 
 # Next-Laya arm 2 (DecisionBank English, 143.72M)
 
+![Next-Laya banner](docs/figures/hf_banner.jpeg)
+
 Next-Laya is an independent research project exploring a lighter decision model in the style of Laya: a NexteraBERTv2-base encoder plus a 2-layer Laya decision head, trained on English DecisionBank. This checkpoint is arm 2, the full-data DecisionBank run (`results-summary/v2-decisionbank-nextera-full`).
 
 **Status as of 2026-12-29:** research checkpoint published publicly at the user's direction for research transparency; no license clearance is implied. License status is unresolved (mixed-license DecisionBank training corpus including non-commercial and unknown-license sources); see **License and usage**. Phase 2 comparisons were corrected on 2026-12-29 for a label-order evaluation bug in the Laya donor A1/A2 metrics (erratum `docs/06` §14; deterministic CPU recompute from stored probabilities, no GPU rerun). On the DecisionBank English test split, the pre-registered primary test now shows **Laya donor full fine-tuned (Laya-FT) > arm 2 fine-tuned (arm2-FT)** by 3.79 pp (arm2-FT − Laya-FT = -3.79 pp, 95% CI [-4.33, -3.27], n=21,399); arm2-FT remains significantly better on qtype `score` (+3.11 pp) and families `imdb` (+2.05), `j11_llm_router` (+2.52), `prosocial_safety` (+3.68); paired dev replication is unavailable. No claim of SOTA, universal superiority, or leaderboard/"Full score" performance is supported. See **Results** and **Limitations** below.
