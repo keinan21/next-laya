@@ -34,7 +34,7 @@
     "MANIFEST.json",
     "scripts/build_manifest_sha256.py"
   ],
-  "file_count": 355,
+  "file_count": 366,
   "files": [
     {
       "bytes": 870,
@@ -57,9 +57,9 @@
       "sha256": "861a431c704d9266d155b42aed73b16ffe237a392d4b798f9285dc42ba3805ea"
     },
     {
-      "bytes": 29853,
+      "bytes": 21960,
       "path": "README.md",
-      "sha256": "9cf162d9f77848525c7762ec5c80709554a53289c4593a5f49f0bb6b53e84110"
+      "sha256": "ec7dc802fe0e3474599ada69be82c943af8f57ca7c6100614d661048744f7bb9"
     },
     {
       "bytes": 50289,
@@ -92,9 +92,9 @@
       "sha256": "0ae9114b5b4960c7faf2866c6b4db2aac8d45a386899124b395ee11269df47a3"
     },
     {
-      "bytes": 50547,
+      "bytes": 53267,
       "path": "docs/06-sota-hardening-protocol.md",
-      "sha256": "87a3032f26a2d0b979966f88209136252ed8c86bb2ee24921ff35c5ffe3b0137"
+      "sha256": "7182f4f8f672c8fbd26c249a750d6cb572b628d640be004ecb15bd5f01990a95"
     },
     {
       "bytes": 44557,
@@ -152,6 +152,56 @@
       "sha256": "2076ec98042aaf6a65d076b08f4993ee336f08ff3d24cf4f893670052a9d5cfc"
     },
     {
+      "bytes": 23341,
+      "path": "docs/figures/plain_decisionbank_overall.pdf",
+      "sha256": "2527e50856fbe43f825c2e20a5a4da6e852c423854ecc7d5c60313ad5d769e55"
+    },
+    {
+      "bytes": 70934,
+      "path": "docs/figures/plain_decisionbank_overall.png",
+      "sha256": "cb0b172409306739f62592e885724c2bc6e4dd432af2a49ebf8b46ae49a78b2f"
+    },
+    {
+      "bytes": 22550,
+      "path": "docs/figures/plain_decisionbank_slices.pdf",
+      "sha256": "6039e7dee6eaa81d3ceeb2b7d2984636e9e2b0c2c2c8f0c2bce2354ff7757834"
+    },
+    {
+      "bytes": 185147,
+      "path": "docs/figures/plain_decisionbank_slices.png",
+      "sha256": "d15ce2e5322bdd07fcf3ebf901813abdc02034de519b94c34ae3d5b80fa81c7a"
+    },
+    {
+      "bytes": 31783,
+      "path": "docs/figures/plain_finetuned_cells.pdf",
+      "sha256": "a2fa51e289e8c0a875b4d8bae833998906744fe67db05afa4280d120bbabaa0b"
+    },
+    {
+      "bytes": 149561,
+      "path": "docs/figures/plain_finetuned_cells.png",
+      "sha256": "d2ed7e528bcaee04e9526fc7bd3cb7d9becbce4404e7d76998775e73e3596808"
+    },
+    {
+      "bytes": 33058,
+      "path": "docs/figures/plain_fresh_arena.pdf",
+      "sha256": "7717471d5cb36f29636aa96228c4bd7bd779b6c464f3d36a75f97b304155638d"
+    },
+    {
+      "bytes": 204442,
+      "path": "docs/figures/plain_fresh_arena.png",
+      "sha256": "577ac9b36554c091eb09dac758b529be3d28eb9b31bb29169c71075b3c83c519"
+    },
+    {
+      "bytes": 23741,
+      "path": "docs/figures/plain_jev_coverage.pdf",
+      "sha256": "744c06fb1b398db57838f131d45139d68d671f508c8845f2612f24704870b231"
+    },
+    {
+      "bytes": 103933,
+      "path": "docs/figures/plain_jev_coverage.png",
+      "sha256": "b29ed9d6f6b049f3b3cfcf15d221e065a6fc10b3ddad0e144c3bbb549f78711d"
+    },
+    {
       "bytes": 6385,
       "path": "docs/kaggle-links.md",
       "sha256": "6c395df6428a2932dd05fd9bdedb85453119fed6aa4cf092259b0b1a1ac27926"
@@ -162,9 +212,9 @@
       "sha256": "6a3b6f6b4c3aa59a583266aa5e417a4e688fd40a47914cfd0b5938c15b7ea23d"
     },
     {
-      "bytes": 33888,
+      "bytes": 24245,
       "path": "huggingface/README.md",
-      "sha256": "864a76a224210b98ed571b774c4d0f98fff9a5ea3410aaed32270f21e82637d8"
+      "sha256": "d3c83da1aaa2e7dcfd4003098092e13658e735bc5fdb707b531258c2b4d7326b"
     },
     {
       "bytes": 102203,
@@ -1722,6 +1772,11 @@
       "sha256": "c7749c619361d64c4d6ddcedd97aa3e3dc510898cfe6f9666f41a862f7aefdc3"
     },
     {
+      "bytes": 20094,
+      "path": "scripts/build_plain_charts.py",
+      "sha256": "1805b042e840f2f5ef03290baa5a0cc1c3b0f15039c59ade54331e074c442cb3"
+    },
+    {
       "bytes": 1681,
       "path": "scripts/check_release.sh",
       "sha256": "47ffb35907e2b91b100c2924838bdc80ac7d53439a2f1df09617eb808560b15b"
@@ -1812,10 +1867,10 @@
       "sha256": "3379a77790b963592a42d0e863c689b44eb0d4679105dde8a4177fed3a84a88f"
     }
   ],
-  "generated_at": "2026-12-29T16:47:03Z",
+  "generated_at": "2026-12-30T03:32:38Z",
   "git_branch": "master",
   "git_dirty": false,
-  "git_head": "4c1f32044aa929677050584f67c0a8fb12ab71e6",
+  "git_head": "bec96990990f98442cb59c3365d9483b0c14876a",
   "manifest_sha256": "MANIFEST.sha256",
   "required_paths": [
     "README.md",
@@ -1827,5 +1882,5 @@
   ],
   "root": ".",
   "schema": "next-laya-release-manifest/1",
-  "total_bytes": 14537220
+  "total_bytes": 15390988
 }
