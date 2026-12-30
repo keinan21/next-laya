@@ -802,3 +802,47 @@ diverifikasi byte-wise).
   `23f13a25…`), bobot HF (`85f24b4c…`), kebijakan lisensi/raw. Ledger
   diregenerasi (353 → 355 entri) pada pohon commit baru; hash/commit final
   dilaporkan di ringkasan.
+
+
+## 20. README dan kartu HF bahasa sederhana + chart polos
+
+Tanggal: 2026-12-30. Status: **catatan rilis** (append-only); seluruh byte
+§1–§19 utuh (prefix sha256
+`87a3032f26a2d0b979966f88209136252ed8c86bb2ee24921ff35c5ffe3b0137` diverifikasi
+byte-wise).
+
+- **Permintaan pengguna:** README GitHub dan kartu HF dibuat mudah dibaca
+  dengan gaya kartu `SupersonicLabs/Julia-1` dan
+  `RikkaBotan/NexteraBERTv2-base`; hindari jargon `arm`/`donor`, buzzword, dan
+  angka padat tanpa penjelasan; utamakan grafik; hapus penyebutan proyek lain
+  ("Saya"); istilah teknis dijelaskan di paragraf sebelum tabel rinci, bukan di
+  awal.
+- **README (`README.md`, Bahasa Indonesia):** intro singkat, 5 chart polos,
+  bagian "Di mana akurat — dan di mana masih meleset", batasan penting, cara
+  memuat model, tabel audit dalam `<details>`, peta folder, reproduksi,
+  verifikasi artefak, provenance/lisensi, langkah berikutnya. Semua string
+  kontrak rilis tetap ada; tidak ada penyebutan "Saya"; `Laya donor` tidak lagi
+  dipakai di narasi README (hanya nama path/artefak).
+- **Kartu HF (`huggingface/README.md`, Inggris):** struktur paralel (intro,
+  Hasil, batasan, isi checkpoint, Loading, License, project links, technical
+  appendix `<details>`); YAML lisensi tetap; semua string kontrak HF tetap ada
+  (termasuk `Laya-FT/A2 is significantly more accurate than arm2-FT`,
+  `-3.79 pp`, `-3.7946 pp`, `unavailable_no_arm2_dev_per_row`, `143,719,641`,
+  `287,471,824 bytes`, sha bobot `85f24b4c…`, `pending clearance`; `Laya donor`
+  hanya di lampiran teknis). Tidak ada klaim SOTA/Full score baru.
+- **Chart polos:** `scripts/build_plain_charts.py` menghasilkan 5 pasang
+  PNG/PDF di `docs/figures/plain_*.{png,pdf}` hanya dari ringkasan committed
+  (`a1_descriptive.csv`, `secondary_slices.csv`, `metrik-ringkas.csv` v1/v2,
+  `model_summary.csv` v3/v4, `jev-summary.json` + `index.json`), tanpa prediksi
+  mentah; label bahasa Inggris agar dipakai di README dan HF; PDF memakai
+  metadata deterministik (tanpa timestamp) sehingga rebuild byte-identik.
+- **Review visual & verifikasi:** review gambar menemukan urutan
+  batang/legenda chart fresh arena dan fine-tuned selisih; diperbaiki
+  (Next-Laya paling atas, header judul → subjudul → legenda, font diperbesar),
+  lalu kelima PNG dinyatakan PASS tanpa clipping/overlap pada lebar ~900px.
+  Rebuild script byte-identik untuk 5 PNG + 5 PDF. Unit test kontrak
+  lisensi/HF/README lulus; angka dan klaim tidak berubah.
+- **Tidak berubah:** angka/klaim Phase 2, `docs/07-phase2-results.md` (sha
+  `23f13a25…`), bobot HF (`85f24b4c…`), lisensi/raw, banner. Ledger
+  diregenerasi (355 → 366 entri) pada pohon commit baru; hash/commit final
+  dilaporkan di ringkasan.

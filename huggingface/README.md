@@ -12,21 +12,75 @@ tags:
   - research-only
 ---
 
-# Next-Laya arm 2 (DecisionBank English, 143.72M)
+# Next-Laya (DecisionBank English, 143.72M)
 
 ![Next-Laya banner](docs/figures/hf_banner.jpeg)
 
-Next-Laya is an independent research project exploring a lighter decision model in the style of Laya: a NexteraBERTv2-base encoder plus a 2-layer Laya decision head, trained on English DecisionBank. This checkpoint is arm 2, the full-data DecisionBank run (`results-summary/v2-decisionbank-nextera-full`).
+Next-Laya is an experimental decision model that asks a simple question: **how well can a smaller model compete with Laya on English decision tasks?** It combines a `RikkaBotan/NexteraBERTv2-base` encoder (128.75M parameters) with Laya's 2-layer decision head, for **143,719,641 parameters (143.72M)** — about 45% of Laya's size (321.9M) — and is fully fine-tuned on English DecisionBank (213,777 training rows).
 
-**Status as of 2026-12-29:** research checkpoint published publicly at the user's direction for research transparency; no license clearance is implied. License status is unresolved (mixed-license DecisionBank training corpus including non-commercial and unknown-license sources); see **License and usage**. Phase 2 comparisons were corrected on 2026-12-29 for a label-order evaluation bug in the Laya donor A1/A2 metrics (erratum `docs/06` §14; deterministic CPU recompute from stored probabilities, no GPU rerun). On the DecisionBank English test split, the pre-registered primary test now shows **Laya donor full fine-tuned (Laya-FT) > arm 2 fine-tuned (arm2-FT)** by 3.79 pp (arm2-FT − Laya-FT = -3.79 pp, 95% CI [-4.33, -3.27], n=21,399); arm2-FT remains significantly better on qtype `score` (+3.11 pp) and families `imdb` (+2.05), `j11_llm_router` (+2.52), `prosocial_safety` (+3.68); paired dev replication is unavailable. No claim of SOTA, universal superiority, or leaderboard/"Full score" performance is supported. See **Results** and **Limitations** below.
+**Status: Phase 2 complete.** This checkpoint is published **publicly at the user's direction** for research transparency; **no license clearance is implied**. License status is unresolved (mixed-license DecisionBank corpus including non-commercial and unknown-license sources), so the weights are **research-only pending clearance**. See **License and usage** below.
 
-## Project summary
+## Results
 
-- **Purpose:** lighter Laya-style decision model. Total parameters **143,719,641 (143.72M)** vs Laya donor (~321.9M), using the Laya 2-layer decision head over a smaller encoder.
-- **Architecture:** `RikkaBotan/NexteraBERTv2-base` encoder @ `4c7e93dfc8480cfd9e1d91e8070866242ea0da9c` (128,750,294 params; hidden 768, 20 layers, vocab 50,368) + Laya 2-layer decision head (14,969,347 params). Sequential option layout.
-- **Training:** full fine-tune (encoder + head), soft cross-entropy against DecisionBank targets, **213,777 train rows** (full English DecisionBank train pool, 83 unseen families), 2 epochs, seed `20261224`, `MAX_LEN=512`, `HEAD_MAX_LEN=256`, AdamW wd 0.01, cosine schedule with min LR 1e-6, gradient clip 1.0, fp16 autocast, effective batch 64 (micro 8/GPU x 2 GPUs x accum 4), encoder LR 2.5e-5 / head LR 1e-4, 2xT4 DDP.
-- **Data:** `jgeuter/DecisionBank` @ `fbeee67758966fe78bfb008b28fc771924c0bc71`, subset `DecisionBank-260k`, English filter `language == "en"` OR (`language is None` AND `family != "j11_multilingual"`) = 250,797 rows. Family-level unseen split: train 213,777 / dev 15,621 / test 21,399.
-- **Arm 2 vs arm 1:** the only change from arm 1 was train set size 24,000 -> 213,777 rows. Model, optimizer, LR, seed, lengths, batch, epochs, splits, and evaluation were identical.
+All numbers below come from completed, validated runs and use the corrected label-order metrics. Full tables and statistics, including the exact significance test and its caveats, are in the collapsible appendix at the end.
+
+### 1. DecisionBank overall accuracy
+
+![DecisionBank test accuracy: Laya zero-shot 49.1%, Next-Laya 24,000 training rows 66.6%, Next-Laya 213,777 training rows 76.5%, Laya full fine-tune 80.3%](docs/figures/plain_decisionbank_overall.png)
+
+*Figure 1. Accuracy on 21,399 English DecisionBank test questions. Longer bars mean more correct answers.*
+
+Training on 24,000 rows gave 66.62%; using the full 213,777-row training set raised accuracy to **76.46%** (+9.84 percentage points). The model remains **3.79 percentage points behind** fully fine-tuned Laya (80.26%), which is about 2.24× larger. Laya is clearly ahead overall, while Next-Laya remains ahead on several slices shown below.
+
+### 2. Where Next-Laya does better and where Laya does
+
+![DecisionBank accuracy by question type and source dataset: Next-Laya 213,777 training rows vs full fine-tune Laya](docs/figures/plain_decisionbank_slices.png)
+
+*Figure 2. Test accuracy by slice. Every difference shown is statistically significant except Rules boolean, where the gap is very small.*
+
+Next-Laya is better on `score` questions (62.1% vs 59.0%) and on the IMDb, J11 LLM router, and Prosocial safety source datasets. Fine-tuned Laya is better on choice questions, yes/no (`noul`) questions, and on BoolQ, HelpSteer3 preference, and MNLI. Rules boolean is essentially tied (99.3% vs 99.6%) and the difference is not significant.
+
+### 3. Moving to new datasets without extra training
+
+![Fresh arena accuracy by dataset: Next-Laya fine-tuned on DecisionBank vs zero-shot Laya, Julia 1, and Bekko](docs/figures/plain_fresh_arena.png)
+
+*Figure 3. Accuracy on six new decision datasets (29,194 labeled rows). Next-Laya was already fine-tuned on DecisionBank while the other three models were zero-shot; this is a practical comparison, not an equal-training architecture comparison.*
+
+Next-Laya has the highest accuracy on four of six datasets: DecisionGator (68.8%), LiveQA moderation (62.7%), Tamarillo refusal (67.5%), and Tamarillo routing (50.7%). Bekko is highest on Chris0035 Enterprise (65.0%) and Delvix Cyber (39.1%). Delvix Cyber is the hardest dataset for every model (33–39%). Per-dataset numbers are descriptive; no pooled cross-dataset claim is made.
+
+### 4. Fine-tuned on three new arenas
+
+![Key test results after fine-tuning on DecisionGator, routing, and refusal for Next-Laya, Laya, Julia 1, and Bekko](docs/figures/plain_finetuned_cells.png)
+
+*Figure 4. Key test cells after all four models were fine-tuned on the same three arenas (12 complete runs, 10,612 evaluation rows). Other routing and refusal cells (validation and synthetic) reached 100% for all four models.*
+
+With equal fine-tuning, Next-Laya has the highest score on DecisionGator test/yes-no (74.4%), DecisionGator test/choices (72.5%), and routing phi4 OOD (98.2%). However, on the refusal phi4 disclaimer stress test, Laya reaches **98.8%** while Next-Laya drops to **74.2%** — a 24.6 percentage-point regression. This is a real weakness and must be read together with the wins. Claims are per cell only; there is no cross-dataset pooling.
+
+### 5. External JEV Decision Index
+
+![Breakdown of 140,178 JEV requests: 87,640 answered, 52,538 unsupported](docs/figures/plain_jev_coverage.png)
+
+*Figure 5. What happened to the 140,178 scored requests on the public JEV Decision Index 0.3 suite.*
+
+This is **zero-shot evaluation only** of the frozen checkpoint on the public suite 0.3. Of 140,178 scored requests, 87,640 were answered and **52,538 were unsupported** and counted wrong. Results: public index **1.61**, raw index 18.31, coverage 0.5078, 43 benchmarks (37 counted, 6 shown), 0 errors, and 9 benchmarks with zero answered requests. This is **not a Full score** (the public index is 20% of Full) and not a SOTA claim.
+
+**Mandatory frozen-suite disclosure (`docs/06-sota-hardening-protocol.md` §13).** The frozen Decision Index 0.3 suite contains a known SGD builder defect (upstream issue #274; fixed after the freeze in commit `2d7791c`): in `SGD-service-given-intent`, `state.history` is aliased and contains future turns, contradicting the row prompt and leaking information after the target turn. We report the unmodified frozen suite rebuilt byte-identically from pre-fix kit commit `9eb2dbe…`. All 2,500 `SGD/SGD-X†` requests were unsupported (0 answered); the benchmark is shown but not counted in the 37-benchmark index. Scores are **as-scored on the frozen suite**, not a clean-suite estimate, and comparable only to other runs on the same frozen suite.
+
+## Where it is accurate — and where it can miss
+
+Next-Laya is most useful when the answer is a clear choice grounded in the supplied context. At 143.72M parameters it comes close to Laya (321.9M) on DecisionBank (76.5% vs 80.3%) and beats it on `score` questions, IMDb, J11 LLM router, and Prosocial safety. After fine-tuning on three new arenas, it also leads on DecisionGator and routing.
+
+It is **not** a uniform improvement over Laya:
+
+- It is still behind Laya overall on DecisionBank, and clearly behind on BoolQ (59.0% vs 87.4%), MNLI (60.2% vs 82.1%), and HelpSteer3 preference (41.5% vs 45.9%).
+- `score` questions remain its weakest type (62.1%), even though it is slightly ahead of Laya there.
+- On fine-tuned refusal, Next-Laya falls to 74.2% on phi4 disclaimer stress vs Laya's 98.8%.
+- On new datasets, Delvix Cyber is hard for every model (33–39%), and Next-Laya is below Bekko and Julia 1 there.
+- The JEV score is strongly coverage-driven: 37.5% of scored requests are unsupported and counted wrong. The index of 1.61 is not a general ability estimate.
+- About one third of DecisionBank test rows are truncated at the 512/256-token limit (33.21% for Next-Laya, 33.83% for Laya). A complete-case analysis still shows Laya ahead.
+- Results use a **single seed** (`20261224`); no multi-seed variance exists yet.
+
+This is a research checkpoint, not a chat or text-generation model, and it is not SOTA. Evaluate it on your own task before relying on it.
 
 ## Checkpoint contents
 
@@ -37,11 +91,11 @@ Next-Laya is an independent research project exploring a lighter decision model 
 | `encoder/` | NexteraBERTv2-base config and remote modeling code (`config.json`, `configuration_nexterabert_v2.py`, `modeling_nexterabert_v2.py`, `modeling_nexterabert_v2_hf.py`, `loading.py`, `export.py`, `abgm_kernels.py`, `__init__.py`). |
 | `tokenizer/` | `tokenizer.json` and `tokenizer_config.json` (NexteraBERTv2 TokenizersBackend; vocab 50,368). |
 
-## Loading notes
+Total parameters: **143,719,641** (encoder 128,750,294 + 2-layer Laya decision head 14,969,347).
 
-This is not a standard `transformers` `AutoModelForSequenceClassification` checkpoint. Loading requires custom code and the upstream `laya` package (`laya.common.DecisionModel` and helpers; installed with `pip install laya`, version 0.7.0 in the recorded Kaggle runs). The `laya` package is not bundled in this checkpoint directory; the project repo's `scripts/fresh_compare.py` has the reference loader `load_laya_checkpoint`. See the project repo docs (`docs/02-arm-decisionbank-nextera-full.md`, `docs/06-sota-hardening-protocol.md`, `results-summary/v2-decisionbank-nextera-full/manifest.json`).
+## Loading
 
-SKETCH (verify against the project repo before relying on it):
+This is not a standard `transformers` `AutoModelForSequenceClassification` checkpoint. Loading requires custom code and the upstream `laya` package (`laya.common.DecisionModel` and helpers; `pip install laya`, version 0.7.0 in the recorded Kaggle runs). The `laya` package is not bundled in this checkpoint directory; the project repo's `scripts/fresh_compare.py` has the reference loader `load_laya_checkpoint`. See the project repo docs (`docs/02-arm-decisionbank-nextera-full.md`, `docs/06-sota-hardening-protocol.md`, `results-summary/v2-decisionbank-nextera-full/manifest.json`).
 
 ```python
 import json
@@ -68,366 +122,101 @@ Notes:
 
 - `trust_remote_code=True` is required for the NexteraBERTv2 remote encoder code. Review `encoder/*.py` before executing it.
 - On T4 GPUs the reference loader disables the encoder's FlexAttention/Triton path (`HAS_FLEX_ATTENTION=False`, SDPA fallback) because the compiled FlexAttention kernel failed with an out-of-resources error on T4. The reference loader uses `attn_implementation="eager"` as well.
-- `rl_agent_config.json` also contains temperature-scaling values fitted on the DecisionBank dev split (`temperature` per qtype and `temperature_by_options`). These are offered as secondary/calibrated outputs only; do not treat them as validated for new domains.
-- The model expects Laya-style sequence rendering and soft targets (see `docs/03-fresh-comparison-protocol.md` for the exact 512-token arena and head/state budget semantics).
+- `rl_agent_config.json` also contains temperature-scaling values fitted on the DecisionBank dev split (`temperature` per qtype and `temperature_by_options`). These are secondary/calibrated outputs only; do not treat them as validated for new domains.
+- The model expects Laya-style sequence rendering and soft targets (see `docs/03-fresh-comparison-protocol.md` for the 512-token arena and head/state budget semantics).
 
-## Results
+## Limits and caveats
 
-All numbers below are as reported in the project repo as of 2026-12-29. Metrics are computed from raw model probabilities unless marked calibrated. `before` = pretrained encoder with randomly initialized head (diagnostic only, not a trained baseline).
-
-### Summary of findings and cross-model accuracy comparison
-
-Consolidated summary of the findings detailed in the sections below; same
-numbers, regimes, and caveats. **Reading caveat:** all numbers are from
-corrected committed artifacts; regimes differ (zero-shot vs fine-tune;
-`arm2-transfer`/`arm2-ft` is DecisionBank fine-tuned, A2 is Laya donor
-fine-tuned); **no cross-dataset pooling**; **single seed**; A1/A2 metrics were
-label-order corrected (`docs/06` §14, erratum); arm2 per-row dev artifact is
-absent (`unavailable_no_arm2_dev_per_row`).
-
-**DecisionBank test (n=21,399), accuracy by slice:**
-
-| Slice | n | A1 zero-shot | A2 Laya-FT | arm2-FT | Winner |
-|---|---:|---:|---:|---:|---|
-| overall | 21,399 | 0.4906 | 0.8026 | 0.7646 | Laya-FT |
-| qtype choice | 9,198 | 0.5527 | 0.8890 | 0.8503 | Laya-FT |
-| qtype score | 5,860 | 0.2206 | 0.5899 | 0.6210 | arm2-FT |
-| qtype noul | 6,341 | 0.6501 | 0.8737 | 0.7731 | Laya-FT |
-| family boolq | 2,094 | 0.9513 | 0.8744 | 0.5898 | A1 zs |
-| family helpsteer3_pref | 2,094 | 0.1977 | 0.4589 | 0.4145 | Laya-FT |
-| family imdb | 2,094 | 0.8395 | 0.8988 | 0.9193 | arm2-FT |
-| family j11_llm_router | 8,835 | 0.3510 | 0.8910 | 0.9162 | arm2-FT |
-| family mnli | 2,094 | 0.7053 | 0.8214 | 0.6017 | Laya-FT |
-| family prosocial_safety | 2,094 | 0.3372 | 0.3926 | 0.4293 | arm2-FT |
-| family rules_boolean | 2,094 | 0.5019 | 0.9962 | 0.9933 | Laya-FT (ns) |
-
-Primary endpoint: arm2−Laya = **-3.79 pp**, 95% CI [-4.33, -3.27],
-b=1,260/c=2,072, p=2.85e-45. Dev descriptive (unpaired): A1 0.4987, A2 0.6723,
-arm2-FT scalar 0.6374. ECE: A2 0.0345, A1 0.1892. Test truncation: A1 33.83%,
-arm2 reference 33.21%; complete-case delta -5.92 pp (n=14,099, p=4.05e-65);
-cluster 19,176 clusters delta -3.79 pp CI [-4.35, -3.25], p_perm≈5e-5.
-
-**Fresh v3 arena (29,194 labeled rows, 66 cells), per-dataset micro accuracy:**
-
-| Dataset | n | arm2-transfer | laya-zs | julia-zs | bekko-zs | Best |
-|---|---:|---:|---:|---:|---:|---|
-| chris0035_enterprise | 1,855 | 0.6356 | 0.5472 | 0.5741 | 0.6496 | bekko |
-| decisiongator | 4,346 | 0.6875 | 0.5957 | 0.5154 | 0.5676 | arm2-transfer |
-| delvix_cyber | 14,538 | 0.3617 | 0.3307 | 0.3752 | 0.3911 | bekko |
-| liveqa_moderation | 1,000 | 0.6270 | 0.3440 | 0.3150 | 0.4290 | arm2-transfer |
-| tamarillo_refusal | 5,065 | 0.6746 | 0.5179 | 0.4956 | 0.5019 | arm2-transfer |
-| tamarillo_routing | 2,390 | 0.5067 | 0.3008 | 0.4577 | 0.4707 | arm2-transfer |
-
-Overall descriptive micro/macro: arm2-transfer 0.5029/0.5582, bekko
-0.4608/0.5150, julia 0.4343/0.4521, laya 0.4144/0.4583. Paired cells vs laya:
-47 W / 3 T / 16 L (BH significant 35: 30+/5-; Holm 32: 28+/4-); vs julia
-47/0/19 (BH 41: 31+/10-; Holm 30: 25+/5-); vs bekko 37/7/22 (BH 23: 17+/6-;
-Holm 18: 14+/4-). Regimes are mixed (arm2-transfer fine-tuned vs the others
-zero-shot); no pooled claim.
-
-**FT v3 key test/OOD cells (12 runs complete, 2×T4, 10,612 eval rows):**
-
-| Cell | n | arm2-ft | laya-ft | julia-ft | bekko-ft | Best |
-|---|---:|---:|---:|---:|---:|---|
-| decisiongator test/yes_no | 480 | 0.7438 | 0.6708 | 0.5646 | 0.7083 | arm2-ft |
-| decisiongator test/choices | 80 | 0.7250 | 0.6125 | 0.4750 | 0.6625 | arm2-ft |
-| routing phi4_ood_test | 334 | 0.9820 | 0.9491 | 0.9671 | 0.9581 | arm2-ft |
-| refusal phi4_disclaimer_stress | 252 | 0.7421 | 0.9881 | 0.6548 | 0.7857 | laya-ft |
-
-Validation/synthetic cells note: decisiongator val/yes_no 352 (arm2 0.7727 /
-laya 0.7045 / julia 0.5795 / bekko 0.7273), val/choices 34 (arm2 0.6176 /
-laya 0.6176 / julia 0.3824 / bekko 0.6471); routing val (414) and refusal
-synth_stress_test (534)/synth_val (173) are all 1.0000. Paired (BH per
-dataset): decisiongator vs laya 2/4, vs julia 4/4, vs bekko 0/4; routing vs
-laya phi4 +3.29 pp q=0.0148 (vs julia/bekko 0/2); refusal vs laya phi4 -24.60
-pp q=1.8e-16 (regression), vs julia phi4 +8.73 pp q=0.0078, vs bekko 0/3.
-Adaptation vs arm2-transfer (descriptive): routing +48.8 pp; refusal phi4
--10.32 pp. Truncation routing: arm2 37/748, laya 33, julia 29, bekko 4.
-
-**JEV Decision Index (not accuracy):** public decision_index 1.61, coverage
-0.5078, 43 benchmarks, 0 errors; not a Full score/SOTA; mandatory frozen-suite
-SGD disclosure (`SGD/SGD-X†`) in the JEV section below.
-
-**Hardening findings:**
-
-- Label-order erratum for A1/A2 flips the direction of the primary endpoint;
-  pre-correction artifacts archived (`_archive_pre_label_fix/`) and raw logs
-  retained as an audit trail.
-- FT v2 failure (3 Laya `eval_failed` cells, `act_costs` bug) fixed; v3 12/12
-  complete is used.
-- JEV v1-v3 were infrastructure ERRORs, not results; v4 is the first valid run.
-- Release hygiene: 111 tests, MANIFEST 353 files, Gate 3 release commit
-  `fb60413`; license unresolved (NOTICE only, no LICENSE), HF upload public at
-  the user's direction override.
-- Limitations: single seed, ~33% truncation, dev replication unavailable,
-  37.48% of JEV scored requests `unsupported` (coverage 0.5078).
-
-### DecisionBank English (family-unseen dev/test)
-
-From `docs/02-arm-decisionbank-nextera-full.md`:
-
-| Split | Stage | n | Loss | Accuracy | ECE | Brier |
-|---|---|---:|---:|---:|---:|---:|
-| dev | before (random head) | 15,621 | 1.1040 | 0.3625 | 0.0261 | 0.5145 |
-| dev | arm 2 raw | 15,621 | 0.8310 | 0.6374 | 0.0835 | 0.3417 |
-| dev | arm 2 calibrated (temp fit on dev) | 15,621 | 0.7877 | 0.6374 | 0.0321 | 0.3247 |
-| test | before (random head) | 21,399 | 1.1589 | 0.3399 | 0.0254 | 0.5585 |
-| test | arm 2 raw | 21,399 | 0.5659 | **0.7646** | 0.0397 | 0.2217 |
-| test | arm 2 calibrated (temp fit on dev) | 21,399 | **0.5596** | **0.7646** | 0.0399 | **0.2152** |
-
-Arm 1 -> arm 2 improvement (raw, same splits/protocol):
-
-| Split | Metric | Arm 1 | Arm 2 | Delta |
-|---|---|---:|---:|---:|
-| dev | accuracy | 0.5638 | 0.6374 | +7.36 pp |
-| dev | loss | 0.9152 | 0.8310 | -0.0842 |
-| test | accuracy | 0.6662 | 0.7646 | +9.84 pp |
-| test | loss | 0.7322 | 0.5659 | -0.1663 |
-| test | Brier | 0.3235 | 0.2217 | -0.1018 |
-
-Negative findings on DecisionBank (must be read with the table):
-
-- dev `commands` accuracy regressed 0.5091 -> 0.4575 (-5.16 pp), raw Brier 0.4817 -> 0.5931.
-- test `helpsteer3_pref` -3.92 pp (0.4537 -> 0.4145); test `prosocial_safety` -0.34 pp (0.4327 -> 0.4293).
-- test `boolq` accuracy improved (+8.12 pp) but raw loss/ECE/Brier worsened (0.7027/0.0259/0.4627 -> 0.7654/0.1036/0.4859).
-- dev raw ECE worsened 0.0708 -> 0.0835; calibration fitted on dev slightly worsened test ECE (0.0397 -> 0.0399) and was inconsistent per qtype/family (e.g. `score` ECE 0.0524 -> 0.0704).
-- `score` remains the weakest qtype (test accuracy 0.6210; 51.96% of test score rows truncated).
-- Truncation at 512/256 tokens: train 15.02% (32,109 / 213,777), dev 19.29% (3,013 / 15,621), test 33.21% (7,107 / 21,399); test `score` 51.96%.
-- A Laya donor baseline is complete (A1 zero-shot and A2 full fine-tune; metrics corrected 2026-12-29 for a label-order bug, erratum `docs/06` §14); see the next subsection. After correction, Laya-FT/A2 is significantly better than arm2-FT overall on test (arm2-FT − Laya-FT = -3.79 pp), while arm2-FT remains better on several slices; paired dev replication is unavailable.
-
-### Laya donor DecisionBank — A1 zero-shot and A2 full fine-tune (primary endpoint)
-
-Protocol: `docs/06-sota-hardening-protocol.md` §4; artifacts:
-`results-summary/v4-laya-donor-decisionbank/`. Same DecisionBank English split
-(dev 15,621 / test 21,399), raw probabilities without temperature scaling, 2xT4
-proof for every run (rank 0/1 device 0/1; A1 peak 1786.6/1783.1 MB).
-
-| Split | n | A1 zero-shot acc | A2 (Laya-FT) acc | arm2-FT acc |
-|---|---:|---:|---:|---:|
-| dev | 15,621 | 0.4987 | 0.6723 | 0.6374 (published scalar; no per-row dev artifact) |
-| test | 21,399 | 0.4906 | 0.8026 | 0.7646 |
-
-**Label-order correction (2026-12-29, erratum `docs/06` §14).** Oracle Gate 2
-blocked A1/A2 because the evaluator used the dataset option `label` index as
-gold; for `noul`, the internal Laya target order is `false/true` while the
-dataset option order is `true/false`, so `correct`, `p_gold`, `accuracy`, `ECE`,
-and `brier_top1` were wrong for `noul` rows. The reference semantics (notebook
-02 `prob_stats`) are `gold = argmax(target)`, `p_gold = sum(p * target)`,
-`correct = (pred == gold)`. Metrics were recomputed deterministically on CPU
-from stored probabilities plus SHA256-verified dataset rows (37,020 rows; all
-stored `loss` values matched reconstructed targets with max diff 0.0; all
-12,311 `noul` rows have option order `(True, False)` with `gold = 1 - label`;
-21,399/21,399 test rows match arm2-FT `correct_after_raw`). No GPU rerun.
-Pre-correction artifacts are archived in `_archive_pre_label_fix/`; raw GPU logs
-retain pre-fix printed metrics as an audit trail.
-
-**Primary pre-registered endpoint (test, n=21,399, exact two-sided paired
-McNemar):** arm2-FT correct 16,362 vs Laya-FT 17,174; **delta -3.7946 pp**
-(arm2-FT − Laya-FT); 95% paired bootstrap CI (4,000 reps, seed `20261228`)
-**[-4.3274, -3.2711] pp**; discordant `b_arm2_only=1,260`,
-`c_laya_only=2,072`; `p_exact=2.8491e-45`. `claim_allowed=true`. **Direction
-flips after correction: Laya-FT/A2 is significantly more accurate than arm2-FT
-overall on test.**
-
-**Honest per-slice results (all reported; BH and Holm within family):**
-arm2-FT is significantly better on qtype `score` (+3.1058 pp) and families
-`imdb` (+2.0535), `j11_llm_router` (+2.5241), `prosocial_safety` (+3.6772);
-Laya-FT is significantly better on qtype `choice` (-3.8704 pp), `noul`
-(-10.0615 pp), and families `boolq` (-28.4623), `helpsteer3_pref` (-4.4413),
-`mnli` (-21.9675); `rules_boolean` is not significant (-0.2865 pp, p=0.263).
-
-**Dev replication: `unavailable_no_arm2_dev_per_row`.** No arm2-FT per-row dev
-artifact exists; no dev p-values are emitted (absence is not evidence of zero
-effect). Descriptive only: A2 dev 0.6723 vs arm2-FT published scalar 0.6374
-(A2 +3.49 pp, unpaired).
-
-**Sensitivity (not a replacement for primary):** complete-case truncation
-(neither row truncated) n=14,099, delta -5.9153 pp (p=4.05e-65); truncation
-crosstab test both=7,047, arm2-only=60, Laya-only=193, neither=14,099; cluster
-sign-flip `group_id` (19,176 clusters, 0 missing) delta -3.7946 pp, CI
-[-4.3542, -3.2495], `p_perm=4.99975e-05` (20,000+1 Monte Carlo floor). A1
-zero-shot vs arm2-FT is descriptive only (different regimes): test +27.40 pp
-(arm2 16,362 vs A1 10,499 correct; no p-value), dev +13.87 pp; A1 vs A2
-descriptive: test +31.19 pp, dev +17.36 pp.
-
-### Fresh v3 fine-tuned runs (RUN_FT v3; 12/12 complete)
-
-Kernel `next-laya-fresh-ft` v3 (seed `20261224`, 2xT4 proofs all 12 runs, 0
-skip / 0 error): 12 runs `{decisiongator, routing, refusal} x {arm2, laya,
-julia, bekko}`, 2,653 eval rows/model (10,612 total), 27 primary tests in 9
-locked per-dataset x baseline families (sizes 4/2/3; **no cross-dataset
-pooling**). v2 archive remains; 3 Laya cells had `eval_failed` due to an
-`act_costs` bug fixed before v3.
-
-- decisiongator vs Laya: 2/4 BH-significant (test/yes_no +7.292 pp q=0.0302;
-  validation/yes_no +6.818 pp q=0.0473); vs Julia 4/4; vs Bekko 0/4.
-- routing vs Laya: `phi4_ood_test` +3.293 pp q=0.0148 (validation tie); vs
-  Julia/Bekko 0/2.
-- refusal vs Laya: **regression** -24.603 pp on `phi4_disclaimer_stress`
-  (q=1.8e-16); vs Julia +8.730 pp q=0.0078; vs Bekko 0/3.
-- Descriptive adaptation vs `arm2-transfer`: routing +48.8 pp; refusal
-  `phi4_disclaimer_stress` -10.317 pp (descriptive only; no p-value).
-  Truncation routing: arm2 37/748, Laya 33, Julia 29, Bekko 4; other datasets 0.
-
-No claim beyond these per-cell results; no pooled claim.
-
-### Fresh v3 arena (arm2-transfer vs zero-shot baselines)
-
-From `docs/04-fresh-comparison-results.md`, `docs/05-statistical-analysis.md`, and `results-summary/v3-fresh-compare/stats/summary.json`. Protocol: `docs/03-fresh-comparison-protocol.md`; 6 datasets, 66 dataset x split x task cells, 29,284 rows (29,194 labeled), 512-token arena, raw probabilities, 0 skips / 0 errors.
-
-**Regime warning:** here `arm2-transfer` is the DecisionBank fine-tuned checkpoint (transfer); `laya-zs`, `julia-zs`, and `bekko-zs` are zero-shot baselines. The comparison mixes transfer and zero-shot and cannot isolate architecture quality.
-
-Paired cell comparison (accuracy, 66 cells each):
-
-| Comparison | Arm 2 wins | Ties | Arm 2 loses | BH-significant cells (pos / neg) | Holm-significant cells (pos / neg) | Median delta | Mean delta |
-|---|---:|---:|---:|---|---|---:|---:|
-| arm2-transfer vs `laya-zs` | 47 | 3 | 16 | 35 (30 / 5) | 32 (28 / 4) | +9.39 pp | +9.99 pp |
-| arm2-transfer vs `julia-zs` | 47 | 0 | 19 | 41 (31 / 10) | 30 (25 / 5) | +10.59 pp | +10.61 pp |
-| arm2-transfer vs `bekko-zs` | 37 | 7 | 22 | 23 (17 / 6) | 18 (14 / 4) | +1.93 pp | +4.32 pp |
-
-Statistical test: two-sided exact McNemar per cell, Benjamini-Hochberg q within each 66-cell baseline family (Holm also reported). Global over 198 tests: 99 significant by BH (79 positive, 20 negative).
-
-Descriptive micro accuracy over all 29,194 labeled rows (pooled across datasets; **descriptive only, no pooled claim is permitted by the protocol**; 95% CI from cluster bootstrap over cells, seed 20261228):
-
-| Model | Regime | Params (M) | Micro accuracy | Macro cell accuracy | 95% CI (micro) |
-|---|---|---:|---:|---:|---|
-| arm2-transfer | DecisionBank-FT (transfer) | 143.72 | 0.5029 | 0.5582 | 0.4111 - 0.5844 |
-| laya-zs | zero-shot | 321.9 | 0.4144 | 0.4583 | 0.3343 - 0.4781 |
-| julia-zs | zero-shot | 144.29 | 0.4343 | 0.4521 | 0.3501 - 0.5101 |
-| bekko-zs | zero-shot | 68.0 | 0.4608 | 0.5150 | 0.3763 - 0.5418 |
-
-Per-dataset micro accuracy (descriptive within dataset):
-
-| Dataset | n rows | n cells | arm2-transfer | laya-zs | julia-zs | bekko-zs |
-|---|---:|---:|---:|---:|---:|---:|
-| chris0035_enterprise | 1,855 | 24 | 0.6356 | 0.5472 | 0.5741 | **0.6496** |
-| decisiongator | 4,346 | 8 | **0.6875** | 0.5957 | 0.5154 | 0.5676 |
-| delvix_cyber | 14,538 | 22 | 0.3617 | 0.3307 | 0.3752 | **0.3911** |
-| liveqa_moderation | 1,000 | 5 | **0.6270** | 0.3440 | 0.3150 | 0.4290 |
-| tamarillo_refusal | 5,065 | 4 | **0.6746** | 0.5179 | 0.4956 | 0.5019 |
-| tamarillo_routing | 2,390 | 3 | **0.5067** | 0.3008 | 0.4577 | 0.4707 |
-
-Arm 2 does not lead on Chris0035 (Bekko ahead) or Delvix (Bekko, then Julia, ahead). Best-model count per cell: arm2-transfer 33/66, bekko-zs 16, laya-zs 11, julia-zs 6. These counts assign ties to arm2-transfer; 4 cells are tied (Chris0035 `d2_dev`/`d2_heldout` T1: three-way tie arm2-transfer/laya-zs/bekko-zs; `d2_dev`/`d2_heldout` T6: two-way tie arm2-transfer/bekko-zs). Counting every tied model as best (any-best, overlapping) gives arm2-transfer 33, bekko-zs 20, laya-zs 13, julia-zs 6; fractional 1/k credit per tied cell gives 30.67 / 17.67 / 11.67 / 6.
-
-Largest regressions of arm 2 (BH-significant):
-
-| Dataset / split / task | Arm 2 | Baseline | Delta | Baseline |
-|---|---:|---:|---:|---|
-| delvix_cyber / track1 / recommended_action | 0.0992 | 0.3619 | -26.26 pp | laya-zs |
-| delvix_cyber / track2 / recommended_action | 0.1200 | 0.3733 | -25.33 pp | laya-zs |
-| delvix_cyber / track2 / needs_human_approval | 0.4233 | 0.5933 | -17.00 pp | laya-zs |
-| delvix_cyber / track3 / soar_playbook | 0.1433 | 0.2667 | -12.33 pp | laya-zs |
-| delvix_cyber / track1 / needs_human_approval | 0.4522 | 0.5674 | -11.53 pp | laya-zs |
-| delvix_cyber / track1 / has_prompt_injection | 0.3036 | 0.8717 | -56.80 pp | julia-zs |
-| delvix_cyber / track2 / has_prompt_injection | 0.2767 | 0.8567 | -58.00 pp | julia-zs |
-| delvix_cyber / track1 / has_prompt_injection | 0.3036 | 0.8865 | -58.29 pp | bekko-zs |
-| chris0035_enterprise / d2_dev / T5 | 0.1250 | 0.4464 | -32.14 pp | julia-zs |
-| chris0035_enterprise / d2_dev / T5 | 0.1250 | 0.3571 | -23.21 pp | bekko-zs |
-
-Truncation in the fresh v3 arena (all 29,284 rows including unlabeled):
-
-| Model | Truncated rows | % |
-|---|---:|---:|
-| arm2-transfer | 4,155 | 14.19 |
-| laya-zs | 3,641 | 12.43 |
-| julia-zs | 2,741 | 9.36 |
-| bekko-zs | 44 | 0.15 |
-
-### JEV Decision Index public suite 0.3 — JEV v4 (zero-shot, as-scored on frozen suite)
-
-Protocol: `docs/06-sota-hardening-protocol.md` §9 and §13; artifacts:
-`results-summary/v5-jev-decision-index/`. Zero-shot evaluation only of the
-frozen checkpoint (`keinan21/next-laya` @
-`11c55a83a8f7c8552911e27071a0be7d75eac527`, weights sha256 `85f24b4c...`) on
-the **public suite 0.3 only**; no training/gradients/optimizer, no text
-generation, no `--upload`, no leaderboard/private suite, no `--fresh`. The
-adapter never truncates or filters options; requests that exceed model caps are
-raised as `Unsupported` (which the scorer counts as wrong). Kit pin
-`9eb2dbe2...` (pre-fix v0.3 commit); suite rebuilt byte-identically. Kernel
-`next-laya-jev-decision-index` v4 COMPLETE 2026-12-29 12:52:14 UTC; 2xT4 proof
-(`world_size=2`, `device_count=2`, rank 0/1 device 0/1 Tesla T4, 70,310 rows
-each, peak 1091.8/1091.1 MB; merged 140,620 rows verified). JEV v1-v3 were
-infrastructure ERRORs, not results; v4 is the first valid run.
-
-**Mandatory frozen-suite disclosure (docs/06 §13) — read with the results.**
-The frozen Decision Index 0.3 suite contains a known SGD builder defect
-(upstream issue #274; fixed after the freeze in commit `2d7791c`): in
-`SGD-service-given-intent`, `state.history` is aliased and serialized with
-future turns, contradicting the row prompt and leaking information after the
-target turn. We report the unmodified frozen suite byte-identically rebuilt
-from pre-fix kit commit `9eb2dbe...` (the official HF suite artifacts are not
-publicly accessible). The SGD subset is therefore **not a leakage-free measure
-and may overstate that family**. In this run all 2,500 `SGD/SGD-X†` requests
-are `unsupported` (0 answered) and the benchmark is shown but not counted in
-the 37-benchmark index; the defect is still disclosed because the frozen suite
-is the shared benchmark. Aggregate scores are **as-scored on the frozen
-suite** and must not be read as clean-suite estimates or used for
-SOTA/clean-suite superiority claims; they are comparable only to other runs on
-the same frozen suite. **Not a Full score.**
-
-| Metric | Value |
-|---|---:|
-| Public decision_index 0.3 (`balanced_skill`) | **1.61** |
-| Raw index (`balanced_raw`) | 18.31 |
-| Breadth skill | 1.56 |
-| Coverage | 0.5078 |
-| Completed / complete | 140.178 / true |
-| Counts (scoring) | ok 87.640; unsupported 52.538 |
-| Benchmarks | 43 (37 in index + 6 shown, not counted) |
-
-Benchmarks with 0 answered (9 of 43; 7 in index + 2 shown; full 43-row table
-with `†` on SGD is in `results-summary/v5-jev-decision-index/jev-summary.md`):
-
-| ID | Dataset | Requests | Answered | Unsupported | In index |
-|---:|---|---:|---:|---:|---|
-| 3 | API-Bank | 508 | 0 | 508 | yes |
-| 4 | BANKING77 | 3080 | 0 | 3080 | yes |
-| 5 | CLINC150+OOS | 5500 | 0 | 5500 | yes |
-| 6 | RouterBench | 10000 | 0 | 10000 | no (shown) |
-| 9 | Home appliance simulator | 88 | 0 | 88 | yes |
-| 10 | SGD/SGD-X† | 2500 | 0 | 2500 | no (shown) |
-| 22 | POP909-CL | 2000 | 0 | 2000 | yes |
-| 32 | MuSR | 752 | 0 | 752 | yes |
-| 50 | Habermas Machine | 1676 | 0 | 1676 | yes |
-
-**Limits of this result:** as-scored frozen suite only; not Full score (public
-index is 20% of Full; the private 80% is not run); not SOTA and not a
-clean-suite claim; `unsupported` counts as wrong and 37.48% of scored rows are
-`unsupported` (52,538/140,178), so the index is strongly coverage-driven;
-external exploratory/post-hoc evaluation (`docs/06` §9), not a pre-registered
-primary endpoint. Reconciliation: merged engine has 140,620 rows (87,655 ok /
-52,965 unsupported); scoring excludes 442 suite-excluded rows, giving official
-`completed=140,178` (87,640 ok / 52,538 unsupported), 0 errors/abstain/pending.
-
-## Limitations and caveats (current as of 2026-12-29)
-
-- **Laya donor baseline is complete; after the 2026-12-29 label-order correction (erratum `docs/06` §14), Laya-FT/A2 is significantly better than arm2-FT overall on test.** A1 (zero-shot; descriptive only) and A2 (full fine-tune) ran on the same DecisionBank English split; the pre-registered primary test now shows arm2-FT − Laya-FT = -3.79 pp (95% CI [-4.33, -3.27], n=21,399), i.e., Laya-FT > arm2-FT overall. arm2-FT remains significantly better on qtype `score` (+3.11 pp) and families `imdb` (+2.05), `j11_llm_router` (+2.52), `prosocial_safety` (+3.68); Laya-FT is better on `choice` (-3.87), `noul` (-10.06), `boolq` (-28.46), `helpsteer3_pref` (-4.44), `mnli` (-21.97); `rules_boolean` is not significant; paired dev replication is unavailable (`unavailable_no_arm2_dev_per_row`); single seed. Do not read this as a uniform arm2-FT win.
-- **Fresh v3 confound:** `arm2-transfer` is DecisionBank fine-tuned (transfer), while `laya-zs`, `julia-zs`, `bekko-zs` are zero-shot. Results measure practical position, not isolated model/architecture quality.
-- **`RUN_FT` v3 target fine-tuning is complete (12/12)** but claims are per-cell only: no cross-dataset pooling. Regressions are reported (e.g., refusal `phi4_disclaimer_stress` -24.603 pp vs Laya-FT, q=1.8e-16); v2 archive had 3 Laya `eval_failed` cells due to a fixed `act_costs` bug; statistics use v3.
-- **Truncation:** 33.21% of arm 2 DecisionBank test rows and 51.96% of test `score` rows are truncated at 512/256 tokens; Laya donor A1/A2 truncation is 33.83% test / 19.60% dev; fresh-arena truncation for arm 2 is 14.19%. Numbers are under this truncated protocol; complete-case sensitivity preserves the direction of the corrected primary result (arm2-FT − Laya-FT = -5.92 pp, n=14,099).
-- **Single seed:** DecisionBank training used seed `20261224` only. No multi-seed variance estimate exists yet (planned seeds 20261225, 20261226).
-- **Clustered rows / post-hoc tests:** rows within fresh cells share questions/state variants, so McNemar p-values may be anti-conservative; BH/Holm are post-hoc; the 6 datasets are not a random sample.
-- **Calibration does not transfer cleanly:** dev-fitted temperatures help overall Brier on DecisionBank test but slightly worsen test ECE and do not generalize per family/qtype.
-- **Metrics are per cell, not pooled:** pooled micro accuracy is descriptive only; no cross-dataset pooled claim is supported.
-- **Frozen-suite SGD defect (JEV, mandatory disclosure):** the frozen Decision Index 0.3 suite retains the historical `SGD-service-given-intent` builder aliasing defect (`state.history` includes future turns, contradicting the prompt; upstream issue #274), fixed upstream only after the freeze (`2d7791c`). The suite was rebuilt byte-identically from pre-fix kit commit `9eb2dbe...` because the official HF suite artifacts are not publicly accessible. The SGD subset is not leakage-free and may overstate that family; all 2,500 `SGD/SGD-X†` requests are `unsupported` (0 answered, shown not counted in the 37-benchmark index). JEV scores are **as-scored on the frozen suite only**, not Full score, not a clean-suite/SOTA claim, and not comparable across suite versions; no ad-hoc rescoring is used as a primary result. `unsupported` counts as wrong (37.48% of scored rows; 0 answered on 9 benchmarks), and JEV is exploratory/post-hoc external evaluation (`docs/06` §9), zero-shot only with no text generation.
-- **Addendum:** `docs/06-sota-hardening-protocol.md` locks cluster-robust sensitivity, truncation sensitivity, selective-risk/calibration analysis, regression diagnostics, Laya donor (`§4`), `RUN_FT` (`§5`), and JEV (`§9`, `§13`). Sensitivities are in `docs/05-statistical-analysis.md`; Phase 2 results are in `docs/07-phase2-results.md`. Laya donor A1/A2 (metrics corrected 2026-12-29, erratum `docs/06` §14), `RUN_FT` v3, and JEV v4 are now complete and reported above.
-
-## Project links
-
-- Kaggle kernels (private unless noted): `muhammadyusufsintara/next-laya-fresh-ft` (RUN_FT v3), `muhammadyusufsintara/next-laya-laya-donor-a1`, `muhammadyusufsintara/next-laya-laya-donor-a2` (v3), `muhammadyusufsintara/next-laya-jev-decision-index` (v4); full list with dataset and HF URLs in the project repo `docs/kaggle-links.md`.
-- Repo docs: `docs/06-sota-hardening-protocol.md`, `docs/07-phase2-results.md`, `docs/kaggle-links.md`, `results-summary/`, `NOTICE.md` (project repo only, not uploaded here).
+- **Single seed:** training used seed `20261224` only; no multi-seed variance estimate exists yet (planned seeds `20261225`, `20261226`). Variance is reported only after at least three completed seeds.
+- **Label-order correction (erratum `docs/06` §14):** the first A1/A2 metrics read the dataset option `label` index as gold; for `noul`, the internal Laya order is `false/true` while the dataset order is `true/false`. Metrics were recomputed deterministically on CPU from stored probabilities and SHA-256-verified rows (37,020 rows; all stored losses matched with diff 0.0; 21,399/21,399 test rows matched Next-Laya `correct_after_raw`). No GPU rerun. Pre-correction artifacts are archived in `_archive_pre_label_fix/`; raw logs retain the old printed metrics as an audit trail.
+- **Dev replication:** `unavailable_no_arm2_dev_per_row`. No per-row Next-Laya dev artifact exists, so no dev p-values are emitted; descriptive only: Laya-FT/A2 dev 0.6723 vs Next-Laya 0.6374.
+- **Truncation:** 33.21% of DecisionBank test rows for Next-Laya (51.96% of `score` rows) and 33.83% for Laya are truncated at 512/256 tokens. Complete-case sensitivity (n=14,099) gives Next-Laya − Laya-FT = -5.92 pp (p=4.05e-65), preserving the direction. Fresh-arena truncation: Next-Laya 14.19%, Laya 12.43%, Julia 1 9.36%, Bekko 0.15%.
+- **Fresh arena regimes differ:** Next-Laya is DecisionBank fine-tuned (transfer); Laya, Julia 1, and Bekko are zero-shot. The comparison measures practical position, not isolated architecture quality.
+- **Fine-tuned runs (RUN_FT v3):** 12/12 complete (seed `20261224`, 2×T4 proof each run, 10,612 evaluation rows, 0 skip / 0 error); v2 archive had 3 Laya `eval_failed` cells from a fixed `act_costs` bug and is not used. Regressions are reported; no cross-dataset pooling.
+- **Calibration:** dev-fitted temperatures slightly worsen test ECE (0.0397 → 0.0399) and are inconsistent per family/qtype; they improve overall Brier (0.2217 → 0.2152).
+- **JEV:** exploratory/post-hoc external evaluation, zero-shot only, no text generation, not a Full score, not SOTA; `unsupported` counts as wrong and 37.48% of scored rows are unsupported (coverage 0.5078). JEV v1–v3 were infrastructure ERRORs, not results; v4 is the first valid run. The frozen-suite SGD defect disclosure above remains mandatory.
+- **No cross-dataset pooling:** metrics are per cell; overall micro/macro averages are descriptive only. This four-model comparison supports no SOTA or universal-superiority claim.
 
 ## License and usage
 
 - **Weights license status: `other` / research-only pending clearance.** The checkpoint is a derivative of a mixed-license training corpus. `jgeuter/DecisionBank` (revision `fbeee67758966fe78bfb008b28fc771924c0bc71`) is labelled `license: other`, `license_name: mixed`. Its dataset card states: *"The rows keep the terms of their sources. ... Several sources restrict use. **Do not use this data commercially.**"* It lists non-commercial sources (CC BY-NC 4.0: ToxicChat, customer-support-tickets, ChaosNLI), research-use-only sources (RACE, MS MARCO, Microsoft WikiQA, dair-ai/emotion, Mind2Web, SuperGLUE COPA/WiC/MultiRC), copyleft/share-alike sources (FEVER, SNLI, BoolQ, ARC, DBpedia), no-licence-stated sources (e.g. AG News, Yahoo Answers, SST-2, SST-5, tweet_eval, SMS spam, Enron spam, OpenBookQA, HellaSwag, PIQA, SHP, MASSIVE and others), and other-terms sources (IMDB, Yelp, Amazon reviews, GLUE QQP). The card offers `source_license` filtering for permissive rows only. It neither grants nor prohibits redistribution of derived model weights; **public redistribution of these weights is not cleared**. See the license breakdown in `results-summary/v2-decisionbank-nextera-full/manifest.json` (includes `unknown`, `cc-by-nc-4.0`, research-only and non-commercial rows).
-- Base encoder `RikkaBotan/NexteraBERTv2-base` is MIT; Laya donor model and `laya` package (`convaiinnovations/laya-multilingual`) are Apache-2.0. Those upstream licenses do not override the DecisionBank training-data restrictions on this fine-tuned checkpoint.
-- Published publicly **at the user's direction** for research and evaluation transparency; **no license clearance is implied**, and the checkpoint is **not cleared for commercial use or redistribution**; downstream use must comply with DecisionBank and upstream model/dataset terms. A license audit found mixed/unknown/non-commercial subsets and no explicit permission for derived-weight redistribution (see `docs/06-sota-hardening-protocol.md` §7, the DecisionBank dataset card, and the project repo `NOTICE.md` — the NOTICE file lives in the project repo, not in this model repo). No warranty of any kind; use at your own risk.
+- Base encoder `RikkaBotan/NexteraBERTv2-base` is **MIT**; the Laya model and `laya` package (`convaiinnovations/laya-multilingual`) are **Apache-2.0**. Those upstream licenses do not override the DecisionBank training-data restrictions on this fine-tuned checkpoint.
+- Published **publicly at the user's direction** for research and evaluation transparency; **no license clearance is implied**, and the checkpoint is **not cleared for commercial use or redistribution**; downstream use must comply with DecisionBank and upstream model/dataset terms. A license audit found mixed/unknown/non-commercial subsets and no explicit permission for derived-weight redistribution (see `docs/06-sota-hardening-protocol.md` §7, the DecisionBank dataset card, and the project repo [`NOTICE.md`](https://github.com/keinan21/next-laya/blob/master/NOTICE.md)). The NOTICE file lives in the project repo, not in this model repo. No warranty of any kind; use at your own risk.
 
-## Citation and acknowledgments
+## Project links and credits
 
-No paper, DOI, or arXiv identifier exists for Next-Laya; do not cite one. If you reference this project, cite the project repo documentation (`docs/01`–`docs/06`, `results-summary/`). Upstream components to credit:
-
+- Project repo: `https://github.com/keinan21/next-laya` (docs, results, reproduction, `NOTICE.md`).
+- Key docs: `docs/06-sota-hardening-protocol.md`, `docs/07-phase2-results.md`, `docs/kaggle-links.md`, `results-summary/`.
+- Kaggle kernels (private unless noted): `muhammadyusufsintara/next-laya-fresh-ft` (RUN_FT v3), `muhammadyusufsintara/next-laya-laya-donor-a1`, `muhammadyusufsintara/next-laya-laya-donor-a2` (v3), `muhammadyusufsintara/next-laya-jev-decision-index` (v4).
 - Dataset: `jgeuter/DecisionBank` (revision `fbeee67758966fe78bfb008b28fc771924c0bc71`, subset `DecisionBank-260k`).
 - Encoder: `RikkaBotan/NexteraBERTv2-base` (revision `4c7e93dfc8480cfd9e1d91e8070866242ea0da9c`, MIT).
-- Head/architecture donor: `convaiinnovations/laya-multilingual` (revision `d271d5625fc09acfb6e28398584275fdbec9134f`, Apache-2.0).
-- Fresh-arena comparison models and datasets: `SupersonicLabs/Julia-1`, `hotchpotch/bekko-system-one-v0-68m`; `freeideas/DecisionGator-yes-no`, `Tamarillo/prompt-routing-complexity-2026`, `Tamarillo/refusal-compliance-corpus-2026`, `Chris0035/decision-models-benchmark`, `DelvixAI/Delvix-Cyber-Decision-Benchmark`, `vongole83/live-qa-moderation` (see `docs/03` for pinned revisions and licenses).
+- Laya head architecture: `convaiinnovations/laya-multilingual` (revision `d271d5625fc09acfb6e28398584275fdbec9134f`, Apache-2.0).
+- Comparison models and datasets: `SupersonicLabs/Julia-1`, `hotchpotch/bekko-system-one-v0-68m`; `freeideas/DecisionGator-yes-no`, `Tamarillo/prompt-routing-complexity-2026`, `Tamarillo/refusal-compliance-corpus-2026`, `Chris0035/decision-models-benchmark`, `DelvixAI/Delvix-Cyber-Decision-Benchmark`, `vongole83/live-qa-moderation` (pinned revisions and licenses in `docs/03`).
+- No paper, DOI, or arXiv identifier exists for Next-Laya; do not cite one. If you reference this project, cite the project repo documentation (`docs/01`–`docs/07`, `results-summary/`).
+
+## Technical appendix
+
+<details>
+<summary>Click to open detailed tables, run history, and statistical notes</summary>
+
+In tables and protocol documents, Next-Laya is called `arm2-FT` (or `arm 2`), and fully fine-tuned Laya is called `Laya-FT/A2`. The original Laya baseline checkpoint is called the Laya donor in the project repo; `Laya-FT/A2` is that same baseline after full fine-tuning on DecisionBank. After the label-order correction, **Laya-FT/A2 is significantly more accurate than arm2-FT** overall on the DecisionBank test split: 80.26% vs 76.46% (`-3.79 pp`, exact `-3.7946 pp`; 95% CI [-4.33, -3.27], n=21,399; exact McNemar p=2.85e-45). Paired dev replication is **unavailable** (`unavailable_no_arm2_dev_per_row`).
+
+**DecisionBank test (n=21,399), accuracy by slice.** A1 = Laya zero-shot; A2/Laya-FT = Laya full fine-tune; Next-Laya = `arm2-FT`.
+
+| Slice | n | A1 zero-shot | A2 Laya-FT | Next-Laya (arm2-FT) | Winner |
+|---|---:|---:|---:|---:|---|
+| overall | 21,399 | 0.4906 | **0.8026** | 0.7646 | Laya-FT |
+| qtype choice | 9,198 | 0.5527 | **0.8890** | 0.8503 | Laya-FT |
+| qtype score | 5,860 | 0.2206 | 0.5899 | **0.6210** | Next-Laya |
+| qtype noul | 6,341 | 0.6501 | **0.8737** | 0.7731 | Laya-FT |
+| family boolq | 2,094 | **0.9513** | 0.8744 | 0.5898 | A1 zero-shot |
+| family helpsteer3_pref | 2,094 | 0.1977 | **0.4589** | 0.4145 | Laya-FT |
+| family imdb | 2,094 | 0.8395 | 0.8988 | **0.9193** | Next-Laya |
+| family j11_llm_router | 8,835 | 0.3510 | 0.8910 | **0.9162** | Next-Laya |
+| family mnli | 2,094 | 0.7053 | **0.8214** | 0.6017 | Laya-FT |
+| family prosocial_safety | 2,094 | 0.3372 | 0.3926 | **0.4293** | Next-Laya |
+| family rules_boolean | 2,094 | 0.5019 | **0.9962** | 0.9933 | Laya-FT (ns) |
+
+- Primary endpoint (test, n=21,399): Next-Laya correct 16,362 vs Laya-FT 17,174; delta **-3.7946 pp** (Next-Laya − Laya-FT); 95% paired bootstrap CI [-4.3274, -3.2711]; discordant `b=1,260`, `c=2,072`; exact two-sided McNemar p=2.8491e-45; `claim_allowed=true`.
+- Significant slices: Next-Laya better on `score` (+3.1058 pp), `imdb` (+2.0535), `j11_llm_router` (+2.5241), `prosocial_safety` (+3.6772); Laya-FT better on `choice` (-3.8704), `noul` (-10.0615), `boolq` (-28.4623), `helpsteer3_pref` (-4.4413), `mnli` (-21.9675); `rules_boolean` not significant (-0.2865 pp, p=0.263).
+- Dev descriptive (unpaired): A1 0.4987, A2 0.6723, Next-Laya 0.6374. ECE: A2 0.0345, A1 0.1892.
+- Sensitivity: complete-case truncation n=14,099, delta -5.9153 pp (p=4.05e-65); cluster sign-flip 19,176 clusters, delta -3.7946 pp, CI [-4.3542, -3.2495], p_perm=4.99975e-05. Test truncation: A1/A2 33.83%, Next-Laya 33.21% (`score` 51.96%).
+- Run history: Next-Laya first run used 24,000 train rows (test 0.6662, dev 0.5638); full run used 213,777 train rows (test 0.7646, dev 0.6374). A2 v1 errored at reload gate and v2 errored during installation before training; both are failures, not results. A2 v3 is the validated run.
+
+**Fresh arena (29,194 labeled rows, 66 cells; per-dataset micro accuracy, descriptive):**
+
+| Dataset | n | Next-Laya (DecisionBank-FT) | Laya (zero-shot) | Julia 1 (zero-shot) | Bekko (zero-shot) |
+|---|---:|---:|---:|---:|---:|
+| chris0035_enterprise | 1,855 | 0.6356 | 0.5472 | 0.5741 | **0.6496** |
+| decisiongator | 4,346 | **0.6875** | 0.5957 | 0.5154 | 0.5676 |
+| delvix_cyber | 14,538 | 0.3617 | 0.3307 | 0.3752 | **0.3911** |
+| liveqa_moderation | 1,000 | **0.6270** | 0.3440 | 0.3150 | 0.4290 |
+| tamarillo_refusal | 5,065 | **0.6746** | 0.5179 | 0.4956 | 0.5019 |
+| tamarillo_routing | 2,390 | **0.5067** | 0.3008 | 0.4577 | 0.4707 |
+
+- Overall descriptive micro/macro (no pooled claim): Next-Laya 0.5029/0.5582, Bekko 0.4608/0.5150, Julia 1 0.4343/0.4521, Laya 0.4144/0.4583.
+- Paired cells vs Laya: 47 wins / 3 ties / 16 losses (BH significant 35: 30+/5−; Holm 32: 28+/4−); vs Julia 1: 47/0/19 (BH 41: 31+/10−; Holm 30: 25+/5−); vs Bekko: 37/7/22 (BH 23: 17+/6−; Holm 18: 14+/4−). Regimes are mixed; no pooled claim. 0 skips / 0 errors.
+
+**Fine-tuned RUN_FT v3 (12 runs complete, seed `20261224`, 2×T4, 10,612 evaluation rows, 2,653 rows/model; per-cell descriptive):**
+
+| Cell | n | Next-Laya | Laya | Julia 1 | Bekko |
+|---|---:|---:|---:|---:|---:|
+| decisiongator test/yes_no | 480 | **0.7438** | 0.6708 | 0.5646 | 0.7083 |
+| decisiongator test/choices | 80 | **0.7250** | 0.6125 | 0.4750 | 0.6625 |
+| routing phi4_ood_test | 334 | **0.9820** | 0.9491 | 0.9671 | 0.9581 |
+| refusal phi4_disclaimer_stress | 252 | 0.7421 | **0.9881** | 0.6548 | 0.7857 |
+
+- Validation/synthetic cells: decisiongator val/yes_no (n=352) 0.7727 / 0.7045 / 0.5795 / 0.7273; val/choices (n=34) 0.6176 / 0.6176 / 0.3824 / 0.6471; routing val (n=414), refusal synth_stress_test (n=534), synth_val (n=173) all 1.0000 for all four models.
+- Paired (BH within each dataset family; 27 tests in 9 locked families, no cross-dataset pooling): decisiongator vs Laya 2/4 significant (test/yes_no +7.292 pp q=0.0302; val/yes_no +6.818 pp q=0.0473), vs Julia 4/4, vs Bekko 0/4; routing vs Laya phi4 +3.293 pp q=0.0148 (val tie), vs Julia/Bekko 0/2; refusal vs Laya phi4 -24.603 pp q=1.8e-16 (regression), vs Julia +8.730 pp q=0.0078, vs Bekko 0/3. Test/choices vs Laya (+11.25 pp) is not BH-significant (q=0.0848).
+- Adaptation vs Next-Laya's DecisionBank checkpoint (`arm2-transfer`, descriptive): routing +48.8 pp; refusal phi4 -10.317 pp. Truncation routing: Next-Laya 37/748, Laya 33, Julia 1 29, Bekko 4; other datasets 0.
+
+**JEV Decision Index public suite 0.3 — v4 (zero-shot, as-scored on frozen suite):**
+
+- Frozen checkpoint `keinan21/next-laya` @ `11c55a83a8f7c8552911e27071a0be7d75eac527`, weights SHA-256 `85f24b4c...`; zero-shot only, no training/gradients/optimizer, no text generation, no `--upload`, no leaderboard/private suite, no `--fresh`. The adapter never truncates or filters options; requests exceeding model caps are raised as `Unsupported` (counted wrong).
+- Kit pin `9eb2dbe2...` (pre-fix v0.3); suite rebuilt byte-identically. Kernel v4 COMPLETE 2026-12-29 12:52:14 UTC; 2×T4 proof (`world_size=2`, `device_count=2`, rank 0/1 device 0/1 Tesla T4, 70,310 rows each, peak 1,091.8/1,091.1 MB; merged 140,620 rows verified). JEV v1–v3 were infrastructure ERRORs, not results.
+- Metrics: public `decision_index` 1.61 (`balanced_skill`), raw index 18.31, breadth skill 1.56, coverage 0.5078, completed 140,178 (`complete=true`), scoring counts ok 87,640 / unsupported 52,538, 43 benchmarks (37 in index + 6 shown), 0 errors/abstain/pending. Scoring excludes 442 suite-excluded rows from the 140,620 merged rows.
+- Benchmarks with 0 answered (9 of 43): API-Bank (508), BANKING77 (3,080), CLINC150+OOS (5,500), RouterBench (10,000, shown), Home appliance simulator (88), SGD/SGD-X† (2,500, shown), POP909-CL (2,000), MuSR (752), Habermas Machine (1,676). Full 43-row table in `results-summary/v5-jev-decision-index/jev-summary.md`.
+- Frozen-suite SGD disclosure (`docs/06` §13) applies in full: `SGD-service-given-intent` aliasing defect, upstream issue #274, fixed after freeze in `2d7791c`; suite not leakage-free for that family; SGD requests all unsupported and not counted; scores as-scored frozen suite only, not Full score, not SOTA, not clean-suite estimate.
+- Release hygiene: 111 tests, deterministic manifest, `scripts/check_release.sh`; license unresolved (`NOTICE.md` only, no root `LICENSE`); HF upload public at the user's direction. Raw per-row predictions, tarballs, zips, and weights remain local/gitignored and are excluded from the release manifest.
+
+</details>
