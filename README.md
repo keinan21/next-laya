@@ -56,6 +56,22 @@ Evaluasi ini hanya **zero-shot** (bobot beku, tanpa pelatihan ulang) pada suite 
 
 **Cacat wajib pada suite beku (`docs/06` §13).** Suite Decision Index 0.3 yang dibekukan mengandung bug builder SGD (isu upstream #274, diperbaiki setelah freeze di commit `2d7791c`): pada `SGD-service-given-intent`, riwayat percakapan berisi giliran masa depan yang seharusnya belum terlihat. Kami melaporkan suite beku yang direbuild byte-identik dari commit pre-fix `9eb2dbe…`; pada run ini 2.500 permintaan `SGD/SGD-X†` semuanya tidak didukung dan benchmark ditampilkan tetapi tidak dihitung. Skor ini **as-scored pada suite beku**, bukan estimasi suite bersih; bandingkan hanya dengan run lain pada suite beku yang sama.
 
+### 6. Kecepatan inferensi dan garis Pareto
+
+Bagian ini membandingkan **waktu satu putaran evaluasi penuh** pada fresh arena: 29.284 baris (29.194 berlabel), dijalankan sekali per model pada 2×T4 dengan batch 16 per GPU. Waktu ini mencakup tokenisasi dan prapemrosesan data, jadi yang diukur adalah kecepatan evaluasi praktis, bukan latensi *forward-pass* murni dan bukan benchmark latensi terkontrol. Kondisinya juga campuran: Next-Laya sudah dilatih pada DecisionBank, sedangkan Laya, Julia 1, dan Bekko *zero-shot*.
+
+![Waktu evaluasi fresh arena per model: Next-Laya 196,7 detik, Laya 203,8 detik, Julia 1 338,7 detik, Bekko 418,4 detik](docs/figures/plain_inference_time.png)
+
+*Gambar 6. Satu putaran evaluasi penuh pada 29.284 baris fresh arena (2×T4, batch 16). Waktu mencakup tokenisasi/prapemrosesan; satu run per model dan bukan benchmark latensi terkontrol.*
+
+![Pareto fresh arena: panel waktu evaluasi vs akurasi keseluruhan hanya Next-Laya di garis Pareto; panel ukuran parameter vs akurasi menempatkan Next-Laya dan Bekko di garis Pareto](docs/figures/plain_pareto_time_accuracy.png)
+
+*Gambar 7. Dua pandangan Pareto deskriptif: waktu evaluasi vs akurasi keseluruhan (kiri) dan jumlah parameter vs akurasi keseluruhan (kanan). Garis Pareto memakai estimasi titik saja; interval kepercayaan 95% saling tumpang tindih lebar.*
+
+Next-Laya adalah yang tercepat dengan **196,7 detik**, lalu Laya 203,8 detik, Julia 1 338,7 detik, dan Bekko 418,4 detik. Pada Pareto waktu–akurasi, Next-Laya adalah **satu-satunya titik di garis Pareto**: tidak ada model lain yang sekaligus lebih cepat dan lebih akurat. Pada Pareto ukuran–akurasi, Next-Laya (143,72 juta parameter) dan Bekko (68 juta parameter) berada di garis Pareto. Akurasi keseluruhan di sini hanya ringkasan deskriptif; angka per dataset dan per sel adalah bukti utama, dan protokol melarang klaim gabungan lintas dataset.
+
+**Bandingkan dengan DecisionBank.** Di DecisionBank, Laya yang dilatih penuh lebih akurat (80,26% berbanding 76,46%), dan loop uji-nya sedikit lebih cepat: 116,9 detik berbanding 122,0 detik pada log run terpisah (2×T4, batch 16). Jadi Next-Laya **bukan** titik Pareto pada bidang kecepatan–akurasi DecisionBank. Untuk JEV, checkpoint beku yang sama mencatat median 36,2 ms per permintaan (p95 62,8 ms, rata-rata 43,3 ms); pengukuran itu tidak termasuk waktu memuat model dan tidak ada pembanding waktu di suite tersebut. Semua angka ini bukan klaim keunggulan universal.
+
 ## Di mana akurat — dan di mana masih meleset
 
 Next-Laya paling berguna ketika jawaban harus dipilih dari opsi yang jelas dan berbasis konteks. Dengan ukuran 143,72 juta parameter, model ini mendekati Laya yang 321,9 juta parameter pada DecisionBank (76,5% vs 80,3%), dan unggul pada soal `score`, IMDb, J11 LLM router, serta Prosocial safety. Setelah dilatih pada tiga arena baru, model ini juga unggul di DecisionGator dan routing.
@@ -77,6 +93,7 @@ Yang masih meleset:
 - **Tidak ada klaim gabungan lintas dataset.** Unit analisis adalah sel `dataset × split × task`; angka keseluruhan hanya deskriptif. Perbandingan dengan empat model ini bukan klaim SOTA atau keunggulan universal.
 - **Truncation.** 33,21% baris uji DecisionBank Next-Laya terpotong (51,96% pada tipe `score`); Laya A1/A2 33,83%. Pada fresh arena, Next-Laya 14,19%, Laya 12,43%, Julia 1 9,36%, Bekko 0,15%.
 - **Kalibrasi tidak berpindah mulus.** Suhu yang di-fit di dev memperbaiki Brier test secara keseluruhan, tetapi sedikit memperburuk ECE test dan tidak konsisten per bagian.
+- **Waktu inferensi:** angka waktu adalah satu run evaluasi pada 2×T4 yang mencakup prapemrosesan/tokenisasi; bukan benchmark latensi terkontrol dan bukan latensi forward-pass murni.
 - **JEV:** evaluasi eksternal eksploratif/post-hoc, bukan endpoint primer; hanya zero-shot tanpa generasi teks; bukan Full score.
 - **Kegagalan yang bukan hasil:** JEV v1–v3 gagal karena infrastruktur; FT v2 memiliki 3 sel Laya `eval_failed` karena bug `act_costs` yang sudah diperbaiki. Statistik resmi memakai JEV v4 dan FT v3.
 
@@ -154,6 +171,9 @@ Di tabel rinci dan dokumen teknis, Next-Laya disebut `arm2-FT` (atau `arm 2`), s
 
 - Validasi/sintetis FT v3: decisiongator val/yes_no (n=352) 0,7727 / 0,7045 / 0,5795 / 0,7273; val/choices (n=34) 0,6176 / 0,6176 / 0,3824 / 0,6471; routing val (n=414), refusal synth_stress_test (n=534), synth_val (n=173) semuanya 1,0000 untuk keempat model.
 - JEV v4 (zero-shot, suite publik 0.3): public decision_index 1,61; raw 18,31; breadth skill 1,56; coverage 0,5078; 140.178 dinilai (ok 87.640; unsupported 52.538); 43 benchmark; 0 error; 9 benchmark tanpa jawaban. Skor bukan Full score dan bukan estimasi suite bersih.
+- Waktu fresh arena (satu run 2×T4, 29.284 baris / 29.194 berlabel, batch 16, termasuk prapemrosesan; `results-summary/v3-fresh-compare/stats/model_summary.csv`, `stats/summary.json`): Next-Laya 196,7 detik (143,72 juta parameter, akurasi overall 0,5028773); Laya 203,8 detik (321,9 juta; 0,41440022); Julia 1 338,7 detik (144,29 juta; 0,43426732); Bekko 418,4 detik (68,0 juta; 0,46084812).
+- Waktu test loop DecisionBank (run terpisah, 21.399 baris, 2×T4, batch/GPU 16; deskriptif): Next-Laya 122,0 detik (`results-summary/v2-decisionbank-nextera-full/eval-after.log`), Laya zero-shot 122,7 detik (`results-summary/v4-laya-donor-decisionbank/a1-zs/eval-zs.log`), Laya full fine-tune 116,9 detik (`results-summary/v4-laya-donor-decisionbank/a2-ft/eval-after.log`).
+- Latensi JEV v4 (in-process, tidak termasuk model loading, tanpa pembanding baseline; `results-summary/v5-jev-decision-index/jev-summary.json`): median 36,2 ms, p95 62,8 ms, rata-rata 43,3 ms.
 
 </details>
 
@@ -168,7 +188,7 @@ Di tabel rinci dan dokumen teknis, Next-Laya disebut `arm2-FT` (atau `arm 2`), s
 | `docs/01-arm-decisionbank-nextera.md`, `docs/02-arm-decisionbank-nextera-full.md` | Laporan lengkap kedua run Next-Laya |
 | `docs/03-fresh-comparison-protocol.md`, `docs/04-fresh-comparison-results.md` | Protokol dan hasil perbandingan fresh |
 | `docs/05-statistical-analysis.md` | Analisis statistik fresh v3 |
-| `docs/06-sota-hardening-protocol.md` | Protokol beku + amendemen append-only (§7 lisensi, §9 JEV, §13 cacat SGD, §14 erratum, §15–§19 catatan rilis) |
+| `docs/06-sota-hardening-protocol.md` | Protokol beku + amendemen append-only (§7 lisensi, §9 JEV, §13 cacat SGD, §14 erratum, §15–§21 catatan rilis) |
 | `docs/07-phase2-results.md` | Hasil Phase 2 tervalidasi (FT v3, A1/A2, JEV v4) |
 | `docs/figures/` | Gambar hasil: chart ringkas baru + heatmap/Pareto teknis + banner |
 | `scripts/build_plain_charts.py` | Generator chart ringkas dari statistik committed |

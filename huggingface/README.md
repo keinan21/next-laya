@@ -66,6 +66,22 @@ This is **zero-shot evaluation only** of the frozen checkpoint on the public sui
 
 **Mandatory frozen-suite disclosure (`docs/06-sota-hardening-protocol.md` §13).** The frozen Decision Index 0.3 suite contains a known SGD builder defect (upstream issue #274; fixed after the freeze in commit `2d7791c`): in `SGD-service-given-intent`, `state.history` is aliased and contains future turns, contradicting the row prompt and leaking information after the target turn. We report the unmodified frozen suite rebuilt byte-identically from pre-fix kit commit `9eb2dbe…`. All 2,500 `SGD/SGD-X†` requests were unsupported (0 answered); the benchmark is shown but not counted in the 37-benchmark index. Scores are **as-scored on the frozen suite**, not a clean-suite estimate, and comparable only to other runs on the same frozen suite.
 
+### 6. Inference speed and the Pareto frontier
+
+This section compares **one full evaluation pass** on the fresh arena: 29,284 rows (29,194 labeled), run once per model on 2×T4 at batch 16 per GPU. The timing includes tokenization and data preprocessing, so it measures practical evaluation speed rather than pure forward-pass latency, and it is not a controlled latency benchmark. The regimes are mixed: Next-Laya was fine-tuned on DecisionBank while Laya, Julia 1, and Bekko were zero-shot.
+
+![Fresh-arena evaluation time per model: Next-Laya 196.7 s, Laya 203.8 s, Julia 1 338.7 s, Bekko 418.4 s](docs/figures/plain_inference_time.png)
+
+*Figure 6. One full evaluation pass over 29,284 fresh-arena rows (2×T4, batch 16). Time includes tokenization/preprocessing; one run per model, not a controlled latency benchmark.*
+
+![Fresh-arena Pareto views: time vs overall accuracy puts only Next-Laya on the frontier; parameters vs overall accuracy puts Next-Laya and Bekko on the frontier](docs/figures/plain_pareto_time_accuracy.png)
+
+*Figure 7. Two descriptive Pareto views: evaluation time vs overall accuracy (left) and parameter count vs overall accuracy (right). The Pareto frontier uses point estimates only; 95% confidence intervals overlap widely.*
+
+Next-Laya is fastest at **196.7 s**, followed by Laya (203.8 s), Julia 1 (338.7 s), and Bekko (418.4 s). On the time–accuracy Pareto view, Next-Laya is the **only frontier point**: no other model is both faster and more accurate. On the size–accuracy Pareto view, Next-Laya (143.72M parameters) and Bekko (68M parameters) are on the frontier. Overall accuracy here is a descriptive pooled summary; per-dataset and per-cell results are primary, and the protocol forbids pooled cross-dataset claims.
+
+**Compare with DecisionBank.** On DecisionBank, fully fine-tuned Laya is more accurate (80.26% vs 76.46%) and its test loop was slightly faster: 116.9 s vs 122.0 s in separate run logs (2×T4, batch 16). Next-Laya is therefore **not** on the DecisionBank speed–accuracy frontier. For JEV, the same frozen checkpoint recorded a median of 36.2 ms per request (p95 62.8 ms, mean 43.3 ms); that measurement excludes model loading and has no baseline timing in that suite. None of this is a universal-superiority claim.
+
 ## Where it is accurate — and where it can miss
 
 Next-Laya is most useful when the answer is a clear choice grounded in the supplied context. At 143.72M parameters it comes close to Laya (321.9M) on DecisionBank (76.5% vs 80.3%) and beats it on `score` questions, IMDb, J11 LLM router, and Prosocial safety. After fine-tuning on three new arenas, it also leads on DecisionGator and routing.
@@ -135,6 +151,7 @@ Notes:
 - **Fine-tuned runs (RUN_FT v3):** 12/12 complete (seed `20261224`, 2×T4 proof each run, 10,612 evaluation rows, 0 skip / 0 error); v2 archive had 3 Laya `eval_failed` cells from a fixed `act_costs` bug and is not used. Regressions are reported; no cross-dataset pooling.
 - **Calibration:** dev-fitted temperatures slightly worsen test ECE (0.0397 → 0.0399) and are inconsistent per family/qtype; they improve overall Brier (0.2217 → 0.2152).
 - **JEV:** exploratory/post-hoc external evaluation, zero-shot only, no text generation, not a Full score, not SOTA; `unsupported` counts as wrong and 37.48% of scored rows are unsupported (coverage 0.5078). JEV v1–v3 were infrastructure ERRORs, not results; v4 is the first valid run. The frozen-suite SGD defect disclosure above remains mandatory.
+- **Timing:** inference-time numbers are one 2×T4 evaluation run including tokenization/preprocessing, not a controlled latency benchmark and not pure forward-pass latency.
 - **No cross-dataset pooling:** metrics are per cell; overall micro/macro averages are descriptive only. This four-model comparison supports no SOTA or universal-superiority claim.
 
 ## License and usage
@@ -218,5 +235,11 @@ In tables and protocol documents, Next-Laya is called `arm2-FT` (or `arm 2`), an
 - Benchmarks with 0 answered (9 of 43): API-Bank (508), BANKING77 (3,080), CLINC150+OOS (5,500), RouterBench (10,000, shown), Home appliance simulator (88), SGD/SGD-X† (2,500, shown), POP909-CL (2,000), MuSR (752), Habermas Machine (1,676). Full 43-row table in `results-summary/v5-jev-decision-index/jev-summary.md`.
 - Frozen-suite SGD disclosure (`docs/06` §13) applies in full: `SGD-service-given-intent` aliasing defect, upstream issue #274, fixed after freeze in `2d7791c`; suite not leakage-free for that family; SGD requests all unsupported and not counted; scores as-scored frozen suite only, not Full score, not SOTA, not clean-suite estimate.
 - Release hygiene: 111 tests, deterministic manifest, `scripts/check_release.sh`; license unresolved (`NOTICE.md` only, no root `LICENSE`); HF upload public at the user's direction. Raw per-row predictions, tarballs, zips, and weights remain local/gitignored and are excluded from the release manifest.
+
+**Inference timing and Pareto (descriptive; committed summaries only):**
+
+- Fresh arena (`results-summary/v3-fresh-compare/stats/model_summary.csv`, `stats/summary.json`; one 2×T4 run, 29,284 rows / 29,194 labeled, batch 16, includes preprocessing): Next-Laya 196.7 s, 143.72M parameters, overall micro accuracy 0.5028773; Laya 203.8 s, 321.9M, 0.41440022; Julia 1 338.7 s, 144.29M, 0.43426732; Bekko 418.4 s, 68.0M, 0.46084812. Time–accuracy Pareto: Next-Laya alone. Size–accuracy Pareto: Next-Laya + Bekko. Overall accuracy is a descriptive pooled summary; 95% intervals overlap widely; regimes are mixed (Next-Laya DecisionBank fine-tuned, baselines zero-shot).
+- DecisionBank test loop (separate runs, 21,399 rows, 2×T4, batch/GPU 16, descriptive): Next-Laya 122.0 s (`results-summary/v2-decisionbank-nextera-full/eval-after.log`); Laya zero-shot 122.7 s (`results-summary/v4-laya-donor-decisionbank/a1-zs/eval-zs.log`); Laya full fine-tune 116.9 s (`results-summary/v4-laya-donor-decisionbank/a2-ft/eval-after.log`). On DecisionBank, fully fine-tuned Laya is both more accurate and slightly faster than Next-Laya.
+- JEV v4 latency (in-process, excludes model loading, no baseline timing; `results-summary/v5-jev-decision-index/jev-summary.json`): median 36.2 ms, p95 62.8 ms, mean 43.3 ms.
 
 </details>

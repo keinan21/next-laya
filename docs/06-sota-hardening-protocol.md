@@ -846,3 +846,34 @@ byte-wise).
   `23f13a25…`), bobot HF (`85f24b4c…`), lisensi/raw, banner. Ledger
   diregenerasi (355 → 366 entri) pada pohon commit baru; hash/commit final
   dilaporkan di ringkasan.
+
+## 21. Perbandingan waktu inferensi dan Pareto (chart polos)
+
+Tanggal: 2026-12-30. Status: **catatan rilis** (append-only); seluruh byte §1–§20
+utuh (prefix sha256
+`7182f4f8f672c8fbd26c249a750d6cb572b628d640be004ecb15bd5f01990a95` diverifikasi
+byte-wise).
+
+- **Permintaan pengguna:** membandingkan waktu inferensi dan garis Pareto untuk
+  mengetahui apakah Next-Laya berada di frontier.
+- **Sumber:** fresh arena v3 committed (`results-summary/v3-fresh-compare/stats/
+  model_summary.csv`, `summary.json`; kolom `eval_seconds_max_rank`; satu run per
+  model, 2×T4, 29.284 baris / 29.194 berlabel, batch 16, termasuk prapemrosesan);
+  waktu test loop DecisionBank dari log v2/A1/A2 committed (run terpisah,
+  deskriptif saja); latensi JEV v4 dari `jev-summary.json` committed (median
+  36,2 ms, p95 62,8 ms, rata-rata 43,3 ms; tanpa model loading; tanpa baseline).
+- **Chart baru:** stem `plain_inference_time` dan `plain_pareto_time_accuracy`
+  (PNG+PDF deterministik, label bahasa Inggris) di `scripts/build_plain_charts.py`,
+  hanya dari ringkasan committed; tanpa prediksi mentah, tanpa run GPU baru, dan
+  tanpa angka waktu yang direka. Tidak mengubah `docs/07` atau angka/klaim Phase 2.
+- **Temuan:** waktu 196,7 vs 203,8 / 338,7 / 418,4 detik; akurasi overall 50,29%
+  vs 41,44 / 43,43 / 46,08%. Pareto waktu–akurasi hanya Next-Laya; Pareto
+  parameter–akurasi Next-Laya + Bekko. Rezim campuran, akurasi overall
+  deskriptif/pooled, dan waktu bukan latensi terkontrol. DecisionBank run
+  terpisah 122,0 detik / 76,46% vs Laya full fine-tune 116,9 detik / 80,26%,
+  sehingga Next-Laya bukan frontier di sana.
+- **README/HF:** bagian 6 + audit + batasan ditambahkan; disclaimer default
+  `bukan benchmark latensi terkontrol`; string kontrak rilis dipertahankan.
+- **Verifikasi:** rebuild deterministik (7 PNG + 7 PDF byte-identik), review visual
+  PASS tanpa clipping/overlap, test kontrak + ledger diregenerasi pada pohon
+  commit baru; hash/commit final dilaporkan di ringkasan/commit log.

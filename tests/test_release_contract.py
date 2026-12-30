@@ -517,6 +517,53 @@ class HuggingFaceCardContractTests(unittest.TestCase):
                 self.assertIn(pin, analysis)
 
 
+class PlainTimingParetoContractTests(unittest.TestCase):
+    def test_plain_timing_pareto_assets_exist(self):
+        for stem in ("plain_inference_time", "plain_pareto_time_accuracy"):
+            for ext in ("png", "pdf"):
+                path = ROOT / "docs" / "figures" / f"{stem}.{ext}"
+                with self.subTest(file=str(path.relative_to(ROOT))):
+                    self.assertTrue(path.is_file())
+                    self.assertGreater(path.stat().st_size, 0)
+
+    def test_readme_and_hf_reference_new_charts(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        hf = (ROOT / "huggingface" / "README.md").read_text(encoding="utf-8")
+        for rel in (
+            "docs/figures/plain_inference_time.png",
+            "docs/figures/plain_pareto_time_accuracy.png",
+        ):
+            with self.subTest(file=rel):
+                self.assertIn(rel, readme)
+                self.assertIn(rel, hf)
+
+    def test_v3_overall_timing_params_accuracy_match_text(self):
+        rows = csv_rows(
+            ROOT / "results-summary" / "v3-fresh-compare" / "stats" / "model_summary.csv"
+        )
+        overall = {r["model"]: r for r in rows if r["scope"] == "overall"}
+        self.assertEqual(
+            sorted(overall),
+            ["arm2-transfer", "bekko-zs", "julia-zs", "laya-zs"],
+        )
+        expected = {
+            "arm2-transfer": (196.7, 143.72, 0.5028773),
+            "laya-zs": (203.8, 321.9, 0.41440022),
+            "julia-zs": (338.7, 144.29, 0.43426732),
+            "bekko-zs": (418.4, 68.0, 0.46084812),
+        }
+        for model, (seconds, params, acc) in expected.items():
+            with self.subTest(model=model):
+                row = overall[model]
+                self.assertEqual(int(row["n_rows"]), 29194)
+                self.assertEqual(int(row["n_cells"]), 66)
+                self.assertAlmostEqual(
+                    float(row["eval_seconds_max_rank"]), seconds, places=6
+                )
+                self.assertAlmostEqual(float(row["params_m"]), params, places=6)
+                self.assertAlmostEqual(float(row["micro_accuracy"]), acc, places=7)
+
+
 class ReleaseManifestCheckTests(unittest.TestCase):
     def test_manifest_check_if_generated(self):
         manifest = ROOT / "MANIFEST.sha256"

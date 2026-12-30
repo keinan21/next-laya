@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build five plain-language result charts (PNG + PDF) from committed summaries.
+"""Build seven plain-language result charts (PNG + PDF) from committed summaries.
 
 Sources (read-only, no raw predictions):
   results-summary/v4-laya-donor-decisionbank/stats/a1_descriptive.csv
@@ -111,6 +111,72 @@ def read_v3() -> tuple[list[str], dict[tuple[str, str], float], dict[str, int]]:
         if r["scope"].startswith("dataset:"):
             n_rows[r["scope"]] = int(r["n_rows"])
     return models, acc, n_rows
+
+
+V3_MODELS = ["arm2-transfer", "laya-zs", "julia-zs", "bekko-zs"]
+V3_EXPECTED = {
+    "arm2-transfer": {
+        "seconds": 196.7,
+        "params_m": 143.72,
+        "acc": 0.5028773,
+    },
+    "laya-zs": {
+        "seconds": 203.8,
+        "params_m": 321.9,
+        "acc": 0.41440022,
+    },
+    "julia-zs": {
+        "seconds": 338.7,
+        "params_m": 144.29,
+        "acc": 0.43426732,
+    },
+    "bekko-zs": {
+        "seconds": 418.4,
+        "params_m": 68.0,
+        "acc": 0.46084812,
+    },
+}
+
+
+def read_v3_runtime() -> tuple[dict[str, dict[str, float]], int]:
+    rows = read_csv_rows(
+        ROOT / "results-summary/v3-fresh-compare/stats/model_summary.csv"
+    )
+    overall = [r for r in rows if r["scope"] == "overall"]
+    if sorted(r["model"] for r in overall) != sorted(V3_MODELS):
+        raise ValueError(
+            f"unexpected overall models in v3 model_summary.csv: "
+            f"{sorted(r['model'] for r in overall)}"
+        )
+    runtime: dict[str, dict[str, float]] = {}
+    n_rows_seen: set[int] = set()
+    for r in overall:
+        model = r["model"]
+        if int(r["n_cells"]) != 66:
+            raise ValueError(f"unexpected n_cells for {model}: {r['n_cells']}")
+        n_rows_seen.add(int(r["n_rows"]))
+        runtime[model] = {
+            "seconds": float(r["eval_seconds_max_rank"]),
+            "params_m": float(r["params_m"]),
+            "acc": float(r["micro_accuracy"]),
+        }
+    if len(n_rows_seen) != 1:
+        raise ValueError(f"inconsistent n_rows across overall rows: {n_rows_seen}")
+    for model, expected in V3_EXPECTED.items():
+        got = runtime[model]
+        if abs(got["seconds"] - expected["seconds"]) > 1e-6:
+            raise ValueError(
+                f"v3 timing drift for {model}: {got['seconds']} != {expected['seconds']}"
+            )
+        if abs(got["params_m"] - expected["params_m"]) > 1e-6:
+            raise ValueError(
+                f"v3 params drift for {model}: {got['params_m']} != {expected['params_m']}"
+            )
+        if abs(got["acc"] - expected["acc"]) > 1e-7:
+            raise ValueError(
+                f"v3 accuracy drift for {model}: {got['acc']} != {expected['acc']}"
+            )
+    return runtime, next(iter(n_rows_seen))
 
 
 def read_v4() -> tuple[list[str], dict[tuple[str, str, str, str], tuple[float, int]]]:
@@ -580,6 +646,306 @@ def chart_e(out_dir: Path) -> None:
     save(fig, out_dir, "plain_jev_coverage")
 
 
+def chart_f(out_dir: Path) -> None:
+    runtime, _n_rows = read_v3_runtime()
+    rows = [
+        ("arm2-transfer", "Next-Laya (DecisionBank fine-tuned)", ORANGE),
+        ("laya-zs", "Laya (zero-shot)", BLUE),
+        ("julia-zs", "Julia 1 (zero-shot)", GREEN),
+        ("bekko-zs", "Bekko (zero-shot)", PURPLE),
+    ]
+    rows.sort(key=lambda item: runtime[item[0]]["seconds"])
+    labels = [label for _, label, _ in rows]
+    values = [runtime[model]["seconds"] for model, _, _ in rows]
+    colors = [color for _, _, color in rows]
+
+    fig, ax = plt.subplots(figsize=(11.2, 4.3))
+    y = list(range(len(rows)))
+    ax.barh(y, values, color=colors, height=0.58)
+    ax.set_yticks(y, labels, fontsize=12)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 470)
+    ax.set_xticks([0, 100, 200, 300, 400])
+    style_axis(ax, xlabel="Evaluation time (seconds)")
+    ax.set_title(
+        "Fresh-arena evaluation time (29,284 rows, 2×T4)",
+        fontsize=14,
+        pad=42,
+        loc="left",
+    )
+    ax.text(
+        0.0,
+        1.02,
+        "Seconds per full evaluation pass; lower is faster. One run per model.\n"
+        "Includes preprocessing/tokenization; not a pure forward-pass latency benchmark.",
+        transform=ax.transAxes,
+        fontsize=9.8,
+        color="#555555",
+        va="bottom",
+        ha="left",
+        linespacing=1.35,
+    )
+    for yi, v in zip(y, values):
+        ax.text(
+            v + 5.0,
+            yi,
+            f"{v:.1f} s",
+            va="center",
+            ha="left",
+            fontsize=11.5,
+            fontweight="bold",
+        )
+    fig.tight_layout()
+    fig.text(
+        0.5,
+        -0.015,
+        "One full evaluation pass including tokenization/preprocessing; "
+        "not a controlled latency benchmark.",
+        ha="center",
+        va="top",
+        fontsize=10.5,
+    )
+    fig.text(
+        0.5,
+        -0.085,
+        "Mixed regime: Next-Laya was fine-tuned on DecisionBank; baselines were zero-shot.",
+        ha="center",
+        va="top",
+        fontsize=10.5,
+    )
+    save(fig, out_dir, "plain_inference_time")
+
+
+def chart_g(out_dir: Path) -> None:
+    runtime, _n_rows = read_v3_runtime()
+    model_style = {
+        "arm2-transfer": ("Next-Laya", ORANGE, "o"),
+        "laya-zs": ("Laya", BLUE, "s"),
+        "julia-zs": ("Julia 1", GREEN, "^"),
+        "bekko-zs": ("Bekko", PURPLE, "D"),
+    }
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.8))
+
+    # Panel A: evaluation time vs overall accuracy.
+    ax = axes[0]
+    for model in V3_MODELS:
+        label, color, marker = model_style[model]
+        rec = runtime[model]
+        ax.scatter(
+            rec["seconds"],
+            rec["acc"] * 100,
+            s=120,
+            marker=marker,
+            color=color,
+            edgecolors="white",
+            linewidths=0.8,
+            zorder=4,
+            label=label,
+        )
+    next_rec = runtime["arm2-transfer"]
+    ax.scatter(
+        next_rec["seconds"],
+        next_rec["acc"] * 100,
+        s=420,
+        marker="o",
+        facecolors="none",
+        edgecolors=TEXT,
+        linewidths=1.8,
+        zorder=5,
+    )
+    ax.annotate(
+        "Pareto frontier: Next-Laya only",
+        xy=(next_rec["seconds"] + 2.0, next_rec["acc"] * 100 + 0.2),
+        xytext=(245, 51.9),
+        fontsize=10.5,
+        fontweight="bold",
+        arrowprops={"arrowstyle": "->", "color": TEXT, "linewidth": 1.0},
+        ha="left",
+        va="center",
+    )
+    ax.text(
+        188,
+        52.55,
+        "better: faster & more accurate",
+        fontsize=9.5,
+        style="italic",
+        color="#666666",
+    )
+    laya = runtime["laya-zs"]
+    ax.annotate(
+        "Laya",
+        xy=(laya["seconds"], laya["acc"] * 100),
+        xytext=(laya["seconds"] + 9, laya["acc"] * 100 - 0.15),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    julia = runtime["julia-zs"]
+    ax.annotate(
+        "Julia 1",
+        xy=(julia["seconds"], julia["acc"] * 100),
+        xytext=(julia["seconds"] + 10, julia["acc"] * 100 - 0.25),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    bekko = runtime["bekko-zs"]
+    ax.annotate(
+        "Bekko",
+        xy=(bekko["seconds"], bekko["acc"] * 100),
+        xytext=(bekko["seconds"] - 8, bekko["acc"] * 100 - 0.85),
+        fontsize=10.5,
+        va="center",
+        ha="right",
+    )
+    ax.annotate(
+        "Next-Laya",
+        xy=(next_rec["seconds"], next_rec["acc"] * 100),
+        xytext=(next_rec["seconds"] + 10, next_rec["acc"] * 100 - 0.55),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    ax.set_xlim(185, 445)
+    ax.set_ylim(38.5, 53.1)
+    ax.set_xticks([200, 250, 300, 350, 400])
+    ax.set_yticks([40, 42, 44, 46, 48, 50, 52])
+    ax.xaxis.grid(True, color=GRID, linewidth=0.7)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.7)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Evaluation time (seconds)", fontsize=11)
+    ax.set_ylabel("Overall accuracy (%)", fontsize=11)
+    ax.set_title("A. Evaluation time vs overall accuracy", fontsize=12.5, pad=10, loc="left")
+
+    # Panel B: model size (parameters) vs overall accuracy.
+    ax = axes[1]
+    bekko_rec = runtime["bekko-zs"]
+    frontier = [bekko_rec, next_rec]
+    ax.plot(
+        [r["params_m"] for r in frontier],
+        [r["acc"] * 100 for r in frontier],
+        linestyle=(0, (4, 3)),
+        color="#555555",
+        linewidth=1.4,
+        zorder=1,
+    )
+    for model in V3_MODELS:
+        label, color, marker = model_style[model]
+        rec = runtime[model]
+        ax.scatter(
+            rec["params_m"],
+            rec["acc"] * 100,
+            s=120,
+            marker=marker,
+            color=color,
+            edgecolors="white",
+            linewidths=0.8,
+            zorder=4,
+            label=label,
+        )
+    for rec in frontier:
+        ax.scatter(
+            rec["params_m"],
+            rec["acc"] * 100,
+            s=420,
+            marker="o",
+            facecolors="none",
+            edgecolors=TEXT,
+            linewidths=1.8,
+            zorder=5,
+        )
+    ax.annotate(
+        "Pareto frontier:\nNext-Laya + Bekko",
+        xy=(next_rec["params_m"], next_rec["acc"] * 100),
+        xytext=(170, 48.4),
+        fontsize=10.5,
+        fontweight="bold",
+        arrowprops={"arrowstyle": "->", "color": TEXT, "linewidth": 1.0},
+        ha="left",
+        va="center",
+    )
+    ax.text(
+        42,
+        52.55,
+        "better: smaller & more accurate",
+        fontsize=9.5,
+        style="italic",
+        color="#666666",
+    )
+    ax.annotate(
+        "Bekko",
+        xy=(bekko_rec["params_m"], bekko_rec["acc"] * 100),
+        xytext=(bekko_rec["params_m"] + 7, bekko_rec["acc"] * 100 - 1.15),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    ax.annotate(
+        "Next-Laya",
+        xy=(next_rec["params_m"], next_rec["acc"] * 100),
+        xytext=(next_rec["params_m"] + 8, next_rec["acc"] * 100 + 0.8),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    laya = runtime["laya-zs"]
+    ax.annotate(
+        "Laya",
+        xy=(laya["params_m"], laya["acc"] * 100),
+        xytext=(laya["params_m"] + 8, laya["acc"] * 100),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    julia = runtime["julia-zs"]
+    ax.annotate(
+        "Julia 1",
+        xy=(julia["params_m"], julia["acc"] * 100),
+        xytext=(julia["params_m"] + 8, julia["acc"] * 100 - 0.35),
+        fontsize=10.5,
+        va="center",
+        ha="left",
+    )
+    ax.set_xlim(40, 360)
+    ax.set_ylim(38.5, 53.1)
+    ax.set_xticks([50, 100, 150, 200, 250, 300, 350])
+    ax.set_yticks([40, 42, 44, 46, 48, 50, 52])
+    ax.xaxis.grid(True, color=GRID, linewidth=0.7)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.7)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Parameters (millions)", fontsize=11)
+    ax.set_ylabel("Overall accuracy (%)", fontsize=11)
+    ax.set_title("B. Model size vs overall accuracy", fontsize=12.5, pad=10, loc="left")
+
+    fig.suptitle(
+        "Fresh-arena Pareto views: evaluation time and model size vs overall accuracy",
+        fontsize=14,
+        y=0.985,
+    )
+    fig.tight_layout(rect=(0, 0.16, 1, 0.94))
+    footnote = (
+        "Accuracy uses the 29,194 labeled rows and is a descriptive pooled summary; protocol "
+        "forbids pooled claims (per-dataset/per-cell results are primary). Next-Laya was "
+        "DecisionBank fine-tuned; baselines were zero-shot. Time = one 2×T4 run including "
+        "preprocessing, not a controlled latency benchmark. Frontier uses point estimates "
+        "only; 95% intervals overlap widely."
+    )
+    fig.text(
+        0.5,
+        0.012,
+        footnote,
+        ha="center",
+        va="bottom",
+        fontsize=9.5,
+        linespacing=1.35,
+        wrap=True,
+    )
+    save(fig, out_dir, "plain_pareto_time_accuracy")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -597,6 +963,8 @@ def main() -> None:
     chart_c(out_dir)
     chart_d(out_dir)
     chart_e(out_dir)
+    chart_f(out_dir)
+    chart_g(out_dir)
 
 
 if __name__ == "__main__":
