@@ -34,7 +34,7 @@
     "MANIFEST.json",
     "scripts/build_manifest_sha256.py"
   ],
-  "file_count": 366,
+  "file_count": 370,
   "files": [
     {
       "bytes": 870,
@@ -57,9 +57,9 @@
       "sha256": "861a431c704d9266d155b42aed73b16ffe237a392d4b798f9285dc42ba3805ea"
     },
     {
-      "bytes": 21960,
+      "bytes": 25574,
       "path": "README.md",
-      "sha256": "ec7dc802fe0e3474599ada69be82c943af8f57ca7c6100614d661048744f7bb9"
+      "sha256": "c3bac84eb64a9c0cc81f13e793e0a12be5ceada06ccbe555737ee1319abac54d"
     },
     {
       "bytes": 50289,
@@ -92,9 +92,9 @@
       "sha256": "0ae9114b5b4960c7faf2866c6b4db2aac8d45a386899124b395ee11269df47a3"
     },
     {
-      "bytes": 53267,
+      "bytes": 55273,
       "path": "docs/06-sota-hardening-protocol.md",
-      "sha256": "7182f4f8f672c8fbd26c249a750d6cb572b628d640be004ecb15bd5f01990a95"
+      "sha256": "004c92e5256e89a8d2c3372f53afdf1f314f532a91fb76a2ae87babe7626ce83"
     },
     {
       "bytes": 44557,
@@ -192,6 +192,16 @@
       "sha256": "577ac9b36554c091eb09dac758b529be3d28eb9b31bb29169c71075b3c83c519"
     },
     {
+      "bytes": 25643,
+      "path": "docs/figures/plain_inference_time.pdf",
+      "sha256": "68fab70a9639634e36abbd5d7933382692d30a0bfa7d8babf18c2a45713ddf5b"
+    },
+    {
+      "bytes": 131865,
+      "path": "docs/figures/plain_inference_time.png",
+      "sha256": "a98bbf248a65ffd976f8e41f7e8064de6ef93891ad1625c133c90212c7ba01fd"
+    },
+    {
       "bytes": 23741,
       "path": "docs/figures/plain_jev_coverage.pdf",
       "sha256": "744c06fb1b398db57838f131d45139d68d671f508c8845f2612f24704870b231"
@@ -200,6 +210,16 @@
       "bytes": 103933,
       "path": "docs/figures/plain_jev_coverage.png",
       "sha256": "b29ed9d6f6b049f3b3cfcf15d221e065a6fc10b3ddad0e144c3bbb549f78711d"
+    },
+    {
+      "bytes": 37839,
+      "path": "docs/figures/plain_pareto_time_accuracy.pdf",
+      "sha256": "73f099a1fd942162da0aabe78337004de650cc3abe226ffb20a31e2563879abb"
+    },
+    {
+      "bytes": 197924,
+      "path": "docs/figures/plain_pareto_time_accuracy.png",
+      "sha256": "5a6ba927021f0f113bd3684feaf733d62cac8ce0b88511fff8e694a607db1887"
     },
     {
       "bytes": 6385,
@@ -212,9 +232,9 @@
       "sha256": "6a3b6f6b4c3aa59a583266aa5e417a4e688fd40a47914cfd0b5938c15b7ea23d"
     },
     {
-      "bytes": 24245,
+      "bytes": 27997,
       "path": "huggingface/README.md",
-      "sha256": "d3c83da1aaa2e7dcfd4003098092e13658e735bc5fdb707b531258c2b4d7326b"
+      "sha256": "6dcb5401eeb3fc1cabdd774bbc35f97667f6187da8af84a9835c8890d97233a1"
     },
     {
       "bytes": 102203,
@@ -1772,9 +1792,9 @@
       "sha256": "c7749c619361d64c4d6ddcedd97aa3e3dc510898cfe6f9666f41a862f7aefdc3"
     },
     {
-      "bytes": 20094,
+      "bytes": 31351,
       "path": "scripts/build_plain_charts.py",
-      "sha256": "1805b042e840f2f5ef03290baa5a0cc1c3b0f15039c59ade54331e074c442cb3"
+      "sha256": "bb382300708583bc2e34af68cf044485a032c2fbf4e886f3610e4341c1290b2f"
     },
     {
       "bytes": 1681,
@@ -1857,9 +1877,9 @@
       "sha256": "b7265e6dfff5b447b43a07c971efec04eea0908ef3e064133dd491cc64d45d59"
     },
     {
-      "bytes": 26865,
+      "bytes": 29010,
       "path": "tests/test_release_contract.py",
-      "sha256": "4f1130417f478bcfcf6cc96dc3f9505c351d667052e10942ab70571f7bd4f3aa"
+      "sha256": "af30d6cfa56d6cc0dbf8f6f080b0f6c88033891015b0c8d3776d01150ebbd9b2"
     },
     {
       "bytes": 20596,
@@ -1867,10 +1887,10 @@
       "sha256": "3379a77790b963592a42d0e863c689b44eb0d4679105dde8a4177fed3a84a88f"
     }
   ],
-  "generated_at": "2026-12-30T03:32:38Z",
+  "generated_at": "2026-12-30T05:11:44Z",
   "git_branch": "master",
   "git_dirty": false,
-  "git_head": "bec96990990f98442cb59c3365d9483b0c14876a",
+  "git_head": "df1ecc1fd350d2040d65ee5690f8d7666d0b2c6a",
   "manifest_sha256": "MANIFEST.sha256",
   "required_paths": [
     "README.md",
@@ -1882,5 +1902,5 @@
   ],
   "root": ".",
   "schema": "next-laya-release-manifest/1",
-  "total_bytes": 15390988
+  "total_bytes": 15807033
 }
