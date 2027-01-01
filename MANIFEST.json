@@ -92,9 +92,9 @@
       "sha256": "0ae9114b5b4960c7faf2866c6b4db2aac8d45a386899124b395ee11269df47a3"
     },
     {
-      "bytes": 64655,
+      "bytes": 71358,
       "path": "docs/06-sota-hardening-protocol.md",
-      "sha256": "0603af82ca0c2048a2336537f42b0055d0c100ab9622433da9c0eb5eec4cfbb2"
+      "sha256": "b843010d9eb558c1d896400cff4c567344148346f0e6ea9f50b3b2ffbffd756a"
     },
     {
       "bytes": 44557,
@@ -1917,10 +1917,10 @@
       "sha256": "3379a77790b963592a42d0e863c689b44eb0d4679105dde8a4177fed3a84a88f"
     }
   ],
-  "generated_at": "2027-01-01T04:29:50Z",
+  "generated_at": "2027-01-01T05:45:36Z",
   "git_branch": "master",
-  "git_dirty": false,
-  "git_head": "bf7ffd5218340b89bbd38c899d27a9684a95fd0c",
+  "git_dirty": true,
+  "git_head": "25a5cd1a1e07e72cd47edaca7f595e395b6bde06",
   "manifest_sha256": "MANIFEST.sha256",
   "required_paths": [
     "README.md",
@@ -1932,5 +1932,5 @@
   ],
   "root": ".",
   "schema": "next-laya-release-manifest/1",
-  "total_bytes": 15858336
+  "total_bytes": 15865039
 }
