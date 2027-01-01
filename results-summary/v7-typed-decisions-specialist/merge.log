@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "dataset": "LocalLLaMA/typed-decisions",
+    "dataset_revision": "1f659f4ed048febea6b5db8c6f34418d8e38e527",
+    "data_sha256": "4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c",
+    "split": "test",
+    "config": "all",
+    "model": "Next-Laya Typed Decisions specialist (fine-tuned from keinan21/next-laya)",
+    "base_model": "keinan21/next-laya",
+    "base_model_revision": "f5dc892b079946056dc2778a4981df22a6878102",
+    "base_weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f",
+    "trained_weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+    "weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+    "mode": "Typed Decisions specialist fine-tuned on train split with locked protocol section 25; one-shot evaluation on test; 2xT4 torchrun; one question per request; primary metrics raw temperature 1.0; calibrated secondary from train-only holdout",
+    "primary_probabilities": "raw softmax(logits / 1.0)",
+    "secondary_probabilities": "temperature-scaled softmax using train-only calibration.json (descriptive/secondary only)",
+    "truncated": 34,
+    "failed": 0,
+    "rank_meta": [
+      {
+        "rank": 0,
+        "local_rank": 0,
+        "world_size": 2,
+        "device_count": 2,
+        "device_names": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "device_name": "Tesla T4",
+        "mode": "typed-decisions-specialist-test-eval",
+        "protocol": "docs/06-sota-hardening-protocol.md section 25",
+        "stage": "complete",
+        "complete": true,
+        "torch": "2.11.0+cu130",
+        "cuda_available": true,
+        "python": "3.13.16",
+        "transformers": "5.20.2",
+        "laya": "0.7.0",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "pyarrow": "23.0.1",
+        "hf_hub": "1.33.0",
+        "data_sha256": "4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c",
+        "dataset_revision": "1f659f4ed048febea6b5db8c6f34418d8e38e527",
+        "weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+        "trained_weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+        "weights_bytes": 287471824,
+        "head_layers": 2,
+        "saved_config_temperature": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "saved_config_temperature_by_options_present": false,
+        "saved_config_max_len": 512,
+        "saved_config_head_max_len": 256,
+        "saved_config_option_layout": "sequential",
+        "saved_config_fine_tuned": true,
+        "flex_disabled_mods": [
+          "transformers_modules.encoder.33efa8d2793b338a.modeling_nexterabert_v2"
+        ],
+        "model_class": "DecisionModel",
+        "tokenizer_class": "TokenizersBackend",
+        "run_seconds": 10.019133567810059,
+        "shard_rows": 1000,
+        "truncated_shard": 16,
+        "failed": 0
+      },
+      {
+        "rank": 1,
+        "local_rank": 1,
+        "world_size": 2,
+        "device_count": 2,
+        "device_names": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "device_name": "Tesla T4",
+        "mode": "typed-decisions-specialist-test-eval",
+        "protocol": "docs/06-sota-hardening-protocol.md section 25",
+        "stage": "complete",
+        "complete": true,
+        "torch": "2.11.0+cu130",
+        "cuda_available": true,
+        "python": "3.13.16",
+        "transformers": "5.20.2",
+        "laya": "0.7.0",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "pyarrow": "23.0.1",
+        "hf_hub": "1.33.0",
+        "data_sha256": "4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c",
+        "dataset_revision": "1f659f4ed048febea6b5db8c6f34418d8e38e527",
+        "weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+        "trained_weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+        "weights_bytes": 287471824,
+        "head_layers": 2,
+        "saved_config_temperature": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "saved_config_temperature_by_options_present": false,
+        "saved_config_max_len": 512,
+        "saved_config_head_max_len": 256,
+        "saved_config_option_layout": "sequential",
+        "saved_config_fine_tuned": true,
+        "flex_disabled_mods": [
+          "transformers_modules.encoder.33efa8d2793b338a.modeling_nexterabert_v2"
+        ],
+        "model_class": "DecisionModel",
+        "tokenizer_class": "TokenizersBackend",
+        "run_seconds": 10.017167091369629,
+        "shard_rows": 1000,
+        "truncated_shard": 18,
+        "failed": 0
+      }
+    ],
+    "calibration": {
+      "protocol": "docs/06-sota-hardening-protocol.md section 25",
+      "n_records": 600,
+      "fit_n": 600,
+      "n_calib_cases": 120,
+      "seed": 20261224,
+      "fit_split": "case-level calibration holdout (never trained on)",
+      "target": "soft gold distributions from train parquet, normalized by target_from_gold",
+      "train_dataset_revision": "a2d9c1e1871f380a52fa761f3eee0465ec208b33",
+      "train_data_sha256": "46a58d63edfd86e23229c78afe8b72307bb4ca9fb0e8df180cabb3c67ec9dcd5",
+      "trained_weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+      "rank_rows": [
+        300,
+        300
+      ],
+      "failed": 0,
+      "skipped": 0,
+      "truncated_calib": 6,
+      "temperature": [
+        1.1094346046447754,
+        1.0752931833267212,
+        1.2073109149932861
+      ],
+      "temperature_by_options": {},
+      "n_by_bucket": {
+        "choice:3-5": 180,
+        "noul:2": 180,
+        "score:3-5": 240
+      },
+      "temperature_clamped": {},
+      "temperature_index_order": [
+        "choice",
+        "score",
+        "noul"
+      ],
+      "logits_dtype": "fp32 (eval mode, no autocast)",
+      "batch_size": 16,
+      "calibration_seconds": 7.6
+    },
+    "calibration_sha256": "5112779aa9e5da586452f1772302cfbf68c34dd5ea833a4b7415d9bae16c6f17"
+  },
+  "overall": {
+    "n": 2000,
+    "accuracy": 0.786,
+    "kl_from_gold": 0.09364964943021896,
+    "brier": 0.0508941626181027,
+    "ece": 0.1354624206516545,
+    "mean_confidence": 0.6505375793483454
+  },
+  "by_workflow": {
+    "agent_trace_observability": {
+      "n": 500,
+      "accuracy": 0.75,
+      "kl_from_gold": 0.07893205700600328,
+      "brier": 0.04670375147836102,
+      "ece": 0.17367602197544274,
+      "mean_confidence": 0.5763239780245571
+    },
+    "customer_service": {
+      "n": 500,
+      "accuracy": 0.786,
+      "kl_from_gold": 0.10210145662166527,
+      "brier": 0.05241002168179904,
+      "ece": 0.11243285527854853,
+      "mean_confidence": 0.6735671447214514
+    },
+    "invoice_processing": {
+      "n": 500,
+      "accuracy": 0.828,
+      "kl_from_gold": 0.11895242945313049,
+      "brier": 0.06186709846750126,
+      "ece": 0.08692128477626954,
+      "mean_confidence": 0.7539656112509916
+    },
+    "security_incidents": {
+      "n": 500,
+      "accuracy": 0.78,
+      "kl_from_gold": 0.07461265464007677,
+      "brier": 0.04259577884474947,
+      "ece": 0.18170641660361853,
+      "mean_confidence": 0.5982935833963815
+    }
+  },
+  "by_question_type": {
+    "choice": {
+      "n": 600,
+      "accuracy": 0.7516666666666667,
+      "kl_from_gold": 0.12603579121498698,
+      "brier": 0.065648972759434,
+      "ece": 0.12623039723587146,
+      "mean_confidence": 0.6254362694307952
+    },
+    "noul": {
+      "n": 600,
+      "accuracy": 0.8533333333333334,
+      "kl_from_gold": 0.05398175835324034,
+      "brier": 0.0388756981928088,
+      "ece": 0.08804855761116645,
+      "mean_confidence": 0.765284775722167
+    },
+    "score": {
+      "n": 800,
+      "accuracy": 0.76125,
+      "kl_from_gold": 0.0991109613993769,
+      "brier": 0.048841903331074646,
+      "ece": 0.17794683549385815,
+      "mean_confidence": 0.5833031645061418
+    }
+  },
+  "calibrated_secondary": {
+    "overall": {
+      "n": 2000,
+      "accuracy": 0.786,
+      "kl_from_gold": 0.08965850341814328,
+      "brier": 0.04895775226584655,
+      "ece": 0.15787082663302784,
+      "mean_confidence": 0.6281291733669722
+    },
+    "by_workflow": {
+      "agent_trace_observability": {
+        "n": 500,
+        "accuracy": 0.75,
+        "kl_from_gold": 0.07771565898334575,
+        "brier": 0.046137625578390774,
+        "ece": 0.1958856657355626,
+        "mean_confidence": 0.5560515140995957
+      },
+      "customer_service": {
+        "n": 500,
+        "accuracy": 0.786,
+        "kl_from_gold": 0.09898068227755004,
+        "brier": 0.05094947463496147,
+        "ece": 0.14016485258333838,
+        "mean_confidence": 0.6500332538837762
+      },
+      "invoice_processing": {
+        "n": 500,
+        "accuracy": 0.828,
+        "kl_from_gold": 0.11326853125621492,
+        "brier": 0.05942011918101244,
+        "ece": 0.09756212692093788,
+        "mean_confidence": 0.730437873079062
+      },
+      "security_incidents": {
+        "n": 500,
+        "accuracy": 0.78,
+        "kl_from_gold": 0.0686691411554624,
+        "brier": 0.03932378966902152,
+        "ece": 0.20400594759454513,
+        "mean_confidence": 0.5759940524054549
+      }
+    },
+    "by_question_type": {
+      "choice": {
+        "n": 600,
+        "accuracy": 0.7516666666666667,
+        "kl_from_gold": 0.1205737476923323,
+        "brier": 0.06263841898433828,
+        "ece": 0.15291977334498996,
+        "mean_confidence": 0.5994651496859593
+      },
+      "noul": {
+        "n": 600,
+        "accuracy": 0.8533333333333334,
+        "kl_from_gold": 0.05145870641957895,
+        "brier": 0.03742609963299747,
+        "ece": 0.1149970768122065,
+        "mean_confidence": 0.7383362565211268
+      },
+      "score": {
+        "n": 800,
+        "accuracy": 0.76125,
+        "kl_from_gold": 0.09512191796142476,
+        "brier": 0.047345991701614555,
+        "ece": 0.19427812123788418,
+        "mean_confidence": 0.5669718787621159
+      }
+    }
+  }
+}

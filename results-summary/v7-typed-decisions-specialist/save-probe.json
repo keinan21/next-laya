@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "encoder_code_copied": [
+    "__init__.py",
+    "abgm_kernels.py",
+    "configuration_nexterabert_v2.py",
+    "export.py",
+    "loading.py",
+    "modeling_nexterabert_v2.py",
+    "modeling_nexterabert_v2_hf.py"
+  ],
+  "saved_weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f",
+  "reload_model_info": {
+    "ckpt": "/kaggle/working/typed-specialist-train/_save_probe",
+    "model_type": "DecisionModel",
+    "param_total": 143719641,
+    "param_encoder": 128750294,
+    "param_head": 14969347,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 50368,
+    "tokenizer_specials": {
+      "cls": 50281,
+      "sep": 50282,
+      "pad": 50283,
+      "mask": 50284
+    },
+    "tokenizer_probe_len": 9,
+    "pad_token_id": 50283,
+    "flex_disabled_mods": [],
+    "tokenizer_files": [
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "encoder_files": [
+      "__init__.py",
+      "abgm_kernels.py",
+      "config.json",
+      "configuration_nexterabert_v2.py",
+      "export.py",
+      "loading.py",
+      "modeling_nexterabert_v2.py",
+      "modeling_nexterabert_v2_hf.py"
+    ]
+  }
+}

@@ -955,3 +955,60 @@ Date: 2027-01-01 (UTC). Status: **pre-run untuk run 2**; seluruh byte §1–§25
 - **Diagnosis (kernel privat debug 2×T4, tanpa data test):** kernel `muhammadyusufsintara/next-laya-typed-decisions-specialist-debug` versi 2 (`COMPLETE`) menguji batch train nyata tanpa mengubah bobot. Dengan `autocast fp16` dan gradien tanpa scaling, semua gradien finite (rank 0: 0/284 tensor non-finite, gnorm 40,245; rank 1: 0/284, gnorm 88,651); dengan `autocast + DDP sync` juga finite (gnorm 57,835 kedua rank); fp32 juga finite. Dengan faktor scaling default `GradScaler` 65536, 222 (rank 0) dan 223 (rank 1) tensor gradien menjadi non-finite karena overflow fp16 di backward, sehingga `unscale_` tetap non-finite, `clip_grad_norm_` mengembalikan NaN, `scaler.step` melewati update (parameter tidak berubah), dan `scaler.update` menurunkan skala 65536 → 32768. Gradient checkpointing dan DDP bukan penyebab (hasil tanpa checkpointing sama; DDP sync tanpa scaling finite). Versi 1 kernel debug gagal import sebelum tes apa pun; tidak ada angka yang dipakai dari versi itu.
 - **Koreksi implementasi (berlaku mulai run 2):** menghapus assertion tambahan yang mengabort saat gradien non-finite; memakai semantik standar `torch.amp.GradScaler("cuda")` dengan default `init_scale=65536`, `growth_factor=2.0`, `backoff_factor=0.5`, `growth_interval=2000`. Bila gradien setelah `unscale_` non-finite, `scaler.step(optimizer)` melewati update dan `scaler.update()` menurunkan skala; `scheduler.step()` tetap dipanggil per attempt update, dan total attempt tetap 340 (85/epoch, 4 epoch). Script mencatat setiap update yang dilewati (epoch, micro-step, attempt ke-, skala sebelum/sesudah), jumlah attempt/applied/skipped, state dan riwayat skala, serta memeriksa daftar skip identik di kedua rank; `loss` non-finite tetap mengabort. Resep §25 lain (data, split, urutan, seed, batch, epoch, LR, weight decay, clip, checkpointing, `soft_ce_loss`, kalibrasi, scorer test, model awal, pin environment) tidak berubah. Jumlah update yang benar-benar diterapkan versus dilewati wajib dilaporkan di bagian hasil post-run.
 - **Batasan:** run 1 tetap dicatat sebagai kegagalan tanpa hasil parsial; run 2 memakai kernel privat yang sama (versi baru) dan akan dicatat sebagai hasil final bila selesai. Tidak ada perubahan pada `docs/07` (sha256 `23f13a256b4ff41c22a0adc4f53f7477b2448b3f73378b00ddb8f898c3c7267c`), data test, atau protokol §22–§25.
+
+## 27. Hasil fine-tune specialist Typed Decisions (post-run, Kaggle 2×T4)
+
+Date: 2027-01-01 (UTC). Status: **hasil final run 2 yang mengikuti protokol terkunci §25 dan amendemen implementasi §26**; seluruh byte §1–§26 dipertahankan (prefix sha256 `ac8618dee6217160625c780883a4c63a9aecd58a0ad3202f4a73528587afe8f9`). Ini laporan hasil, bukan perubahan protokol atau resep.
+
+- **Kernel dan kegagalan run 1:** kernel privat `muhammadyusufsintara/next-laya-typed-decisions-specialist` versi 2 **COMPLETE**; script training sha256 `a5494432afec237347bf93edf508e675090d937848ccc34198ea725d152cfd4d`, script evaluasi sha256 `f3cfdf1c565f996d02b2455335c66b592204356559292981d41c3eec097f414c`. Run 1 (versi 1) gagal sebelum update optimizer pertama dan dicatat di §26 tanpa angka hasil; tidak ada output run 1 yang dipakai. Parquet test tidak disentuh selama training (`test_parquet_touched=false`); kernel mengunduh test setelah `TRAINING+SAVE+CALIBRATION COMPLETE` (log kernel: train sha pada ~36 dtk, test sha pada ~730 dtk).
+- **Proof 2×T4:** training dan evaluasi masing-masing `torchrun --standalone --nproc_per_node=2`; kedua rank melaporkan `world_size=2`, `cuda_available=true`, `device_count=2`, `device_names=["Tesla T4","Tesla T4"]`, rc 0; evaluasi rank 1.000 baris/rank, merge rc 0. Environment: Python 3.13.16, `torch=2.11.0+cu130`, `transformers=5.20.2`, `tokenizers=0.23.3`, `safetensors=0.8.0`, `huggingface_hub=1.33.0`, `numpy=2.1.3`, `pandas=2.3.3`, `pyarrow=23.0.1`, `laya=0.7.0`; base revision `f5dc892b079946056dc2778a4981df22a6878102`, base weights sha256 `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`, train revision `a2d9c1e1871f380a52fa761f3eee0465ec208b33`, data train sha256 `46a58d63edfd86e23229c78afe8b72307bb4ca9fb0e8df180cabb3c67ec9dcd5`, test revision `1f659f4ed048febea6b5db8c6f34418d8e38e527`, data test sha256 `4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c`.
+- **Split dan preprocessing:** split case-level deterministik §25 cocok persis: calibration 120 case / 600 decision (`choice` 180, `noul` 180, `score` 240; sha `9402f37a8bb429ca6cba7e19065189b8fe42d127d2f906400045b647ec7b1739`, 6 ter-truncate) dan train 1.080 case / 5.400 decision (`choice` 1.620, `noul` 1.620, `score` 2.160; sha `332948e7d80303a449fd764192c02d671547a3c6bac8b9055683ab271f3ad3b5`, 70 ter-truncate). Semua decision train/calibration lolos preprocessing lewat jalur adapter evaluasi yang sama; 0 gagal/skip. Gradient checkpointing aktif (`encoder.encoder.set_gradient_checkpointing(True)` + `head_checkpointing=True`).
+- **Training (locked §25 + §26):** 4 epoch × 338 micro-step/rank; 85 attempt update/epoch; total **340 attempt, 333 diterapkan, 7 dilewati** oleh semantik standar `GradScaler` (init skala 65536, growth 2.0, backoff 0.5, growth_interval 2000; final skala 512, `_growth_tracker=333`). Ketujuh skip identik di kedua rank dan berurutan di epoch 1 attempt 1–7 (micro-step 4, 8, 12, 16, 20, 24, 28): skala `65536→32768→16384→8192→4096→2048→1024→512` karena gradien setelah `unscale_` non-finite; 0 skip pada 333 attempt berikutnya. `scheduler.step()` dipanggil per attempt sesuai §26; PyTorch mengeluarkan satu `UserWarning` `lr_scheduler.step()` sebelum `optimizer.step()` per rank pada attempt pertama yang di-skip. Field `lr_first_update` mencatat LR terjadwal attempt 1 (`2,5e-5` / `1e-4`) yang di-skip; update pertama yang benar-benar diterapkan (attempt 8) memakai LR cosine setelah 7 langkah scheduler ≈ `2,4975e-5` / `9,9896e-5`; update terakhir yang diterapkan (attempt 340) `1,000512e-6` / `1,002113e-6`; LR akhir setelah 340 langkah `1e-6`. Mean loss epoch 1–4: `1,0127`, `0,8508`, `0,8203`, `0,8012`. Waktu training + save + kalibrasi `676,8` detik; puncak memori rank 0/1 `3741,7` / `3741,0` MiB. Checkpoint final disimpan/di-reload sha256 `676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24` (287.471.824 byte; base sha berubah dari `85f24b...`); config tersimpan mempertahankan `max_len=512`, `head_max_len=256`, `option_layout=sequential`, `temperature=[1.0,1.0,1.0]`, `fine_tuned=true`, tanpa `temperature_by_options`.
+- **Kalibrasi (sekunder, train-only):** 600 decision holdout (300 baris/rank), 0 gagal/skip, 6 ter-truncate, fp32 tanpa autocast, 7,6 detik. `fit_temperature_map` dengan `MIN_BUCKET_N=2000` tidak memasang temperature per-bucket; `temperature` per tipe (urutan `choice`, `score`, `noul`) = `1,109435`, `1,075293`, `1,207311`; `temperature_by_options={}`, `temperature_clamped={}`, `n_by_bucket={"choice:3-5":180,"noul:2":180,"score:3-5":240}`. Tidak ada baris test yang masuk kalibrasi.
+- **Evaluasi test (sekali):** 2.000/2.000 decision diskor, 2.000 key unik, 0 failed; 34 ter-truncate (16 rank 0, 18 rank 1; semuanya `customer_service`, himpunan key sama dengan §24) tetap diskor. Inferensi ~10,0 detik per rank; bukan latensi terkontrol. Raw logits→softmax primer; calibrated memakai temperatures train-only. `predictions.jsonl` lokal/gitignored sha256 `4a61bac7cbcd5c2b4704d6a08985b4a0b8351dec5686c192b6a11bf0f9d8ac69`.
+
+**Overall (n=2.000):**
+
+| Regime | Accuracy | KL(gold\|\|pred) | Brier | ECE 10-bin | Mean conf |
+|---|---:|---:|---:|---:|---:|
+| Zero-shot §24 | 47,25% | 0,898811 | 0,374629 | 0,279250 | 0,751750 |
+| Specialist raw (primer) | 78,60% | 0,093650 | 0,050894 | 0,135462 | 0,650538 |
+| Specialist calibrated (sekunder) | 78,60% | 0,089659 | 0,048958 | 0,157871 | 0,628129 |
+
+**Per workflow, primer raw (n=500 masing-masing; delta terhadap §24):**
+
+| Workflow | Accuracy | Δacc | KL | ΔKL | Brier | ΔBrier | ECE | ΔECE | Mean conf |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `agent_trace_observability` | 75,00% | +36,60% | 0,078932 | -0,957362 | 0,046704 | -0,331163 | 0,173676 | -0,154263 | 0,576324 |
+| `customer_service` | 78,60% | +21,80% | 0,102101 | -0,570855 | 0,052410 | -0,223273 | 0,112433 | -0,073577 | 0,673567 |
+| `invoice_processing` | 82,80% | +29,20% | 0,118952 | -0,713788 | 0,061867 | -0,341426 | 0,086921 | -0,133176 | 0,753966 |
+| `security_incidents` | 78,00% | +37,80% | 0,074613 | -0,978639 | 0,042596 | -0,399077 | 0,181706 | -0,203298 | 0,598294 |
+
+**Per tipe pertanyaan, primer raw (delta terhadap §24):**
+
+| Type | n | Accuracy | Δacc | KL | ΔKL | Brier | ΔBrier | ECE | ΔECE | Mean conf |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `choice` | 600 | 75,17% | +36,67% | 0,126036 | -1,267372 | 0,065649 | -0,381469 | 0,126230 | -0,187375 | 0,625436 |
+| `noul` | 600 | 85,33% | +24,17% | 0,053982 | -0,540360 | 0,038876 | -0,293370 | 0,088049 | -0,164559 | 0,765285 |
+| `score` | 800 | 76,12% | +32,75% | 0,099111 | -0,657104 | 0,048842 | -0,303208 | 0,177947 | -0,095518 | 0,583303 |
+
+**Sekunder terkalibrasi, per workflow (deskriptif):**
+
+| Workflow | Accuracy | KL | Brier | ECE | Mean conf |
+|---|---:|---:|---:|---:|---:|
+| `agent_trace_observability` | 75,00% | 0,077716 | 0,046138 | 0,195886 | 0,556052 |
+| `customer_service` | 78,60% | 0,098981 | 0,050949 | 0,140165 | 0,650033 |
+| `invoice_processing` | 82,80% | 0,113269 | 0,059420 | 0,097562 | 0,730438 |
+| `security_incidents` | 78,00% | 0,068669 | 0,039324 | 0,204006 | 0,575994 |
+
+**Sekunder terkalibrasi, per tipe pertanyaan (deskriptif):**
+
+| Type | n | Accuracy | KL | Brier | ECE | Mean conf |
+|---|---:|---:|---:|---:|---:|---:|
+| `choice` | 600 | 75,17% | 0,120574 | 0,062638 | 0,152920 | 0,599465 |
+| `noul` | 600 | 85,33% | 0,051459 | 0,037426 | 0,114997 | 0,738336 |
+| `score` | 800 | 76,12% | 0,095122 | 0,047346 | 0,194278 | 0,566972 |
+
+- **Perbandingan dan regresi:** terhadap zero-shot §24, primary raw membaik di semua sel workflow/tipe pada accuracy, KL, Brier, dan ECE; mean confidence menurun di semua sel. Kalibrasi sekunder menurunkan KL dan Brier di semua sel (overall KL `0,093650→0,089659`, Brier `0,050894→0,048958`) tanpa mengubah accuracy, tetapi **memperburuk ECE di semua sel** (overall `0,135462→0,157871`; delta +0,010641 sampai +0,027732) dan menurunkan mean confidence ke `0,628129`; karena itu kalibrasi tetap sekunder. Subset 34 ter-truncate (semua `customer_service`): accuracy `85,29%`, KL `0,065055`, mean conf `0,662850`; 1.966 non-truncate: accuracy `78,48%`, KL `0,094144`, mean conf `0,650325` (deskriptif, bukan kausal).
+- **Batasan dan cakupan:** single seed `20261224`, tanpa klaim variance (kurang dari 3 seed); gold adalah rata-rata tiga sampel guru, bukan kebenaran absolut. Model dilatih pada 1.080 case train Typed Decisions dan dievaluasi sekali pada test; 7 attempt update dilewati karena overflow fp16 GradScaler default sehingga update efektif 333/340. Tidak ada klaim SOTA, universal-win, leaderboard, atau komparasi pooled dengan benchmark lain; eksternal `convaiinnovations/laya-typed-decisions` hanya konteks. Tidak ada upload HF, tidak ada perubahan `docs/07` (sha256 `23f13a256b4ff41c22a0adc4f53f7477b2448b3f73378b00ddb8f898c3c7267c`).
+- **Artefak:** `results-summary/v7-typed-decisions-specialist/` (`summary.json` sha256 `90a509de372c1f51c8608e18ea32c3a9dd06e201509fc4d0588f4793bbe3eb38`, `train-result.json`, `train-config.json`, `calibration.json`, `preprocess-summary.json`, `save-probe.json`, `final-checkpoint-meta.json`, `final-rl_agent_config.json`, `train_rank0_meta.json`, `train_rank1_meta.json`, `eval_rank0_meta.json`, `eval_rank1_meta.json`, `train.log`, `run.log`, `merge.log`, `kernel.log`, ringkasan Markdown). Prediksi raw (`predictions.jsonl`, `pred_rank0.jsonl`, `pred_rank1.jsonl`, sha256 `4a61bac7cbcd5c2b4704d6a08985b4a0b8351dec5686c192b6a11bf0f9d8ac69`) dan bobot final (`results/typed-decisions-specialist/final/`, sha256 `676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24`) disimpan lokal/gitignored, tidak masuk ledger, dan tidak diunggah ke HF.

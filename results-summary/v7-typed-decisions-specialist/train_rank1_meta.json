@@ -1,0 +1,85 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "world_size": 2,
+  "cuda_available": true,
+  "device_count": 2,
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "device_name": "Tesla T4",
+  "mode": "train+calibrate",
+  "stage": "complete",
+  "complete": true,
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16",
+  "transformers": "5.20.2",
+  "laya": "0.7.0",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "pyarrow": "23.0.1",
+  "hf_hub": "1.33.0",
+  "torchrun": "torchrun --standalone --nproc_per_node=2",
+  "protocol": "docs/06-sota-hardening-protocol.md section 25",
+  "data_sha256": "46a58d63edfd86e23229c78afe8b72307bb4ca9fb0e8df180cabb3c67ec9dcd5",
+  "base_weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f",
+  "base_model_revision": "f5dc892b079946056dc2778a4981df22a6878102",
+  "train_dataset_revision": "a2d9c1e1871f380a52fa761f3eee0465ec208b33",
+  "run_seconds": 676.85,
+  "shard_rows": 2700,
+  "calibration_shard_rows": 300,
+  "head_layers": 2,
+  "trained_weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+  "calibration_sha256": "5112779aa9e5da586452f1772302cfbf68c34dd5ea833a4b7415d9bae16c6f17",
+  "train_config_sha256": "c0fffa0fad96d2c16b82ae936bda83dfbd5ddf3a01fd426b7644855437575b49",
+  "model_info": {
+    "ckpt": "/tmp/next-laya-base",
+    "model_type": "DecisionModel",
+    "param_total": 143719641,
+    "param_encoder": 128750294,
+    "param_head": 14969347,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 50368,
+    "tokenizer_specials": {
+      "cls": 50281,
+      "sep": 50282,
+      "pad": 50283,
+      "mask": 50284
+    },
+    "tokenizer_probe_len": 9,
+    "pad_token_id": 50283,
+    "flex_disabled_mods": [
+      "transformers_modules.encoder.33efa8d2793b338a.modeling_nexterabert_v2"
+    ]
+  },
+  "reloaded_model_info": {
+    "ckpt": "/kaggle/working/typed-specialist-train/final",
+    "model_type": "DecisionModel",
+    "param_total": 143719641,
+    "param_encoder": 128750294,
+    "param_head": 14969347,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 50368,
+    "tokenizer_specials": {
+      "cls": 50281,
+      "sep": 50282,
+      "pad": 50283,
+      "mask": 50284
+    },
+    "tokenizer_probe_len": 9,
+    "pad_token_id": 50283,
+    "flex_disabled_mods": []
+  },
+  "gradient_checkpointing": {
+    "inner_method": "encoder.encoder.set_gradient_checkpointing(True)",
+    "inner_gradient_checkpointing": true,
+    "head_checkpointing": true
+  },
+  "peak_allocated_mb": 3741.0,
+  "peak_reserved_mb": 4032.8
+}

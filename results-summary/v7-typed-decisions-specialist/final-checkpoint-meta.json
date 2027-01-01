@@ -1,0 +1,119 @@
+{
+  "path": "/kaggle/working/typed-specialist-train/final",
+  "model.safetensors_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+  "model.safetensors_bytes": 287471824,
+  "encoder_code_copied": [
+    "__init__.py",
+    "abgm_kernels.py",
+    "configuration_nexterabert_v2.py",
+    "export.py",
+    "loading.py",
+    "modeling_nexterabert_v2.py",
+    "modeling_nexterabert_v2_hf.py"
+  ],
+  "reload_model_info": {
+    "ckpt": "/kaggle/working/typed-specialist-train/final",
+    "model_type": "DecisionModel",
+    "param_total": 143719641,
+    "param_encoder": 128750294,
+    "param_head": 14969347,
+    "head_layers": 2,
+    "tokenizer_class": "TokenizersBackend",
+    "tokenizer_len": 50368,
+    "tokenizer_specials": {
+      "cls": 50281,
+      "sep": 50282,
+      "pad": 50283,
+      "mask": 50284
+    },
+    "tokenizer_probe_len": 9,
+    "pad_token_id": 50283,
+    "flex_disabled_mods": [],
+    "tokenizer_files": [
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "encoder_files": [
+      "__init__.py",
+      "abgm_kernels.py",
+      "config.json",
+      "configuration_nexterabert_v2.py",
+      "export.py",
+      "loading.py",
+      "modeling_nexterabert_v2.py",
+      "modeling_nexterabert_v2_hf.py"
+    ]
+  },
+  "files": [
+    {
+      "path": "encoder/__init__.py",
+      "bytes": 2413,
+      "sha256": "2c2c5616febd9a5469af60796dfe10574e4f1fd1351a373754c04c5aca264421"
+    },
+    {
+      "path": "encoder/abgm_kernels.py",
+      "bytes": 6366,
+      "sha256": "a47a82bc5d553261ac8b4cb3899ae33e3ca8db6c5f942353c39cf291c1b05d17"
+    },
+    {
+      "path": "encoder/config.json",
+      "bytes": 2044,
+      "sha256": "92945928d25c3d611f28acc392bb7721deb36b36de5f7e73467097ca0535eeb6"
+    },
+    {
+      "path": "encoder/configuration_nexterabert_v2.py",
+      "bytes": 18992,
+      "sha256": "bd0167714973e406cb1359d1ede03a4f2a2ac0a0a6af54cea8351efbf219a5b8"
+    },
+    {
+      "path": "encoder/export.py",
+      "bytes": 17051,
+      "sha256": "44417df2c9c5075c4b57742f2e888a25a8abea4603be5de24021ed8955d553c3"
+    },
+    {
+      "path": "encoder/loading.py",
+      "bytes": 13286,
+      "sha256": "f4d51e2096f9aa7a73712c36bba77f9261f95a12b31ab135ef361b2a079f3f13"
+    },
+    {
+      "path": "encoder/modeling_nexterabert_v2.py",
+      "bytes": 142227,
+      "sha256": "11456a62b27d02d999b4e4038d0e96fe5b18a3413821464441a6e5b10a68a61e"
+    },
+    {
+      "path": "encoder/modeling_nexterabert_v2_hf.py",
+      "bytes": 19314,
+      "sha256": "720d601121dfa77fff86eba9b11389af74d2b95af9ccac27906460759eb17854"
+    },
+    {
+      "path": "model.safetensors",
+      "bytes": 287471824,
+      "sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24"
+    },
+    {
+      "path": "rl_agent_config.json",
+      "bytes": 7013,
+      "sha256": "a48af881788ec4e8668b152c31081d8e83dff82420448b9584baff48eae1d514"
+    },
+    {
+      "path": "tokenizer/tokenizer.json",
+      "bytes": 3583325,
+      "sha256": "0b3214f8efe1327290428b84e5d344ff3f2442686c1b89fb7b42c13a79ce6779"
+    },
+    {
+      "path": "tokenizer/tokenizer_config.json",
+      "bytes": 486,
+      "sha256": "64ab029a968b49767561e90d23171bec7b15d7bde0b666b9860bb00b7950bde7"
+    }
+  ],
+  "saved_config_temperature": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "saved_config_temperature_by_options_present": false,
+  "saved_config_max_len": 512,
+  "saved_config_head_max_len": 256,
+  "saved_config_option_layout": "sequential",
+  "saved_config_fine_tuned": true
+}

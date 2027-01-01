@@ -1,0 +1,51 @@
+{
+  "rank": 0,
+  "local_rank": 0,
+  "world_size": 2,
+  "device_count": 2,
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "device_name": "Tesla T4",
+  "mode": "typed-decisions-specialist-test-eval",
+  "protocol": "docs/06-sota-hardening-protocol.md section 25",
+  "stage": "complete",
+  "complete": true,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "python": "3.13.16",
+  "transformers": "5.20.2",
+  "laya": "0.7.0",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "pyarrow": "23.0.1",
+  "hf_hub": "1.33.0",
+  "data_sha256": "4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c",
+  "dataset_revision": "1f659f4ed048febea6b5db8c6f34418d8e38e527",
+  "weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+  "trained_weights_sha256": "676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24",
+  "weights_bytes": 287471824,
+  "head_layers": 2,
+  "saved_config_temperature": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "saved_config_temperature_by_options_present": false,
+  "saved_config_max_len": 512,
+  "saved_config_head_max_len": 256,
+  "saved_config_option_layout": "sequential",
+  "saved_config_fine_tuned": true,
+  "flex_disabled_mods": [
+    "transformers_modules.encoder.33efa8d2793b338a.modeling_nexterabert_v2"
+  ],
+  "model_class": "DecisionModel",
+  "tokenizer_class": "TokenizersBackend",
+  "run_seconds": 10.019133567810059,
+  "shard_rows": 1000,
+  "truncated_shard": 16,
+  "failed": 0
+}

@@ -1,0 +1,108 @@
+W0101 06:35:04.243000 107 torch/distributed/run.py:851] 
+W0101 06:35:04.243000 107 torch/distributed/run.py:851] *****************************************
+W0101 06:35:04.243000 107 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0101 06:35:04.243000 107 torch/distributed/run.py:851] *****************************************
+PROOF rank=0 world_size=2 device_count=2 cuda=True torch=2.11.0+cu130 transformers=5.20.2 laya=0.7.0 devices=['Tesla T4', 'Tesla T4']
+PROOF rank=1 world_size=2 device_count=2 cuda=True torch=2.11.0+cu130 transformers=5.20.2 laya=0.7.0 devices=['Tesla T4', 'Tesla T4']
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W101 06:35:10.535475964 ProcessGroupNCCL.cpp:5188] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+loaded base model:loaded base model: {"ckpt": "/tmp/next-laya-base", "flex_disabled_mods": ["transformers_modules.encoder.33efa8d2793b338a.modeling_nexterabert_v2"], "head_layers": 2, "model_type": "DecisionModel", "pad_token_id": 50283, "param_encoder": 128750294, "param_head": 14969347, "param_total": 143719641, "tokenizer_class": "TokenizersBackend", "tokenizer_len": 50368, "tokenizer_probe_len": 9, "tokenizer_specials": {"cls": 50281, "mask": 50284, "pad": 50283, "sep": 50282}}
+ {"ckpt": "/tmp/next-laya-base", "flex_disabled_mods": ["transformers_modules.encoder.33efa8d2793b338a.modeling_nexterabert_v2"], "head_layers": 2, "model_type": "DecisionModel", "pad_token_id": 50283, "param_encoder": 128750294, "param_head": 14969347, "param_total": 143719641, "tokenizer_class": "TokenizersBackend", "tokenizer_len": 50368, "tokenizer_probe_len": 9, "tokenizer_specials": {"cls": 50281, "mask": 50284, "pad": 50283, "sep": 50282}}
+SAVE/RELOAD PROBE OK: {"encoder_code_copied": ["__init__.py", "abgm_kernels.py", "configuration_nexterabert_v2.py", "export.py", "loading.py", "modeling_nexterabert_v2.py", "modeling_nexterabert_v2_hf.py"], "param_total": 143719641, "saved_weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f", "tokenizer_files": ["tokenizer.json", "tokenizer_config.json"]}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+split summary: {"calib": {"choice": 180, "noul": 180, "score": 240}, "calib_sha": "9402f37a8bb429ca6cba7e19065189b8fe42d127d2f906400045b647ec7b1739", "train": {"choice": 1620, "noul": 1620, "score": 2160}, "train_sha": "332948e7d80303a449fd764192c02d671547a3c6bac8b9055683ab271f3ad3b5", "truncated": {"calib": 6, "train": 70}}
+gradient checkpointing: {'inner_method': 'encoder.encoder.set_gradient_checkpointing(True)', 'inner_gradient_checkpointing': True, 'head_checkpointing': True}
+gradient checkpointing: {'inner_method': 'encoder.encoder.set_gradient_checkpointing(True)', 'inner_gradient_checkpointing': True, 'head_checkpointing': True}
+optimizer budget: 5400 train items (2700/rank) | effective batch 64 (micro 8/GPU x world 2 x accum 4) | 338 step/rank/epoch | 85 update/epoch | 4 epoch | 340 updates
+parameters: encoder=128750294 head=14969347 total=143719641
+scheduler: CosineAnnealingLR(T_max=340, eta_min=1e-06), no warmup, step per update
+AMP SKIP update attempt 1 epoch 1 step 4 scale 65536.0 -> 32768.0
+/kaggle/working/scripts/typed_specialist_train.py:908: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+/kaggle/working/scripts/typed_specialist_train.py:908: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+AMP SKIP update attempt 2 epoch 1 step 8 scale 32768.0 -> 16384.0
+AMP SKIP update attempt 3 epoch 1 step 12 scale 16384.0 -> 8192.0
+AMP SKIP update attempt 4 epoch 1 step 16 scale 8192.0 -> 4096.0
+AMP SKIP update attempt 5 epoch 1 step 20 scale 4096.0 -> 2048.0
+epoch 1/4 step 20/338 loss 1.8293 lr 2.50e-05 20.9 samples/s elapsed 52s
+AMP SKIP update attempt 6 epoch 1 step 24 scale 2048.0 -> 1024.0
+AMP SKIP update attempt 7 epoch 1 step 28 scale 1024.0 -> 512.0
+epoch 1/4 step 40/338 loss 0.9000 lr 2.49e-05 26.9 samples/s elapsed 61s
+epoch 1/4 step 60/338 loss 0.9560 lr 2.49e-05 29.9 samples/s elapsed 69s
+epoch 1/4 step 80/338 loss 0.9282 lr 2.48e-05 31.5 samples/s elapsed 78s
+epoch 1/4 step 100/338 loss 0.8403 lr 2.47e-05 32.2 samples/s elapsed 87s
+epoch 1/4 step 120/338 loss 0.6576 lr 2.45e-05 32.6 samples/s elapsed 96s
+epoch 1/4 step 140/338 loss 1.2113 lr 2.44e-05 32.9 samples/s elapsed 105s
+epoch 1/4 step 160/338 loss 0.9413 lr 2.42e-05 33.0 samples/s elapsed 114s
+epoch 1/4 step 180/338 loss 0.7529 lr 2.40e-05 33.2 samples/s elapsed 124s
+epoch 1/4 step 200/338 loss 0.9191 lr 2.37e-05 33.4 samples/s elapsed 133s
+epoch 1/4 step 220/338 loss 1.0541 lr 2.35e-05 33.5 samples/s elapsed 142s
+epoch 1/4 step 240/338 loss 0.9584 lr 2.32e-05 33.7 samples/s elapsed 151s
+epoch 1/4 step 260/338 loss 1.1735 lr 2.29e-05 33.9 samples/s elapsed 160s
+epoch 1/4 step 280/338 loss 1.1939 lr 2.26e-05 34.0 samples/s elapsed 169s
+epoch 1/4 step 300/338 loss 0.8176 lr 2.22e-05 34.0 samples/s elapsed 178s
+epoch 1/4 step 320/338 loss 0.8504 lr 2.19e-05 34.1 samples/s elapsed 187s
+epoch 1/4 step 338/338 loss 0.4937 lr 2.15e-05 33.9 samples/s elapsed 197s
+epoch 1/4 done | mean loss 1.0127 | 159.6s
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+epoch 2/4 step 20/338 loss 0.8616 lr 2.11e-05 37.2 samples/s elapsed 205s
+epoch 2/4 step 40/338 loss 0.8996 lr 2.07e-05 36.3 samples/s elapsed 214s
+epoch 2/4 step 60/338 loss 0.7218 lr 2.02e-05 35.9 samples/s elapsed 223s
+epoch 2/4 step 80/338 loss 0.7578 lr 1.98e-05 35.9 samples/s elapsed 232s
+epoch 2/4 step 100/338 loss 1.1166 lr 1.93e-05 35.6 samples/s elapsed 241s
+epoch 2/4 step 120/338 loss 0.7417 lr 1.88e-05 35.5 samples/s elapsed 251s
+epoch 2/4 step 140/338 loss 0.8570 lr 1.83e-05 35.2 samples/s elapsed 260s
+epoch 2/4 step 160/338 loss 0.8932 lr 1.78e-05 35.3 samples/s elapsed 269s
+epoch 2/4 step 180/338 loss 0.6756 lr 1.73e-05 35.2 samples/s elapsed 278s
+epoch 2/4 step 200/338 loss 0.9312 lr 1.68e-05 35.2 samples/s elapsed 287s
+epoch 2/4 step 220/338 loss 0.7547 lr 1.63e-05 35.2 samples/s elapsed 296s
+epoch 2/4 step 240/338 loss 0.9121 lr 1.57e-05 35.2 samples/s elapsed 306s
+epoch 2/4 step 260/338 loss 0.6412 lr 1.52e-05 35.2 samples/s elapsed 315s
+epoch 2/4 step 280/338 loss 0.7361 lr 1.47e-05 35.2 samples/s elapsed 324s
+epoch 2/4 step 300/338 loss 0.9406 lr 1.41e-05 35.3 samples/s elapsed 333s
+epoch 2/4 step 320/338 loss 0.6794 lr 1.36e-05 35.3 samples/s elapsed 342s
+epoch 2/4 step 338/338 loss 1.1059 lr 1.30e-05 35.2 samples/s elapsed 350s
+epoch 2/4 done | mean loss 0.8508 | 153.8s
+epoch 3/4 step 20/338 loss 0.9930 lr 1.24e-05 34.1 samples/s elapsed 360s
+epoch 3/4 step 40/338 loss 0.6702 lr 1.19e-05 33.6 samples/s elapsed 369s
+epoch 3/4 step 60/338 loss 0.8328 lr 1.13e-05 34.0 samples/s elapsed 379s
+epoch 3/4 step 80/338 loss 0.7401 lr 1.08e-05 34.2 samples/s elapsed 388s
+epoch 3/4 step 100/338 loss 0.9144 lr 1.03e-05 34.7 samples/s elapsed 396s
+epoch 3/4 step 120/338 loss 1.0354 lr 9.72e-06 34.9 samples/s elapsed 405s
+epoch 3/4 step 140/338 loss 1.0800 lr 9.19e-06 34.8 samples/s elapsed 415s
+epoch 3/4 step 160/338 loss 0.9943 lr 8.67e-06 34.8 samples/s elapsed 424s
+epoch 3/4 step 180/338 loss 0.9638 lr 8.15e-06 34.8 samples/s elapsed 433s
+epoch 3/4 step 200/338 loss 0.7939 lr 7.65e-06 34.9 samples/s elapsed 442s
+epoch 3/4 step 220/338 loss 0.7450 lr 7.16e-06 34.9 samples/s elapsed 451s
+epoch 3/4 step 240/338 loss 0.7108 lr 6.68e-06 35.0 samples/s elapsed 460s
+epoch 3/4 step 260/338 loss 0.6627 lr 6.22e-06 35.0 samples/s elapsed 469s
+epoch 3/4 step 280/338 loss 0.5716 lr 5.77e-06 35.1 samples/s elapsed 478s
+epoch 3/4 step 300/338 loss 0.7143 lr 5.33e-06 35.0 samples/s elapsed 487s
+epoch 3/4 step 320/338 loss 0.9924 lr 4.92e-06 35.0 samples/s elapsed 497s
+epoch 3/4 step 338/338 loss 0.9685 lr 4.51e-06 35.0 samples/s elapsed 505s
+epoch 3/4 done | mean loss 0.8203 | 154.6s
+epoch 4/4 step 20/338 loss 0.7658 lr 4.13e-06 35.5 samples/s elapsed 514s
+epoch 4/4 step 40/338 loss 0.7220 lr 3.77e-06 35.8 samples/s elapsed 523s
+epoch 4/4 step 60/338 loss 0.8038 lr 3.42e-06 35.4 samples/s elapsed 532s
+epoch 4/4 step 80/338 loss 0.8024 lr 3.10e-06 35.4 samples/s elapsed 541s
+epoch 4/4 step 100/338 loss 0.5860 lr 2.80e-06 35.0 samples/s elapsed 551s
+epoch 4/4 step 120/338 loss 0.8451 lr 2.52e-06 35.0 samples/s elapsed 560s
+epoch 4/4 step 140/338 loss 0.8607 lr 2.26e-06 35.0 samples/s elapsed 569s
+epoch 4/4 step 160/338 loss 0.8607 lr 2.02e-06 34.9 samples/s elapsed 578s
+epoch 4/4 step 180/338 loss 0.8421 lr 1.81e-06 35.1 samples/s elapsed 587s
+epoch 4/4 step 200/338 loss 0.7796 lr 1.62e-06 35.2 samples/s elapsed 596s
+epoch 4/4 step 220/338 loss 0.9514 lr 1.46e-06 35.0 samples/s elapsed 606s
+epoch 4/4 step 240/338 loss 0.6127 lr 1.32e-06 35.0 samples/s elapsed 615s
+epoch 4/4 step 260/338 loss 0.8958 lr 1.20e-06 35.0 samples/s elapsed 624s
+epoch 4/4 step 280/338 loss 0.7539 lr 1.12e-06 35.0 samples/s elapsed 633s
+epoch 4/4 step 300/338 loss 0.7427 lr 1.05e-06 35.1 samples/s elapsed 642s
+epoch 4/4 step 320/338 loss 0.9886 lr 1.01e-06 35.1 samples/s elapsed 651s
+epoch 4/4 step 338/338 loss 0.9083 lr 1.00e-06 35.1 samples/s elapsed 659s
+epoch 4/4 done | mean loss 0.8012 | 154.3s
+FINAL CHECKPOINT SAVED+RELOADED sha=676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24 bytes=287471824 dir=/kaggle/working/typed-specialist-train/final
+CALIBRATION FIT: {"n_by_bucket": {"choice:3-5": 180, "noul:2": 180, "score:3-5": 240}, "rank_rows": [300, 300], "temperature": [1.1094346046447754, 1.0752931833267212, 1.2073109149932861], "temperature_by_options": {}, "temperature_clamped": {}}
+TRAINING+SAVE+CALIBRATION COMPLETE 676.8s sha=676c66b13083b25ba91f6023ff310036a104f330c9336437762c95ba82389d24
