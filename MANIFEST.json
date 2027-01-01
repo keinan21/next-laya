@@ -34,7 +34,7 @@
     "MANIFEST.json",
     "scripts/build_manifest_sha256.py"
   ],
-  "file_count": 376,
+  "file_count": 393,
   "files": [
     {
       "bytes": 870,
@@ -92,9 +92,9 @@
       "sha256": "0ae9114b5b4960c7faf2866c6b4db2aac8d45a386899124b395ee11269df47a3"
     },
     {
-      "bytes": 74797,
+      "bytes": 84542,
       "path": "docs/06-sota-hardening-protocol.md",
-      "sha256": "ac8618dee6217160625c780883a4c63a9aecd58a0ad3202f4a73528587afe8f9"
+      "sha256": "c7a218e79fce06c2780f25a8ed52b011bc1fbb89a404e915f4675e0ace628b49"
     },
     {
       "bytes": 44557,
@@ -1797,6 +1797,91 @@
       "sha256": "571bd7226ba906d5ed6f7291a87be97e0a074acda56300b63b8b90223dad1c62"
     },
     {
+      "bytes": 1075,
+      "path": "results-summary/v7-typed-decisions-specialist/calibration.json",
+      "sha256": "5112779aa9e5da586452f1772302cfbf68c34dd5ea833a4b7415d9bae16c6f17"
+    },
+    {
+      "bytes": 1510,
+      "path": "results-summary/v7-typed-decisions-specialist/eval_rank0_meta.json",
+      "sha256": "420c32939cf689c4b3ecdd9ef3b5c7b79f443bbe64e8d80f008cf4e45235d653"
+    },
+    {
+      "bytes": 1510,
+      "path": "results-summary/v7-typed-decisions-specialist/eval_rank1_meta.json",
+      "sha256": "6c81bcf7831c635b616f7e4e6eb2752d3e3c0ccbfc225919c0c6da853c9bcf92"
+    },
+    {
+      "bytes": 3479,
+      "path": "results-summary/v7-typed-decisions-specialist/final-checkpoint-meta.json",
+      "sha256": "ce54e07a44c8c859a75dd42d367189a743847edb30c8d2fb79b3d498f531114d"
+    },
+    {
+      "bytes": 7013,
+      "path": "results-summary/v7-typed-decisions-specialist/final-rl_agent_config.json",
+      "sha256": "a48af881788ec4e8668b152c31081d8e83dff82420448b9584baff48eae1d514"
+    },
+    {
+      "bytes": 78490,
+      "path": "results-summary/v7-typed-decisions-specialist/kernel.log",
+      "sha256": "bd6d024e5d820638e1b24218420b1fefa40e602fd853adc8eb70cab3f646668c"
+    },
+    {
+      "bytes": 10141,
+      "path": "results-summary/v7-typed-decisions-specialist/merge.log",
+      "sha256": "f0078b07671b91adeb518b30ee14af79a01ffaf2d5307f5c8d6024bcf5dd8523"
+    },
+    {
+      "bytes": 6543,
+      "path": "results-summary/v7-typed-decisions-specialist/preprocess-summary.json",
+      "sha256": "e6455a71f7451edf76dacb3530344965f80a977743280b28421e79a03c688819"
+    },
+    {
+      "bytes": 1647,
+      "path": "results-summary/v7-typed-decisions-specialist/run.log",
+      "sha256": "bca0e53644591f6636641f1873cd820976c7166a743c6fba773cefe580f3a7f7"
+    },
+    {
+      "bytes": 1182,
+      "path": "results-summary/v7-typed-decisions-specialist/save-probe.json",
+      "sha256": "e9b9bec794e2db3873010aada918f192027f342f60fe30f453e1dd4e2fe3c0b3"
+    },
+    {
+      "bytes": 10140,
+      "path": "results-summary/v7-typed-decisions-specialist/summary.json",
+      "sha256": "90a509de372c1f51c8608e18ea32c3a9dd06e201509fc4d0588f4793bbe3eb38"
+    },
+    {
+      "bytes": 4101,
+      "path": "results-summary/v7-typed-decisions-specialist/train-config.json",
+      "sha256": "c0fffa0fad96d2c16b82ae936bda83dfbd5ddf3a01fd426b7644855437575b49"
+    },
+    {
+      "bytes": 26674,
+      "path": "results-summary/v7-typed-decisions-specialist/train-result.json",
+      "sha256": "bf1312c70f97ae8a82d62d2dbb757efa081cc764c453b2c660b99708d0199cbd"
+    },
+    {
+      "bytes": 11178,
+      "path": "results-summary/v7-typed-decisions-specialist/train.log",
+      "sha256": "c3f3b61a1d824c0b9a4d776d1b7c3519a8392d95cdea3315d7fd566f54a786a0"
+    },
+    {
+      "bytes": 2628,
+      "path": "results-summary/v7-typed-decisions-specialist/train_rank0_meta.json",
+      "sha256": "55e2fc3fb569a5d12463f73d22e61952fbe6f7317de99ff106747b0f09882839"
+    },
+    {
+      "bytes": 2628,
+      "path": "results-summary/v7-typed-decisions-specialist/train_rank1_meta.json",
+      "sha256": "c58bf4ef4dc65b0eab268957f5177a6a388fa9d2a916f76c99810cb47c2a7e64"
+    },
+    {
+      "bytes": 7997,
+      "path": "results-summary/v7-typed-decisions-specialist/typed-decisions-specialist-summary.md",
+      "sha256": "463e761fc57df1f70b98b868c5fd6c93f68a6e29c8ab14d611e0b61cb12ba5b8"
+    },
+    {
       "bytes": 50063,
       "path": "scripts/build_jev_colab_notebook.py",
       "sha256": "560dac70654274b98245f5f93d1ff9dcf2acf84826076393fbf7cf4564b133dc"
@@ -1917,10 +2002,10 @@
       "sha256": "3379a77790b963592a42d0e863c689b44eb0d4679105dde8a4177fed3a84a88f"
     }
   ],
-  "generated_at": "2027-01-01T06:34:05Z",
+  "generated_at": "2027-01-01T06:53:37Z",
   "git_branch": "master",
   "git_dirty": true,
-  "git_head": "e4e6de7646e297e7281b3cd07199ea71c12a292e",
+  "git_head": "56810769d800145bdc363f2e0ffa365e946636fe",
   "manifest_sha256": "MANIFEST.sha256",
   "required_paths": [
     "README.md",
@@ -1932,5 +2017,5 @@
   ],
   "root": ".",
   "schema": "next-laya-release-manifest/1",
-  "total_bytes": 15868478
+  "total_bytes": 16056159
 }
