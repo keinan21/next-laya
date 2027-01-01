@@ -169,7 +169,27 @@ Notes:
 - Encoder: `RikkaBotan/NexteraBERTv2-base` (revision `4c7e93dfc8480cfd9e1d91e8070866242ea0da9c`, MIT).
 - Laya head architecture: `convaiinnovations/laya-multilingual` (revision `d271d5625fc09acfb6e28398584275fdbec9134f`, Apache-2.0).
 - Comparison models and datasets: `SupersonicLabs/Julia-1`, `hotchpotch/bekko-system-one-v0-68m`; `freeideas/DecisionGator-yes-no`, `Tamarillo/prompt-routing-complexity-2026`, `Tamarillo/refusal-compliance-corpus-2026`, `Chris0035/decision-models-benchmark`, `DelvixAI/Delvix-Cyber-Decision-Benchmark`, `vongole83/live-qa-moderation` (pinned revisions and licenses in `docs/03`).
-- No paper, DOI, or arXiv identifier exists for Next-Laya; do not cite one. If you reference this project, cite the project repo documentation (`docs/01`–`docs/07`, `results-summary/`).
+- No paper, DOI, or arXiv identifier exists for Next-Laya; do not cite one as a paper. If you reference the model or software, cite the model card using the BibTeX in [Contact & Citation](#contact--citation) and link the project repo documentation (`docs/01`–`docs/07`, `results-summary/`).
+
+## Contact & Citation
+
+- **Creator:** Muhammad Yusuf Sintara (`keinan21`)
+- **Organization:** Independent research (affiliation: Universitas Diponegoro)
+- **Contact & support:** yusufgamesintara@gmail.com · [GitHub issues](https://github.com/keinan21/next-laya/issues)
+- **Commercial licensing:** Not available. License status is unresolved and the checkpoint is research-only pending clearance; see **License and usage** above.
+
+If you use or reference Next-Laya, please cite:
+
+```bibtex
+@misc{sintara2026nextlaya,
+  author       = {Muhammad Yusuf Sintara},
+  title        = {Next-Laya: A 143.72M Encoder Decision Model with a NexteraBERTv2 Base and Laya Head},
+  howpublished = {Hugging Face},
+  year         = {2026},
+  url          = {https://huggingface.co/keinan21/next-laya},
+  note         = {Research checkpoint; weights research-only pending license clearance}
+}
+```
 
 ## Technical appendix
 

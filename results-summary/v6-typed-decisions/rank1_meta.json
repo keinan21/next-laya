@@ -1,0 +1,26 @@
+{
+  "rank": 1,
+  "local_rank": 1,
+  "world_size": 2,
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "device_count": 2,
+  "python": "3.13.16",
+  "transformers": "5.20.2",
+  "laya": "0.7.0",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "pyarrow": "23.0.1",
+  "hf_hub": "1.33.0",
+  "device_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "run_seconds": 12.441636800765991,
+  "shard_rows": 1000,
+  "head_layers": 2,
+  "data_sha256": "4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c",
+  "weights_sha256": "85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f"
+}

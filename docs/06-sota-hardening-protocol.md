@@ -877,3 +877,56 @@ byte-wise).
 - **Verifikasi:** rebuild deterministik (7 PNG + 7 PDF byte-identik), review visual
   PASS tanpa clipping/overlap, test kontrak + ledger diregenerasi pada pohon
   commit baru; hash/commit final dilaporkan di ringkasan/commit log.
+
+
+## 22. Pre-run amendment — exploratory zero-shot evaluation on Typed Decisions
+
+Date: 2026-12-30 (UTC). Status: **locked before any Next-Laya inference on this benchmark**; every byte of §1–§21 is preserved (prefix sha256 `004c92e5256e89a8d2c3372f53afdf1f314f532a91fb76a2ae87babe7626ce83`).
+
+- **User request:** check Next-Laya's capability on `LocalLLaMA/typed-decisions` before continuing the release/awesome-list work.
+- **Dataset:** `LocalLLaMA/typed-decisions`, revision `1f659f4ed048febea6b5db8c6f34418d8e38e527` (Hub API on 2026-12-30), config `all`, split `test`: 400 cases and 2,000 decisions (`noul` 600, `choice` 600, `score` 800), 100 cases per workflow. Gold is the mean of three teacher samples, not ground-truth correctness; score measures agreement with the teacher.
+- **Model and regime:** frozen Next-Laya `keinan21/next-laya` at revision `f5dc892b079946056dc2778a4981df22a6878102`, `model.safetensors` sha256 `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`. No training, calibration, or hyperparameter tuning on Typed Decisions. This is a zero-shot evaluation on the Typed Decisions test split by a DecisionBank-fine-tuned specialist; it is not fitted on the Typed Decisions train split. No claim is made about leaderboard category comparability until the results and mode are reported.
+- **Scoring protocol:** one model request per decision (`state` + one question), because Next-Laya accepts one question at a time; this differs from the benchmark's optional case-level five-question request. State is serialized with Laya's `encode_state`; question schemas use Laya's `choice`/`score`/`noul` adapters; `max_len=512`, `head_max_len=256`; option order and option descriptions are kept as provided. Full probabilities come from the model's option logits. Score all 2,000 test decisions; any skipped/failed row is counted as an error and disclosed, never silently dropped.
+- **Metrics:** follow the benchmark scorer definitions — top-label accuracy versus gold argmax, mean KL(gold||pred) with `max(p,1e-9)`, mean Brier (sum of squared differences over options), and ECE (10 equal-width confidence bins). Report overall plus per-workflow and per-question-type slices; do not pool this benchmark with prior Next-Laya results.
+- **Environment:** local CPU only (no CUDA/GPU), Python 3.13.13, `torch==2.11.0+cpu`, `transformers==5.20.2`, `tokenizers==0.23.3`, `safetensors==0.8.0`, `huggingface_hub==1.33.0`, `numpy==2.1.3`, `pyarrow==23.0.1`, `pandas==2.3.3`, official `laya==0.7.0` wheel sha256 `628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7`. This is not a 2×T4 GPU run; no latency/GPU claims.
+- **Artifacts:** scratch script, predictions, and summary under `/tmp/opencode/typed-eval/`; no HF upload, no leaderboard submission, and no change to `docs/07-phase2-results.md`, weights, or existing claims.
+
+
+## 23. Pre-run amendment — Typed Decisions evaluation moved to Kaggle 2×T4
+
+Date: 2026-12-30 (UTC). Status: **locked before any Kaggle inference on this benchmark**; every byte of §1–§22 is preserved (prefix sha256 `bf3c0a5db226037a49712f90b8e245123db0a13c48ff19762422ac3cc2da18dc`).
+
+- **User correction:** the run must not be a local laptop run; move it to Kaggle. The §22 local CPU attempt was interrupted by the user after 1,472/2,000 predictions were written. That partial run was never scored, is not a result, and its scratch files are discarded. Nothing from it is reused.
+- **Execution:** Kaggle kernel `muhammadyusufsintara/next-laya-typed-decisions` (private, GPU `NvidiaTeslaT4`) with `torchrun --standalone --nproc_per_node=2`. Every rank must verify `torch.cuda.is_available()`, `torch.cuda.device_count() == 2`, and `world_size == 2` before loading or running the model; there is no 1-GPU fallback. Rank 0/1 each use one GPU and shard the 2,000 decisions, then merge all predictions and verify uniqueness and completeness. The kernel must abort without results if the 2×T4 proof fails.
+- **Evaluation specification (unchanged from §22):** dataset `LocalLLaMA/typed-decisions` revision `1f659f4ed048febea6b5db8c6f34418d8e38e527`, config `all`, split `test` (400 cases, 2,000 decisions: 600 `noul`, 600 `choice`, 800 `score`); test parquet sha256 `4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c`. Frozen Next-Laya `keinan21/next-laya` revision `f5dc892b079946056dc2778a4981df22a6878102`, `model.safetensors` sha256 `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`. Zero-shot evaluation on the Typed Decisions test split by a DecisionBank-fine-tuned specialist; no training, calibration, or tuning on Typed Decisions. One request per decision (`state` + one question), Laya `choice`/`score`/`noul` adapters with the arm-2 `no`/`yes` noul labels, `max_len=512`, `head_max_len=256`, original option order/descriptions. Score all 2,000 decisions; any failed row is disclosed and counted as an error. Metrics exactly follow the benchmark scorer: top-label accuracy, mean KL(gold||pred), mean Brier, and 10-bin ECE, overall plus per-workflow and per-question-type. No pooled claim with prior benchmarks and no leaderboard submission.
+- **Environment pins:** Kaggle `NvidiaTeslaT4` image, `torchrun` 2 ranks; Kaggle preinstalled PyTorch (`2.11.0+cu130` per committed Kaggle logs) and the §22 pins (`transformers==5.20.2`, `tokenizers==0.23.3`, `safetensors==0.8.0`, `huggingface_hub==1.33.0`, `numpy==2.1.3`, `pyarrow==23.0.1`, `pandas==2.3.3`), official `laya==0.7.0` wheel sha256 `628fd1ff83de20ba7d280637707851790af96c7a280c542164c52eb0e86928f7`; actual versions and GPU names are logged by the kernel.
+- **Artifacts:** Kaggle kernel output `pred_rank0.jsonl`, `pred_rank1.jsonl`, `summary.json`, `run.log` (private); raw predictions remain local/private. No HF upload, no leaderboard submission, and no change to `docs/07-phase2-results.md`, weights, or existing claims.
+
+## 24. Hasil zero-shot Typed Decisions (post-run, Kaggle 2×T4)
+
+Date: 2027-01-01 (UTC). Status: **hasil final eval yang dikunci §22–§23**; semua byte §1–§23 dipertahankan (prefix sha256 `31cc8637f280f551ffee837875fba7097f2edf778a698a1cdedec89f94abe3bb`). Ini laporan hasil, bukan perubahan protokol atau resep.
+
+- **Kernel:** `muhammadyusufsintara/next-laya-typed-decisions` (privat), versi 2 **COMPLETE**.
+  Versi 1 gagal sebelum inferensi karena path wheel `/kaggle/input/next-laya-laya-wheel/...` tidak ada di mount Kaggle; tidak ada model yang dimuat dan tidak ada prediksi/angka yang diambil dari versi 1. Versi 2 menemukan wheel lewat glob mount (`*/laya-0.7.0-py3-none-any.whl` atau `datasets/*/*/...`) dengan SHA-256 pin yang sama, lalu lolos preflight 2 GPU.
+- **Proof 2×T4:** kedua rank (`rank 0` dan `rank 1`) melaporkan `world_size=2`, `cuda_available=true`, `device_count=2`, `device_names=["Tesla T4","Tesla T4"]`, masing-masing 1.000 baris shard; `torchrun --standalone --nproc_per_node=2` selesai rc 0, merge rc 0. Environment: Python 3.13.16, `torch=2.11.0+cu130`, `transformers=5.20.2`, `tokenizers=0.23.3`, `safetensors=0.8.0`, `huggingface_hub=1.33.0`, `numpy=2.1.3`, `pandas=2.3.3`, `pyarrow=23.0.1`, `laya=0.7.0`; data sha256 `4f294f218ea1da27f3efef936359389c62ea4d3973a41457732990f1d31b647c`, weights sha256 `85f24b4c3cfec19c52e11870dfc7d6daa0fa3b113760778088c7630041eae06f`. Waktu inference ~12,5 detik per rank (bukan latensi terkontrol).
+- **Coverage:** 2.000/2.000 decision lolos, 2.000 key unik, 0 failed; 34/2.000 ter-truncate (state token max 491, input length max 512). Semua 34 tetap diskor dan dilaporkan sebagai bagian dari 2.000.
+- **Hasil overall:** accuracy `0.4725` (47,25%), KL(gold||pred) `0.898811`, Brier `0.374629`, ECE 10-bin `0.279250`, mean confidence `0.751750`.
+- **Per workflow (n=500 masing-masing):**
+
+| Workflow | Accuracy | KL | Brier | ECE | Mean conf |
+|---|---:|---:|---:|---:|---:|
+| `agent_trace_observability` | 38,40% | 1,036294 | 0,377867 | 0,327939 | 0,711939 |
+| `customer_service` | 56,80% | 0,672957 | 0,275683 | 0,186010 | 0,753093 |
+| `invoice_processing` | 53,60% | 0,832741 | 0,403293 | 0,220098 | 0,754962 |
+| `security_incidents` | 40,20% | 1,053252 | 0,441672 | 0,385004 | 0,787004 |
+
+- **Per tipe pertanyaan:**
+
+| Tipe | n | Accuracy | KL | Brier | ECE | Mean conf |
+|---|---:|---:|---:|---:|---:|---:|
+| `choice` | 600 | 38,50% | 1,393408 | 0,447118 | 0,313605 | 0,698605 |
+| `noul` | 600 | 61,17% | 0,594342 | 0,332246 | 0,252607 | 0,864274 |
+| `score` | 800 | 43,38% | 0,756214 | 0,352050 | 0,273465 | 0,707215 |
+
+- **Interpretasi dan batasan:** ini zero-shot pada split test Typed Decisions oleh model yang sudah di-fine-tune di DecisionBank, bukan model yang dilatih di Typed Decisions; gold adalah rata-rata tiga sampel guru, bukan kebenaran absolut. Akurasi 47,25% dengan mean confidence 75,17% menunjukkan overconfidence (ECE 0,279). Tidak ada klaim SOTA, tidak ada klaim komparabilitas dengan benchmark lain, dan tidak ada penggabungan pooled dengan hasil DecisionBank/fresh/JEV. Tidak ada submission leaderboard.
+- **Artefak:** `results-summary/v6-typed-decisions/summary.json`, `rank0_meta.json`, `rank1_meta.json`, `run.log`, `kernel.log`, dan ringkasan Markdown; prediksi raw (`predictions.jsonl`, `pred_rank0.jsonl`, `pred_rank1.jsonl`, sha256 `5aff103df705b445d0346f48f4c8fcd28baa2bbe359a5248db55fdee2e0bb57a`) disimpan lokal/gitignored, tidak masuk ledger dan tidak diunggah ke HF.
